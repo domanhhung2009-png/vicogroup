@@ -177,13 +177,13 @@
       catEl.innerHTML = DATA.oemCategories
         .map(
           (item, idx) => `
-        <div class="bg-white/5 border border-white/10 rounded-2xl p-4 hover:bg-white/10 transition">
+        <div class="bg-white border border-sky-200 rounded-2xl p-4 shadow-sm hover:shadow-md transition">
           <div class="flex items-center justify-between gap-2 mb-1.5">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-300">0${idx + 1} • OEM/ODM</span>
-            <span class="text-[11px] font-bold bg-cyan-500/20 text-cyan-200 px-2.5 py-0.5 rounded-full">${escapeHtml(item.cap)}</span>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#0e4da4]">0${idx + 1} • OEM/ODM</span>
+            <span class="text-[11px] font-bold bg-sky-100 text-[#0e4da4] px-2.5 py-0.5 rounded-full">${escapeHtml(item.cap)}</span>
           </div>
-          <h4 class="text-base font-bold text-white vn-safe-heading mb-1">${escapeHtml(item.title)}</h4>
-          <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(item.desc)}</p>
+          <h4 class="text-base font-extrabold text-[#0c2d57] vn-safe-heading mb-1">${escapeHtml(item.title)}</h4>
+          <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(item.desc)}</p>
         </div>`
         )
         .join('');

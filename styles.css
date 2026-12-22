@@ -1,11 +1,19 @@
-/* VICO Group Webapp — Custom Styles */
+/* VICO Group Webapp — Clean Bright Theme */
 :root {
-  --vico-navy: #0b2447;
-  --vico-blue: #145da0;
-  --vico-cyan: #0891b2;
+  --vico-navy: #0c2d57;
+  --vico-blue: #0e4da4;
+  --vico-cyan: #0284c7;
   --vico-emerald: #059669;
   --vico-gold: #d97706;
-  --vico-bg: #f8fafc;
+  --vico-bg: #f4f9ff;
+}
+
+.vico-hero-bg {
+  background: linear-gradient(135deg, #eff6ff 0%, #e0f2fe 52%, #f0fdf4 100%);
+}
+
+.vico-oem-bg {
+  background: linear-gradient(180deg, #edf6ff 0%, #f8fbff 100%);
 }
 
 html {
