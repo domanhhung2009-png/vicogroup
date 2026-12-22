@@ -616,6 +616,7 @@
     bindLeadForm('oem-form', 'OEM');
     bindLeadForm('npp-form', 'NPP');
     initAdminCrm();
+    bindZoomButtons(document);
 
     document.getElementById('lang-toggle')?.addEventListener('click', () => {
       applyLanguage(currentLang === 'vi' ? 'en' : 'vi');

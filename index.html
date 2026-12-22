@@ -187,47 +187,73 @@
           </div>
         </div>
 
-        <!-- Form nhận báo giá OEM -->
-        <div class="lg:col-span-5 bg-white text-slate-900 border border-sky-200 rounded-3xl p-6 sm:p-8 shadow-xl">
-          <div class="mb-5">
-            <span class="text-xs font-extrabold uppercase text-cyan-700 bg-cyan-50 px-3 py-1 rounded-full">Phản hồi trong 24h</span>
-            <h3 class="text-2xl font-black text-[#0b2447] vn-safe-heading mt-2">Yêu Cầu Tư Vấn & Báo Giá OEM/ODM</h3>
-            <p class="text-xs text-slate-500 mt-1">Điền thông tin để nhận hồ sơ năng lực nhà máy (Profile) và báo giá theo sản lượng.</p>
+        <!-- Cột phải: Form nhận báo giá OEM + Hệ thống 5 Nhà máy & Chứng nhận Quốc tế (lấp đầy cân đối 2 cột) -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="bg-white text-slate-900 border border-sky-200 rounded-3xl p-6 sm:p-8 shadow-xl">
+            <div class="mb-5">
+              <span class="text-xs font-extrabold uppercase text-cyan-700 bg-cyan-50 px-3 py-1 rounded-full">Phản hồi trong 24h</span>
+              <h3 class="text-2xl font-black text-[#0b2447] vn-safe-heading mt-2">Yêu Cầu Tư Vấn & Báo Giá OEM/ODM</h3>
+              <p class="text-xs text-slate-500 mt-1">Điền thông tin để nhận hồ sơ năng lực nhà máy (Profile) và báo giá theo sản lượng.</p>
+            </div>
+            <form id="oem-form" class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Họ và tên người liên hệ *</label>
+                <input name="name" required placeholder="VD: Nguyễn Văn A" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+              </div>
+              <div class="grid sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Số điện thoại / Zalo *</label>
+                  <input name="phone" required placeholder="09xx xxx xxx" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Tên công ty / Thương hiệu</label>
+                  <input name="company" placeholder="Tên doanh nghiệp" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Dòng sản phẩm muốn gia công *</label>
+                <select name="scope" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                  <option value="Bột giặt OEM (Nội địa / Xuất khẩu)">Bột giặt OEM (Nội địa / Xuất khẩu)</option>
+                  <option value="Nước giặt / Nước xả vải OEM">Nước giặt / Nước xả vải OEM</option>
+                  <option value="Nước rửa chén / Chăm sóc nhà cửa OEM">Nước rửa chén / Chăm sóc nhà cửa OEM</option>
+                  <option value="Hóa mỹ phẩm (Dầu gội, Sữa tắm) OEM">Hóa mỹ phẩm (Dầu gội, Sữa tắm) OEM</option>
+                  <option value="Nguyên liệu chất hoạt động bề mặt HLAS">Nguyên liệu chất hoạt động bề mặt HLAS</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Sản lượng dự kiến / Thị trường tiêu thụ</label>
+                <textarea name="note" rows="2" placeholder="VD: 50 tấn/tháng, xuất khẩu thị trường Nhật Bản hoặc phân phối chuỗi siêu thị..." class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500"></textarea>
+              </div>
+              <button type="submit" class="w-full bg-[#0e4da4] hover:bg-blue-800 text-white font-extrabold py-3.5 rounded-xl shadow-lg transition">
+                Gửi Yêu Cầu Báo Giá OEM Ngay
+              </button>
+            </form>
+            <div id="oem-form-result" class="hidden mt-4"></div>
           </div>
-          <form id="oem-form" class="space-y-4">
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Họ và tên người liên hệ *</label>
-              <input name="name" required placeholder="VD: Nguyễn Văn A" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+
+          <!-- Hình ảnh Hệ thống 05 Nhà máy thực tế -->
+          <div class="bg-white border border-sky-200 rounded-3xl overflow-hidden shadow-md">
+            <div class="px-5 pt-4 pb-2 flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#0e4da4]">Ảnh thực tế hệ thống 05 nhà máy</span>
+              <span class="text-[11px] font-semibold text-slate-500">Bấm ảnh để phóng to</span>
             </div>
-            <div class="grid sm:grid-cols-2 gap-3">
+            <div data-zoom-img="./assets/factory/capacity-2.jpg" data-zoom-cap="Hệ thống 05 Nhà máy sản xuất quy mô lớn của Công ty TNHH VICO" class="btn-zoom-img cursor-zoom-in relative overflow-hidden">
+              <img src="./assets/factory/capacity-2.jpg" alt="Hệ thống 05 nhà máy VICO Hải Phòng và Bình Dương" class="w-full h-auto object-cover hover:scale-[1.02] transition duration-300" loading="lazy" />
+            </div>
+          </div>
+
+          <!-- Hình ảnh Bộ Chứng nhận ISO & Đánh giá Quốc tế -->
+          <div class="bg-white border border-sky-200 rounded-3xl p-5 shadow-md">
+            <div class="flex items-center justify-between mb-3">
               <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Số điện thoại / Zalo *</label>
-                <input name="phone" required placeholder="09xx xxx xxx" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Tên công ty / Thương hiệu</label>
-                <input name="company" placeholder="Tên doanh nghiệp" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">Chứng chỉ kiểm định & Uy tín quốc tế</span>
+                <h4 class="text-base font-black text-[#0c2d57] vn-safe-heading">ISO 9001 • BRCI 5-Star • Best Enterprise (UK)</h4>
               </div>
             </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Dòng sản phẩm muốn gia công *</label>
-              <select name="scope" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-cyan-500">
-                <option value="Bột giặt OEM (Nội địa / Xuất khẩu)">Bột giặt OEM (Nội địa / Xuất khẩu)</option>
-                <option value="Nước giặt / Nước xả vải OEM">Nước giặt / Nước xả vải OEM</option>
-                <option value="Nước rửa chén / Chăm sóc nhà cửa OEM">Nước rửa chén / Chăm sóc nhà cửa OEM</option>
-                <option value="Hóa mỹ phẩm (Dầu gội, Sữa tắm) OEM">Hóa mỹ phẩm (Dầu gội, Sữa tắm) OEM</option>
-                <option value="Nguyên liệu chất hoạt động bề mặt HLAS">Nguyên liệu chất hoạt động bề mặt HLAS</option>
-              </select>
+            <div data-zoom-img="./assets/factory/award-2.png" data-zoom-cap="Chứng nhận ISO 9001, Đánh giá Quốc tế Độc lập BRCI 5-Star và Best Enterprise (Europe Business Assembly)" class="btn-zoom-img cursor-zoom-in bg-slate-50 rounded-2xl p-2 border border-slate-100 overflow-hidden">
+              <img src="./assets/factory/award-2.png" alt="Giấy chứng nhận ISO và giải thưởng quốc tế của VICO" class="w-full h-auto object-contain hover:scale-[1.02] transition duration-300" loading="lazy" />
             </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Sản lượng dự kiến / Thị trường tiêu thụ</label>
-              <textarea name="note" rows="2" placeholder="VD: 50 tấn/tháng, xuất khẩu thị trường Nhật Bản hoặc phân phối chuỗi siêu thị..." class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500"></textarea>
-            </div>
-            <button type="submit" class="w-full bg-[#0b2447] hover:bg-blue-800 text-white font-extrabold py-3.5 rounded-xl shadow-lg transition">
-              Gửi Yêu Cầu Báo Giá OEM Ngay
-            </button>
-          </form>
-          <div id="oem-form-result" class="hidden mt-4"></div>
+          </div>
         </div>
       </div>
 
