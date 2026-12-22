@@ -83,7 +83,7 @@
         <!-- Slider Banner Thực Tế từ VICO + 4 Chỉ số năng lực -->
         <div class="lg:col-span-5 space-y-4">
           <div class="relative rounded-2xl overflow-hidden border border-white/20 shadow-2xl bg-slate-900">
-            <img id="hero-slide-img" src="./assets/slides/vidan-thqg.jpg" alt="VICO Group" class="w-full h-56 sm:h-64 object-cover transition-all duration-500" />
+            <img id="hero-slide-img" src="./assets/slides/vidan-thqg.jpg" alt="VICO Group" class="w-full h-64 sm:h-80 object-cover transition-all duration-500" />
             <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/50 to-transparent p-4 pt-10 flex items-end justify-between gap-2">
               <p id="hero-slide-caption" class="text-xs sm:text-sm font-bold text-white leading-snug">Bột giặt Vì Dân — Tự hào Thương hiệu Quốc gia Việt Nam</p>
               <div class="flex items-center gap-1.5 shrink-0">
@@ -247,7 +247,7 @@
             Hình ảnh thực tế các dòng sản phẩm xuất khẩu và nhãn hàng riêng do hệ thống nhà máy VICO trực tiếp sản xuất & đóng gói.
           </p>
         </div>
-        <div id="oem-showcase-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3.5"></div>
+        <div id="oem-showcase-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
       </div>
     </div>
   </section>
@@ -374,7 +374,7 @@
       </div>
 
       <!-- Lưới sản phẩm -->
-      <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+      <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
 
       <!-- Empty State (Chuẩn Web Lớp 1) -->
       <div id="products-empty" class="hidden bg-white border border-dashed border-slate-300 rounded-2xl p-10 text-center">
@@ -497,11 +497,18 @@
   </div>
 
   <!-- MODAL CHI TIẾT SẢN PHẨM -->
-  <div id="product-modal" class="hidden fixed inset-0 z-[80] bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 relative shadow-2xl">
-      <button onclick="document.getElementById('product-modal').classList.add('hidden')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">✕</button>
+  <div id="product-modal" class="hidden fixed inset-0 z-[80] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto p-6 relative shadow-2xl">
+      <button onclick="document.getElementById('product-modal').classList.add('hidden')" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-700">✕</button>
       <div id="product-modal-body"></div>
     </div>
+  </div>
+
+  <!-- LIGHTBOX PHÓNG TO ẢNH BAO BÌ TOÀN MÀN HÌNH -->
+  <div id="image-lightbox" onclick="this.classList.add('hidden')" class="hidden fixed inset-0 z-[95] bg-slate-950/90 backdrop-blur-sm flex flex-col items-center justify-center p-4 cursor-zoom-out">
+    <button onclick="document.getElementById('image-lightbox').classList.add('hidden')" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 text-white text-xl font-bold">✕</button>
+    <img id="lightbox-img" src="" alt="" class="max-h-[85vh] max-w-[95vw] object-contain rounded-2xl bg-white shadow-2xl" onclick="event.stopPropagation()" />
+    <div id="lightbox-caption" class="text-white text-sm sm:text-base font-bold mt-4 text-center"></div>
   </div>
 
   <!-- MODAL ADMIN MINI CRM (BẢO MẬT MÃ PIN) -->

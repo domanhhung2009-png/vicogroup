@@ -194,16 +194,39 @@
       showcaseEl.innerHTML = DATA.oemShowcase
         .map(
           (item) => `
-        <div class="bg-white rounded-2xl p-3 text-slate-900 shadow hover:-translate-y-1 transition flex flex-col items-center text-center">
-          <div class="h-32 w-full flex items-center justify-center bg-slate-50 rounded-xl p-2 mb-2.5 overflow-hidden">
-            <img src="${item.img}" alt="${escapeHtml(item.name)}" class="max-h-full max-w-full object-contain" loading="lazy" />
+        <div class="bg-white rounded-2xl overflow-hidden text-slate-900 shadow-lg hover:-translate-y-1 transition flex flex-col group">
+          <div data-zoom-img="${item.img}" data-zoom-cap="${escapeHtml(item.name)} — ${escapeHtml(item.market)}" class="btn-zoom-img cursor-zoom-in relative h-72 sm:h-80 w-full bg-white flex items-center justify-center overflow-hidden border-b border-slate-100">
+            <img src="${item.img}" alt="${escapeHtml(item.name)}" class="w-full h-full object-contain group-hover:scale-105 transition duration-300" loading="lazy" />
+            <span class="absolute bottom-2.5 right-2.5 bg-slate-900/75 text-white text-[11px] font-bold px-2.5 py-1 rounded-full backdrop-blur">🔍 Phóng to</span>
           </div>
-          <div class="text-xs font-extrabold text-slate-900 leading-snug">${escapeHtml(item.name)}</div>
-          <div class="text-[11px] font-semibold text-cyan-700 mt-0.5">${escapeHtml(item.market)}</div>
+          <div class="p-4 text-center">
+            <div class="text-sm font-extrabold text-slate-900 leading-snug">${escapeHtml(item.name)}</div>
+            <div class="text-xs font-semibold text-cyan-700 mt-1">${escapeHtml(item.market)}</div>
+          </div>
         </div>`
         )
         .join('');
+      bindZoomButtons(showcaseEl);
     }
+  }
+
+  function openLightbox(src, caption) {
+    const lb = document.getElementById('image-lightbox');
+    const img = document.getElementById('lightbox-img');
+    const cap = document.getElementById('lightbox-caption');
+    if (!lb || !img) return;
+    img.src = src;
+    img.alt = caption || '';
+    if (cap) cap.textContent = caption || '';
+    lb.classList.remove('hidden');
+  }
+
+  function bindZoomButtons(scope) {
+    scope.querySelectorAll('.btn-zoom-img').forEach((el) => {
+      el.addEventListener('click', () => {
+        openLightbox(el.getAttribute('data-zoom-img'), el.getAttribute('data-zoom-cap'));
+      });
+    });
   }
 
   // ----- 6. RENDER SẢN PHẨM THẬT (12 SẢN PHẨM CÓ ẢNH CHỤP THẬT) -----
@@ -235,16 +258,17 @@
       .map(
         (p) => `
       <article class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl transition overflow-hidden flex flex-col group">
-        <div class="relative h-56 bg-gradient-to-b from-slate-50 to-white p-4 flex items-center justify-center border-b border-slate-100 overflow-hidden">
-          <img src="${p.img}" alt="${escapeHtml(p.name)}" class="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300" loading="lazy" />
-          <span class="absolute top-3 left-3 text-[11px] font-extrabold uppercase bg-[#0b2447] text-white px-2.5 py-1 rounded-full shadow-sm">${escapeHtml(p.categoryLabel)}</span>
-          <span class="absolute top-3 right-3 text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-1 rounded-full">✓ ${escapeHtml(p.badge)}</span>
+        <div data-zoom-img="${p.img}" data-zoom-cap="${escapeHtml(p.name)}" class="btn-zoom-img cursor-zoom-in relative h-80 sm:h-96 w-full bg-white flex items-center justify-center border-b border-slate-100 overflow-hidden">
+          <img src="${p.img}" alt="${escapeHtml(p.name)}" class="w-full h-full object-contain group-hover:scale-[1.04] transition duration-300" loading="lazy" />
+          <span class="absolute top-2.5 left-2.5 text-[11px] font-extrabold uppercase bg-[#0b2447]/90 text-white px-2.5 py-1 rounded-full shadow-sm backdrop-blur">${escapeHtml(p.categoryLabel)}</span>
+          <span class="absolute top-2.5 right-2.5 text-[11px] font-bold bg-emerald-50/95 text-emerald-800 border border-emerald-200 px-2.5 py-1 rounded-full">✓ ${escapeHtml(p.badge)}</span>
+          <span class="absolute bottom-2.5 right-2.5 bg-slate-900/70 text-white text-[11px] font-bold px-2.5 py-1 rounded-full opacity-90 group-hover:opacity-100 transition">🔍 Xem rõ bao bì</span>
         </div>
         <div class="p-5 flex-1 flex flex-col justify-between">
           <div>
             <div class="text-[11px] font-extrabold uppercase tracking-wider text-blue-700">${escapeHtml(p.brand)}</div>
             <h3 class="text-lg font-extrabold text-slate-900 vn-safe-heading mt-0.5 mb-2">${escapeHtml(p.name)}</h3>
-            <p class="text-xs text-slate-600 leading-relaxed mb-3">${escapeHtml(p.shortDesc)}</p>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">${escapeHtml(p.shortDesc)}</p>
             <ul class="space-y-1 mb-4">
               ${p.safety
                 .slice(0, 2)
@@ -265,6 +289,7 @@
       )
       .join('');
 
+    bindZoomButtons(grid);
     grid.querySelectorAll('.btn-product-detail').forEach((btn) => {
       btn.addEventListener('click', () => openProductModal(btn.getAttribute('data-product-id')));
     });
@@ -277,11 +302,12 @@
     if (!p || !modal || !body) return;
 
     body.innerHTML = `
-      <div class="grid sm:grid-cols-12 gap-5 items-center mb-5 bg-slate-50 p-5 rounded-2xl border border-slate-200">
-        <div class="sm:col-span-5 h-52 bg-white rounded-xl p-3 flex items-center justify-center border border-slate-100">
-          <img src="${p.img}" alt="${escapeHtml(p.name)}" class="max-h-full max-w-full object-contain" />
+      <div class="grid sm:grid-cols-12 gap-6 items-center mb-5 bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200">
+        <div data-zoom-img="${p.img}" data-zoom-cap="${escapeHtml(p.name)}" class="btn-zoom-img cursor-zoom-in sm:col-span-6 h-80 sm:h-96 bg-white rounded-xl flex items-center justify-center border border-slate-100 overflow-hidden relative">
+          <img src="${p.img}" alt="${escapeHtml(p.name)}" class="w-full h-full object-contain" />
+          <span class="absolute bottom-2.5 right-2.5 bg-slate-900/75 text-white text-[11px] font-bold px-2.5 py-1 rounded-full">🔍 Phóng to toàn màn hình</span>
         </div>
-        <div class="sm:col-span-7">
+        <div class="sm:col-span-6">
           <span class="text-xs font-extrabold uppercase bg-blue-100 text-blue-800 px-3 py-1 rounded-full">${escapeHtml(p.brand)} • ${escapeHtml(p.badge)}</span>
           <h3 class="text-2xl font-black text-[#0b2447] vn-safe-heading mt-3">${escapeHtml(p.name)}</h3>
           <p class="text-sm text-slate-600 mt-2 leading-relaxed">${escapeHtml(p.shortDesc)}</p>
@@ -312,6 +338,7 @@
         </div>
       </div>`;
     modal.classList.remove('hidden');
+    bindZoomButtons(body);
   }
 
   // ----- 7. BẢN ĐỒ 5 NHÀ MÁY (GOOGLE STREET SẠCH & CHỦ QUYỀN) -----
