@@ -1,10 +1,10 @@
 // VICO Group Webapp — 5-Section Corporate Architecture + Full Synchronized Bilingual (VI / EN)
 (function () {
   const DATA = window.VICO_DATA;
-  const STORAGE_KEY_LEADS = 'vico_crm_leads_v1';
   const STORAGE_KEY_RATE = 'vico_rate_limit_v1';
   const STORAGE_KEY_LANG = 'vico_lang_v1';
-  const ADMIN_PIN = '2026';
+
+  let dynamicNews = Array.isArray(DATA.newsFallback) ? [...DATA.newsFallback] : [];
 
   let currentLang = localStorage.getItem(STORAGE_KEY_LANG) === 'en' ? 'en' : 'vi';
   let currentMarketTab = 'domestic';
@@ -203,6 +203,9 @@
       aw3Desc: 'Tôn vinh thương hiệu Việt tiêu biểu có năng lực cạnh tranh hội nhập quốc tế.',
       aw4Title: 'Hàng Việt Nam Chất Lượng Cao',
       aw4Desc: 'Liên tục được người tiêu dùng trên toàn quốc tín nhiệm bình chọn nhiều năm liền.',
+      newsTag: 'TIN TỨC & SỰ KIỆN VICO',
+      newsTitle: 'Hoạt Động Nổi Bật & Dấu Ấn Phát Triển Của Tập Đoàn VICO',
+      newsReadMore: 'Đọc chi tiết →',
       connTag: 'KẾT NỐI HỢP TÁC CHIẾN LƯỢC',
       connTitle: 'Đồng Hành Phát Triển Bền Vững Cùng Tập Đoàn VICO',
       connDesc: 'VICO chào đón các tổ chức, thương hiệu, đối tác thương mại quốc tế và hệ thống phân phối có chung tầm nhìn chất lượng cùng trao đổi kế hoạch hợp tác dài hạn.',
@@ -405,6 +408,9 @@
       aw3Desc: 'Honoring top Vietnamese brands with strong international competitiveness.',
       aw4Title: 'High-Quality Vietnamese Goods',
       aw4Desc: 'Consistently voted by consumers nationwide for decades of trusted quality.',
+      newsTag: 'VICO NEWS & EVENTS',
+      newsTitle: 'Corporate Highlights & Milestones at VICO Group',
+      newsReadMore: 'Read Full Article →',
       connTag: 'STRATEGIC PARTNERSHIP',
       connTitle: 'Building Long-Term Sustainable Growth With VICO Group',
       connDesc: 'VICO welcomes corporations, brand owners, international trade partners, and regional distribution networks sharing our commitment to quality to initiate strategic discussions.',
@@ -506,6 +512,7 @@
     renderCapacityCategories();
     renderExportSection();
     renderProducts();
+    renderNewsSection();
     renderFactoryListAndPopups();
   }
 
@@ -1030,17 +1037,135 @@
     }).addTo(mapInstance);
   }
 
-  // ----- 10. FORM KẾT NỐI HỢP TÁC & MINI CRM -----
-  function getLeads() {
-    try { return JSON.parse(localStorage.getItem(STORAGE_KEY_LEADS) || '[]'); } catch { return []; }
+  // ----- 10. TIN TỨC & SỰ KIỆN VICO + TẢI DỮ LIỆU ĐỘNG CÓ FALLBACK (Lớp 13) -----
+  function renderNewsSection() {
+    const grid = document.getElementById('news-grid');
+    if (!grid) return;
+    const isEn = currentLang === 'en';
+    if (!dynamicNews.length) {
+      grid.innerHTML = `<div class="col-span-full text-center text-sm text-slate-500 py-8">Đang cập nhật tin tức...</div>`;
+      return;
+    }
+
+    grid.innerHTML = dynamicNews
+      .map((n) => {
+        const cat = isEn ? (n.category_en || n.category_vi) : n.category_vi;
+        const title = isEn ? (n.title_en || n.title_vi) : n.title_vi;
+        const summary = isEn ? (n.summary_en || n.summary_vi) : n.summary_vi;
+        const dateStr = n.published_at ? new Date(n.published_at).toLocaleDateString(isEn ? 'en-GB' : 'vi-VN') : '';
+        return `
+      <article class="bg-white rounded-3xl border border-sky-100 shadow-sm hover:shadow-xl transition overflow-hidden flex flex-col group">
+        <div class="h-52 w-full bg-slate-100 overflow-hidden relative">
+          <img src="${escapeHtml(n.cover_image_url || './assets/factory/capacity-2.jpg')}" alt="${escapeHtml(title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy" />
+          <span class="absolute top-3 left-3 text-[11px] font-extrabold uppercase bg-[#0b2447]/90 text-amber-300 px-3 py-1 rounded-full">${escapeHtml(cat)}</span>
+        </div>
+        <div class="p-6 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-semibold text-slate-400 mb-1.5">${escapeHtml(dateStr)}</div>
+            <h3 class="text-lg font-black text-[#0b2447] vn-safe-heading mb-2 leading-snug">${escapeHtml(title)}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">${escapeHtml(summary)}</p>
+          </div>
+          <button data-news-id="${escapeHtml(n.id)}" class="btn-read-news text-left text-xs sm:text-sm font-extrabold text-[#0e4da4] hover:text-amber-700 transition">
+            ${t('newsReadMore')}
+          </button>
+        </div>
+      </article>`;
+      })
+      .join('');
+
+    grid.querySelectorAll('.btn-read-news').forEach((btn) => {
+      btn.addEventListener('click', () => openNewsModal(btn.getAttribute('data-news-id')));
+    });
   }
 
-  function saveLead(lead) {
-    const leads = getLeads();
-    leads.unshift({ ...lead, id: 'LD-' + Date.now().toString().slice(-6), createdAt: new Date().toLocaleString('vi-VN') });
-    localStorage.setItem(STORAGE_KEY_LEADS, JSON.stringify(leads));
+  function openNewsModal(id) {
+    const item = dynamicNews.find((x) => String(x.id) === String(id));
+    const modal = document.getElementById('news-modal');
+    const body = document.getElementById('news-modal-body');
+    if (!item || !modal || !body) return;
+    const isEn = currentLang === 'en';
+    const cat = isEn ? (item.category_en || item.category_vi) : item.category_vi;
+    const title = isEn ? (item.title_en || item.title_vi) : item.title_vi;
+    const content = isEn ? (item.content_en || item.content_vi) : item.content_vi;
+    const dateStr = item.published_at ? new Date(item.published_at).toLocaleDateString(isEn ? 'en-GB' : 'vi-VN') : '';
+    const paragraphs = String(content || '')
+      .split(/\n+/)
+      .filter(Boolean)
+      .map((p) => `<p class="text-sm sm:text-base text-slate-700 leading-relaxed">${escapeHtml(p)}</p>`)
+      .join('');
+
+    body.innerHTML = `
+      <div class="space-y-4">
+        <div class="flex items-center gap-3 text-xs">
+          <span class="font-extrabold uppercase bg-amber-100 text-amber-900 px-3 py-1 rounded-full">${escapeHtml(cat)}</span>
+          <span class="font-semibold text-slate-500">${escapeHtml(dateStr)}</span>
+        </div>
+        <h3 class="text-2xl sm:text-3xl font-black text-[#0b2447] vn-safe-heading">${escapeHtml(title)}</h3>
+        <div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-50">
+          <img src="${escapeHtml(item.cover_image_url || './assets/factory/capacity-2.jpg')}" alt="${escapeHtml(title)}" class="w-full max-h-96 object-cover" />
+        </div>
+        <div class="space-y-3 pt-2">${paragraphs}</div>
+      </div>`;
+    modal.classList.remove('hidden');
   }
 
+  async function loadDynamicPublicData() {
+    try {
+      const res = await fetch('/api/public-data');
+      if (!res.ok) return;
+      const payload = await res.json();
+      if (!payload || !payload.configured) return;
+
+      if (Array.isArray(payload.products) && payload.products.length) {
+        const domestic = payload.products
+          .filter((p) => p.market_type === 'domestic')
+          .map((p) => ({
+            id: p.id || p.slug,
+            category: p.category || 'bot-giat',
+            categoryLabel: p.category_label_vi || 'Sản phẩm',
+            categoryLabelEn: p.category_label_en || 'Product',
+            name: p.name_vi,
+            nameEn: p.name_en || p.name_vi,
+            brand: p.brand || 'VICO',
+            badge: p.badge_vi || '',
+            badgeEn: p.badge_en || '',
+            img: p.image_url,
+            shortDesc: p.short_desc_vi || '',
+            shortDescEn: p.short_desc_en || p.short_desc_vi || '',
+            safety: Array.isArray(p.safety_vi) ? p.safety_vi : [],
+            safetyEn: Array.isArray(p.safety_en) ? p.safety_en : [],
+            variants: p.variants_vi || '',
+            variantsEn: p.variants_en || '',
+            usage: p.usage_vi || '',
+            usageEn: p.usage_en || '',
+          }));
+
+        const exported = payload.products
+          .filter((p) => p.market_type === 'export')
+          .map((p) => ({
+            name: p.name_vi,
+            nameEn: p.name_en || p.name_vi,
+            market: p.badge_vi || p.category_label_vi || 'Xuất khẩu Quốc tế',
+            marketEn: p.badge_en || p.category_label_en || 'International Export',
+            img: p.image_url,
+          }));
+
+        if (domestic.length) DATA.products = domestic;
+        if (exported.length) DATA.oemShowcase = exported;
+        renderProducts();
+        renderExportSection();
+      }
+
+      if (Array.isArray(payload.news) && payload.news.length) {
+        dynamicNews = payload.news;
+        renderNewsSection();
+      }
+    } catch {
+      // Fallback an toàn về data.js (Chuẩn Web Lớp 13)
+    }
+  }
+
+  // ----- 11. FORM KẾT NỐI HỢP TÁC (GỬI SERVER API BẢO MẬT, KHÔNG LƯU LOCALSTORAGE) -----
   function bindPartnerForm() {
     const form = document.getElementById('partner-form');
     if (!form) return;
@@ -1060,29 +1185,23 @@
       const note = (fd.get('note') || '').toString().trim();
 
       if (name.length < 2) { showToast(t('errName'), 'error'); return; }
-      if (!/^[0-9+\-\s]{8,16}$/.test(phone)) { showToast(t('errPhone'), 'error'); return; }
+      if (!/^[0-9+\-\s()]{8,20}$/.test(phone)) { showToast(t('errPhone'), 'error'); return; }
 
       const submitBtn = form.querySelector('button[type="submit"]');
       const oldText = submitBtn.innerHTML;
       submitBtn.disabled = true;
       submitBtn.innerHTML = `<span class="inline-block animate-spin mr-2">⏳</span> ${t('sendingTxt')}`;
 
-      const details = `${scope}${note ? ' | ' + note : ''}`;
-      saveLead({ type: 'PARTNER', name, phone, company, details });
-
       try {
-        await fetch('/api/submit-lead', {
+        const res = await fetch('/api/submit-lead', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ type: 'PARTNER', name, phone, company, details }),
+          body: JSON.stringify({ name, phone, company, scope, note }),
         });
-      } catch {}
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'Không thể gửi yêu cầu lúc này.');
 
-      setTimeout(() => {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = oldText;
         form.reset();
-
         const resultBox = document.getElementById('partner-form-result');
         if (resultBox) {
           resultBox.classList.remove('hidden');
@@ -1093,74 +1212,13 @@
             </div>`;
         }
         showToast(t('okToast'));
-      }, 450);
-    });
-  }
-
-  // ----- 11. ADMIN MINI CRM (ẨN NỘI BỘ) -----
-  function initAdminCrm() {
-    const modal = document.getElementById('admin-modal');
-    const loginView = document.getElementById('admin-login-view');
-    const dashView = document.getElementById('admin-dash-view');
-    const pinInput = document.getElementById('admin-pin-input');
-
-    document.querySelectorAll('.btn-open-admin').forEach((btn) => {
-      btn.addEventListener('click', () => { modal.classList.remove('hidden'); pinInput.focus(); });
-    });
-
-    document.getElementById('btn-admin-login')?.addEventListener('click', () => {
-      if (pinInput.value.trim() === ADMIN_PIN) {
-        loginView.classList.add('hidden');
-        dashView.classList.remove('hidden');
-        renderAdminLeads('ALL');
-        showToast('Đăng nhập Admin Mini CRM thành công.');
-      } else {
-        showToast('Mã PIN không chính xác.', 'error');
+      } catch (err) {
+        showToast(err.message || 'Hệ thống đang bận, vui lòng gọi Hotline 1800 558 829.', 'error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = oldText;
       }
     });
-
-    document.getElementById('admin-filter')?.addEventListener('change', (e) => renderAdminLeads(e.target.value));
-
-    document.getElementById('btn-export-csv')?.addEventListener('click', () => {
-      const leads = getLeads();
-      if (!leads.length) { showToast('Chưa có dữ liệu khách hàng.', 'info'); return; }
-      const headers = ['Ma Lead', 'Phan loai', 'Ho ten', 'So dien thoai', 'Don vi / Khu vuc', 'Noi dung hop tac', 'Thoi gian'];
-      const rows = leads.map((l) => [l.id, l.type, l.name, l.phone, l.company, l.details, l.createdAt].map((v) => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
-      const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `VICO-Partners-${new Date().toISOString().slice(0, 10)}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Đã tải xuống file Excel (CSV)!');
-    });
-  }
-
-  function renderAdminLeads(filterType) {
-    const tbody = document.getElementById('admin-leads-body');
-    const countEl = document.getElementById('admin-leads-count');
-    if (!tbody) return;
-    const all = getLeads();
-    const list = filterType === 'ALL' ? all : all.filter((l) => l.type === filterType);
-    if (countEl) countEl.textContent = `${list.length} yêu cầu`;
-    if (!list.length) {
-      tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-500 text-sm">Chưa có yêu cầu kết nối nào.</td></tr>`;
-      return;
-    }
-    tbody.innerHTML = list
-      .map(
-        (l) => `
-      <tr class="border-b border-slate-100 hover:bg-slate-50">
-        <td class="py-3 px-3"><span class="text-xs font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800">${escapeHtml(l.type)}</span><div class="text-[11px] text-slate-400 mt-1">${escapeHtml(l.createdAt)}</div></td>
-        <td class="py-3 px-3"><div class="font-bold text-slate-900 text-sm">${escapeHtml(l.name)}</div><div class="text-xs text-slate-500">${escapeHtml(l.company || '—')}</div></td>
-        <td class="py-3 px-3 font-semibold text-sm text-blue-700">${escapeHtml(l.phone)}</td>
-        <td class="py-3 px-3 text-xs text-slate-600 max-w-xs">${escapeHtml(l.details)}</td>
-        <td class="py-3 px-3"><a href="tel:${escapeHtml(l.phone)}" class="bg-emerald-600 text-white text-xs px-2.5 py-1.5 rounded-lg font-semibold">Gọi</a></td>
-      </tr>`
-      )
-      .join('');
   }
 
   // ----- 12. KHỞI CHẠY -----
@@ -1175,8 +1233,8 @@
     initFactoryMap();
     applyLanguage(currentLang);
     bindPartnerForm();
-    initAdminCrm();
     bindZoomButtons(document);
+    loadDynamicPublicData();
 
     document.getElementById('lang-toggle')?.addEventListener('click', () => {
       applyLanguage(currentLang === 'vi' ? 'en' : 'vi');

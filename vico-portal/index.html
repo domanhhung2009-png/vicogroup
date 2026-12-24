@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>VICO Portal — Hệ Thống Quản Trị CMS & Sales CRM Bảo Mật</title>
+  <link rel="icon" type="image/jpeg" href="../assets/logo-vico.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { font-family: 'Be Vietnam Pro', system-ui, sans-serif; }
+    body { background-color: #f4f9ff; color: #0f172a; }
+    .vico-gold-line { background: linear-gradient(90deg, #b45309 0%, #eab308 50%, #b45309 100%); }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <div id="portal-toast" class="fixed top-5 right-5 z-[100] flex flex-col gap-2 max-w-sm"></div>
+
+  <!-- MÀN HÌNH ĐĂNG NHẬP BẢO MẬT (TẮT ĐĂNG KÝ CÔNG KHAI) -->
+  <main id="login-screen" class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white border-2 border-amber-200/80 rounded-3xl shadow-2xl overflow-hidden">
+      <div class="h-1.5 w-full vico-gold-line"></div>
+      <div class="p-8 space-y-6">
+        <div class="text-center space-y-2">
+          <img src="../assets/logo-vico-clean.png" onerror="this.onerror=null;this.src='../assets/logo-vico.jpg';" alt="VICO" class="h-14 w-auto mx-auto object-contain" />
+          <div class="inline-block text-[11px] font-extrabold uppercase tracking-widest text-amber-800 bg-amber-50 border border-amber-200 px-3 py-0.5 rounded-full">
+            Cổng Quản Trị Nội Bộ Bảo Mật
+          </div>
+          <h1 class="text-2xl font-black text-[#0b2447]">VICO CMS & Sales CRM</h1>
+          <p class="text-xs text-slate-500">Xác thực bằng tài khoản nội bộ do Ban Quản trị cấp. Không hỗ trợ đăng ký công khai.</p>
+        </div>
+
+        <div id="login-error" class="hidden bg-red-50 border border-red-200 text-red-700 text-xs font-semibold rounded-xl p-3.5"></div>
+
+        <form id="login-form" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Email nội bộ *</label>
+            <input id="login-email" type="email" required autocomplete="username" placeholder="admin@vicogroup.com.vn" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Mật khẩu *</label>
+            <input id="login-password" type="password" required autocomplete="current-password" placeholder="••••••••••" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+          </div>
+          <button id="btn-login-submit" type="submit" class="w-full bg-[#0b2447] hover:bg-[#0e4da4] text-white font-extrabold py-3.5 rounded-xl shadow-lg transition">
+            Đăng Nhập Hệ Thống
+          </button>
+        </form>
+
+        <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+          <a href="/" class="hover:text-[#0e4da4] font-semibold">← Về trang chủ VICO</a>
+          <span>Bảo vệ bởi RBAC + RLS</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- GIAO DIỆN QUẢN TRỊ CHÍNH (SAU KHI XÁC THỰC JWT) -->
+  <div id="dashboard-screen" class="hidden min-h-screen flex flex-col">
+    <div class="h-1 w-full vico-gold-line"></div>
+    <header class="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-sm">
+      <div class="max-w-[1536px] mx-auto px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <img src="../assets/logo-vico-clean.png" alt="VICO" class="h-10 w-auto object-contain" />
+          <div>
+            <div class="font-black text-base text-[#0b2447]">VICO PORTAL</div>
+            <div class="text-[11px] font-semibold text-slate-500">CMS Sản phẩm • Tin tức • Sales CRM</div>
+          </div>
+        </div>
+
+        <nav id="portal-nav" class="flex flex-wrap items-center gap-1.5">
+          <button data-tab="products" class="nav-tab hidden px-4 py-2 rounded-xl text-xs font-extrabold transition">📦 Sản phẩm</button>
+          <button data-tab="news" class="nav-tab hidden px-4 py-2 rounded-xl text-xs font-extrabold transition">📰 Tin tức & Sự kiện</button>
+          <button data-tab="leads" class="nav-tab hidden px-4 py-2 rounded-xl text-xs font-extrabold transition">🤝 Đối tác (Sales CRM)</button>
+          <button data-tab="users" class="nav-tab hidden px-4 py-2 rounded-xl text-xs font-extrabold transition">👥 Tài khoản & Nhật ký</button>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <div class="text-right hidden sm:block">
+            <div id="user-email-label" class="text-xs font-bold text-slate-900"></div>
+            <span id="user-role-badge" class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-100 text-amber-900"></span>
+          </div>
+          <a href="/" target="_blank" class="text-xs font-bold text-[#0e4da4] border border-sky-200 bg-sky-50 hover:bg-sky-100 px-3 py-2 rounded-xl transition">Xem Web ↗</a>
+          <button id="btn-logout" class="text-xs font-bold text-red-700 border border-red-200 bg-red-50 hover:bg-red-100 px-3 py-2 rounded-xl transition">Đăng xuất</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1536px] w-full mx-auto px-4 sm:px-8 py-8">
+
+      <!-- PHÂN HỆ 1: QUẢN LÝ SẢN PHẨM -->
+      <section id="tab-products" class="tab-panel hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-black text-[#0b2447]">Quản Lý Sản Phẩm (Nội Địa & Xuất Khẩu)</h2>
+            <p class="text-xs text-slate-500">Thêm, sửa, ẩn/hiện và tải ảnh lên Supabase Storage (≤ 3MB, JPG/PNG/WebP).</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="prod-filter-market" class="text-xs font-bold border border-slate-300 rounded-xl px-3 py-2.5 bg-white">
+              <option value="all">Tất cả thị trường</option>
+              <option value="domestic">Thị trường Nội địa</option>
+              <option value="export">Quốc tế & Xuất khẩu</option>
+            </select>
+            <button id="btn-add-product" class="bg-[#0e4da4] hover:bg-blue-800 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow transition">
+              + Thêm sản phẩm mới
+            </button>
+          </div>
+        </div>
+        <div id="products-list-wrap" class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-x-auto"></div>
+      </section>
+
+      <!-- PHÂN HỆ 2: QUẢN LÝ TIN TỨC & SỰ KIỆN -->
+      <section id="tab-news" class="tab-panel hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-black text-[#0b2447]">Quản Lý Tin Tức & Sự Kiện VICO</h2>
+            <p class="text-xs text-slate-500">Soạn thảo song ngữ VI / EN, lưu nháp hoặc xuất bản ngay lên trang chủ.</p>
+          </div>
+          <button id="btn-add-news" class="bg-[#0e4da4] hover:bg-blue-800 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow transition">
+            + Soạn bài viết mới
+          </button>
+        </div>
+        <div id="news-list-wrap" class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-x-auto"></div>
+      </section>
+
+      <!-- PHÂN HỆ 3: SALES CRM (CHỈ super_admin & sales_crm) -->
+      <section id="tab-leads" class="tab-panel hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-black text-[#0b2447]">Danh Sách Đối Tác Kết Nối Hợp Tác (Sales CRM)</h2>
+            <p class="text-xs text-slate-500">Bảo vệ bởi Supabase RLS — Chỉ Ban Quản trị và Phòng Kinh doanh được truy cập.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="lead-search" type="search" placeholder="Tìm tên, SĐT, công ty..." class="text-xs border border-slate-300 rounded-xl px-3.5 py-2.5 bg-white w-52" />
+            <select id="lead-filter-status" class="text-xs font-bold border border-slate-300 rounded-xl px-3 py-2.5 bg-white">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="new">Mới</option>
+              <option value="discussing">Đang trao đổi</option>
+              <option value="closed">Đã chốt</option>
+              <option value="archived">Lưu trữ</option>
+            </select>
+            <button id="btn-export-leads" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow transition">
+              📥 Xuất Excel (CSV)
+            </button>
+          </div>
+        </div>
+        <div id="leads-list-wrap" class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-x-auto"></div>
+      </section>
+
+      <!-- PHÂN HỆ 4: QUẢN LÝ TÀI KHOẢN & NHẬT KÝ KIỂM TOÁN (CHỈ super_admin) -->
+      <section id="tab-users" class="tab-panel hidden space-y-8">
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+            <h3 class="text-lg font-black text-[#0b2447]">Tạo Tài Khoản Nhân Viên Nội Bộ</h3>
+            <p class="text-xs text-slate-500">Mật khẩu bắt buộc ≥ 10 ký tự gồm chữ HOA, chữ thường, số và ký tự đặc biệt.</p>
+            <form id="create-user-form" class="space-y-3">
+              <input name="full_name" required placeholder="Họ và tên nhân viên *" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+              <input name="email" type="email" required placeholder="Email công ty *" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+              <input name="password" type="password" required placeholder="Mật khẩu mạnh (≥ 10 ký tự) *" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+              <select name="role" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white">
+                <option value="content_editor">content_editor (Marketing / Sản phẩm & Tin tức)</option>
+                <option value="sales_crm">sales_crm (Kinh doanh / Sales CRM Đối tác)</option>
+                <option value="super_admin">super_admin (Ban Quản trị / Toàn quyền)</option>
+              </select>
+              <button type="submit" class="w-full bg-[#0b2447] hover:bg-[#0e4da4] text-white text-xs font-extrabold py-3 rounded-xl transition">
+                + Cấp Tài Khoản Nội Bộ
+              </button>
+            </form>
+          </div>
+          <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+            <h3 class="text-lg font-black text-[#0b2447]">Danh Sách Phân Quyền (RBAC 3 Cấp)</h3>
+            <div id="users-list-wrap" class="overflow-x-auto"></div>
+          </div>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-black text-[#0b2447]">Nhật Ký Kiểm Toán Hệ Thống (Audit Logs)</h3>
+            <button id="btn-refresh-audit" class="text-xs font-bold text-[#0e4da4] hover:underline">↻ Làm mới</button>
+          </div>
+          <div id="audit-list-wrap" class="overflow-x-auto"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL FORM THÊM / SỬA SẢN PHẨM -->
+  <div id="product-editor-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl">
+      <button onclick="document.getElementById('product-editor-modal').classList.add('hidden')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 font-bold">✕</button>
+      <h3 id="prod-modal-title" class="text-xl font-black text-[#0b2447] mb-5">Thêm Sản Phẩm Mới</h3>
+      <form id="product-editor-form" class="space-y-4 text-sm">
+        <input type="hidden" name="id" />
+        <div class="grid sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">Thị trường *</label>
+            <select name="market_type" class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-white">
+              <option value="domestic">Nội địa (domestic)</option>
+              <option value="export">Xuất khẩu (export)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Danh mục *</label>
+            <select name="category" class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-white">
+              <option value="bot-giat">Bột giặt</option>
+              <option value="nuoc-giat">Nước giặt xả</option>
+              <option value="rua-chen">Nước rửa chén</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Thương hiệu *</label>
+            <input name="brand" required placeholder="Vì Dân, VICO 5S, VF..." class="w-full rounded-xl border border-slate-300 px-3 py-2" />
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div><label class="block text-xs font-bold mb-1">Tên sản phẩm (VI) *</label><input name="name_vi" required class="w-full rounded-xl border border-slate-300 px-3 py-2" /></div>
+          <div><label class="block text-xs font-bold mb-1">Product Name (EN)</label><input name="name_en" class="w-full rounded-xl border border-slate-300 px-3 py-2" /></div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div><label class="block text-xs font-bold mb-1">Nhãn nổi bật (VI)</label><input name="badge_vi" placeholder="VD: Thương hiệu Quốc gia" class="w-full rounded-xl border border-slate-300 px-3 py-2" /></div>
+          <div><label class="block text-xs font-bold mb-1">Badge (EN)</label><input name="badge_en" placeholder="e.g. Vietnam National Brand" class="w-full rounded-xl border border-slate-300 px-3 py-2" /></div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div><label class="block text-xs font-bold mb-1">Mô tả ngắn (VI)</label><textarea name="short_desc_vi" rows="2" class="w-full rounded-xl border border-slate-300 px-3 py-2"></textarea></div>
+          <div><label class="block text-xs font-bold mb-1">Short Description (EN)</label><textarea name="short_desc_en" rows="2" class="w-full rounded-xl border border-slate-300 px-3 py-2"></textarea></div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div><label class="block text-xs font-bold mb-1">Cam kết an toàn (VI, mỗi dòng 1 ý)</label><textarea name="safety_vi" rows="3" class="w-full rounded-xl border border-slate-300 px-3 py-2"></textarea></div>
+          <div><label class="block text-xs font-bold mb-1">Safety Points (EN, 1 per line)</label><textarea name="safety_en" rows="3" class="w-full rounded-xl border border-slate-300 px-3 py-2"></textarea></div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div><label class="block text-xs font-bold mb-1">Quy cách đóng gói (VI)</label><input name="variants_vi" class="w-full rounded-xl border border-slate-300 px-3 py-2" /></div>
+          <div><label class="block text-xs font-bold mb-1">Pack Sizes (EN)</label><input name="variants_en" class="w-full rounded-xl border border-slate-300 px-3 py-2" /></div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2">
+          <label class="block text-xs font-bold text-[#0b2447]">Hình ảnh sản phẩm (Tải lên Supabase Storage ≤ 3MB) *</label>
+          <div class="flex flex-wrap items-center gap-3">
+            <input id="prod-image-file" type="file" accept="image/jpeg,image/png,image/webp" class="text-xs" />
+            <input name="image_url" required placeholder="Hoặc dán URL ảnh công khai..." class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs bg-white" />
+          </div>
+          <img id="prod-image-preview" src="" alt="" class="hidden h-28 rounded-xl border border-slate-200 bg-white object-contain p-1" />
+        </div>
+        <div class="flex items-center justify-between pt-2">
+          <label class="inline-flex items-center gap-2 text-xs font-bold"><input type="checkbox" name="is_published" checked /> Hiển thị công khai trên Website</label>
+          <button type="submit" class="bg-[#0e4da4] hover:bg-blue-800 text-white font-extrabold px-6 py-2.5 rounded-xl shadow transition">Lưu Sản Phẩm</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL FORM SOẠN / SỬA TIN TỨC -->
+  <div id="news-editor-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl">
+      <button onclick="document.getElementById('news-editor-modal').classList.add('hidden')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 font-bold">✕</button>
+      <h3 id="news-modal-title" class="text-xl font-black text-[#0b2447] mb-5">Soạn Bài Viết Mới</h3>
+      <form id="news-editor-form" class="space-y-4 text-sm">
+        <input type="hidden" name="id" />
+        <div class="grid sm:grid-cols-3 gap-3">
+          <div><label class="block text-xs font-bold mb-1">Danh mục (VI)</label><input name="category_vi" value="Tin doanh nghiệp" class="w-full rounded-xl border border-slate-300 px-3 py-2" /></div>
+          <div><label class="block text-xs font-bold mb-1">Category (EN)</label><input name="category_en" value="Corporate News" class="w-full rounded-xl border border-slate-300 px-3 py-2" /></div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Trạng thái</label>
+            <select name="status" class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-white">
+              <option value="published">Xuất bản (published)</option>
+              <option value="draft">Bản nháp (draft)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div><label class="block text-xs font-bold mb-1">Tiêu đề (VI) *</label><input name="title_vi" required class="w-full rounded-xl border border-slate-300 px-3 py-2" /></div>
+          <div><label class="block text-xs font-bold mb-1">Title (EN)</label><input name="title_en" class="w-full rounded-xl border border-slate-300 px-3 py-2" /></div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div><label class="block text-xs font-bold mb-1">Tóm tắt (VI)</label><textarea name="summary_vi" rows="2" class="w-full rounded-xl border border-slate-300 px-3 py-2"></textarea></div>
+          <div><label class="block text-xs font-bold mb-1">Summary (EN)</label><textarea name="summary_en" rows="2" class="w-full rounded-xl border border-slate-300 px-3 py-2"></textarea></div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div><label class="block text-xs font-bold mb-1">Nội dung chi tiết (VI)</label><textarea name="content_vi" rows="5" class="w-full rounded-xl border border-slate-300 px-3 py-2"></textarea></div>
+          <div><label class="block text-xs font-bold mb-1">Full Content (EN)</label><textarea name="content_en" rows="5" class="w-full rounded-xl border border-slate-300 px-3 py-2"></textarea></div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2">
+          <label class="block text-xs font-bold text-[#0b2447]">Ảnh đại diện bài viết (Supabase Storage ≤ 3MB)</label>
+          <div class="flex flex-wrap items-center gap-3">
+            <input id="news-image-file" type="file" accept="image/jpeg,image/png,image/webp" class="text-xs" />
+            <input name="cover_image_url" placeholder="Hoặc dán URL ảnh..." class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs bg-white" />
+          </div>
+          <img id="news-image-preview" src="" alt="" class="hidden h-28 rounded-xl border border-slate-200 bg-white object-cover" />
+        </div>
+        <div class="flex justify-end pt-2">
+          <button type="submit" class="bg-[#0e4da4] hover:bg-blue-800 text-white font-extrabold px-6 py-2.5 rounded-xl shadow transition">Lưu Bài Viết</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="./portal.js"></script>
+</body>
+</html>

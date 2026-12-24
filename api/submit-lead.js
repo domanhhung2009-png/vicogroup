@@ -1,14 +1,14 @@
-// Vercel Serverless Function (Chuẩn Web Lớp 2, 8, 9, 12)
+// Public Partnership Lead Submission API (Chuẩn Web Lớp 2, 8, 9, 12)
 // Endpoint: POST /api/submit-lead
-
-const RATE_LIMIT_WINDOW_MS = 60 * 1000;
-const MAX_REQUESTS_PER_WINDOW = 5;
-const ipMemoryStore = new Map();
-
-function sanitizeText(str, maxLen = 300) {
-  if (typeof str !== 'string') return '';
-  return str.replace(/[<>]/g, '').trim().slice(0, maxLen);
-}
+const {
+  isSupabaseConfigured,
+  getClientIp,
+  hashIp,
+  sanitizeText,
+  parseBody,
+  checkRateLimit,
+  supabaseFetch,
+} = require('./_lib/security');
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
@@ -16,31 +16,45 @@ module.exports = async (req, res) => {
   }
 
   try {
-    const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
-    const now = Date.now();
-    const record = ipMemoryStore.get(ip) || { count: 0, start: now };
-    if (now - record.start > RATE_LIMIT_WINDOW_MS) {
-      record.count = 1;
-      record.start = now;
-    } else {
-      record.count += 1;
-    }
-    ipMemoryStore.set(ip, record);
-
-    if (record.count > MAX_REQUESTS_PER_WINDOW) {
+    const ip = getClientIp(req);
+    const rl = await checkRateLimit(`lead:${hashIp(ip)}`, 5, 60);
+    if (!rl.allowed) {
       return res.status(429).json({ error: 'Bạn gửi yêu cầu quá nhanh. Vui lòng thử lại sau 1 phút.' });
     }
 
-    const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
-    const allowedTypes = ['PARTNER', 'PRODUCTION', 'DISTRIBUTION', 'EXPORT', 'OEM', 'NPP'];
-    const type = allowedTypes.includes(body.type) ? body.type : 'PARTNER';
-    const name = sanitizeText(body.name, 120);
-    const phone = sanitizeText(body.phone, 20);
-    const company = sanitizeText(body.company, 150);
-    const details = sanitizeText(body.details, 500);
+    const body = parseBody(req);
+    const fullName = sanitizeText(body.name, 120);
+    const phone = sanitizeText(body.phone, 24);
+    const company = sanitizeText(body.company, 160);
+    const purpose = sanitizeText(body.scope || body.purpose, 160) || 'Hợp tác Sản xuất theo yêu cầu kỹ thuật';
+    const message = sanitizeText(body.note || body.details || body.message, 1000);
 
-    if (!type || !name || !/^[0-9+\-\s]{8,16}$/.test(phone)) {
-      return res.status(400).json({ error: 'Vui lòng nhập đầy đủ Họ tên và Số điện thoại hợp lệ.' });
+    if (fullName.length < 2 || !/^[0-9+\-\s()]{8,20}$/.test(phone)) {
+      return res.status(400).json({ error: 'Vui lòng nhập đầy đủ Họ tên và Số điện thoại hợp lệ (8–15 chữ số).' });
+    }
+
+    const leadCode = 'VICO-' + Date.now().toString().slice(-6) + Math.floor(10 + Math.random() * 89);
+
+    if (isSupabaseConfigured()) {
+      const dbRes = await supabaseFetch('/rest/v1/partner_leads', {
+        method: 'POST',
+        useServiceRole: true,
+        headers: { Prefer: 'return=minimal' },
+        body: {
+          lead_code: leadCode,
+          purpose,
+          full_name: fullName,
+          phone,
+          company,
+          message,
+          status: 'new',
+          source_ip_hash: hashIp(ip),
+        },
+      });
+      if (!dbRes.ok) {
+        console.error('[submit-lead db error]', dbRes.status);
+        return res.status(500).json({ error: 'Không thể lưu yêu cầu lúc này. Vui lòng gọi Hotline 1800 558 829.' });
+      }
     }
 
     if (process.env.GOOGLE_SHEETS_WEBHOOK_URL) {
@@ -49,12 +63,17 @@ module.exports = async (req, res) => {
       await fetch(process.env.GOOGLE_SHEETS_WEBHOOK_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type, name, phone, company, details, createdAt: new Date().toISOString() }),
+        body: JSON.stringify({ leadCode, purpose, fullName, phone, company, message, createdAt: new Date().toISOString() }),
         signal: controller.signal,
       }).finally(() => clearTimeout(timeout));
     }
 
-    return res.status(200).json({ ok: true, message: 'Đã tiếp nhận yêu cầu thành công.' });
+    return res.status(200).json({
+      ok: true,
+      leadCode,
+      storedInDb: isSupabaseConfigured(),
+      message: 'Đã tiếp nhận thông tin kết nối hợp tác thành công.',
+    });
   } catch (err) {
     console.error('[api/submit-lead error]', err.message);
     return res.status(500).json({ error: 'Hệ thống đang bận, vui lòng liên hệ Hotline 1800 558 829.' });

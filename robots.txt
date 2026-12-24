@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /vico-portal
+Disallow: /vico-portal/
+Disallow: /api/
