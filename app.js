@@ -77,7 +77,8 @@
       heroBadge: '★ VỊ THẾ DẪN ĐẦU TỪ 1994 • CHUẨN MỰC SẢN XUẤT ĐẲNG CẤP QUỐC TẾ',
       heroTitle: 'Vị Thế Dẫn Đầu Ngành Sản Xuất Chất Tẩy Rửa Việt Nam',
       heroSub: 'Hơn 3 thập kỷ kiến tạo chuẩn mực công nghiệp với hệ thống 05 nhà máy quy mô trên 300.000 tấn/năm. VICO tự hào là nhà sản xuất chiến lược đứng sau những tiêu chuẩn khắt khe nhất của các tập đoàn hàng đầu từ Hoa Kỳ, Nhật Bản, Đức, Singapore và Thái Lan như P&G, Kao, Metro, Wilmar, Toyota Tsusho — khẳng định vị thế dẫn đầu số 1 tại Việt Nam.',
-      heroHistoryLink: 'Khám phá lịch sử hơn 30 năm VICO →',
+      heroHistoryLink: 'Khám phá lịch sử hơn 30 năm VICO ▼',
+      heroHistoryCloseLink: 'Thu gọn lịch sử VICO ▲',
       heroPlantHeader: '★ HÌNH ẢNH THỰC TẾ HỆ THỐNG 05 NHÀ MÁY VICO',
       heroCta1: 'Hồ sơ Năng lực',
       heroCta2: 'Kết nối Hợp tác',
@@ -258,7 +259,8 @@
       heroBadge: '★ MARKET LEADER SINCE 1994 • WORLD-CLASS MANUFACTURING BENCHMARK',
       heroTitle: 'Vietnam’s Foremost Leader in Detergent & Home Care Manufacturing',
       heroSub: 'Over three decades setting industrial benchmarks with 05 modern plants exceeding 300,000 tons/year. VICO stands proudly as the trusted manufacturing powerhouse behind the world’s strictest corporate standards from the United States, Japan, Germany, Singapore, and Thailand — including P&G, Kao, Metro, Wilmar, and Toyota Tsusho.',
-      heroHistoryLink: 'Explore VICO’s 30+ Year Heritage →',
+      heroHistoryLink: 'Explore VICO’s 30+ Year Heritage ▼',
+      heroHistoryCloseLink: 'Collapse VICO Heritage ▲',
       heroPlantHeader: '★ ACTUAL FACILITIES OF VICO’S 05 MANUFACTURING PLANTS',
       heroCta1: 'Capability Profile',
       heroCta2: 'Partner With Us',
@@ -635,30 +637,28 @@
 
   let isHistoryOpen = false;
   function updateHistoryToggleLabel() {
-    const badge = document.getElementById('hist-toggle-badge');
-    if (badge) badge.textContent = isHistoryOpen ? t('histCloseBtn') : t('histOpenBtn');
+    const heroBtn = document.getElementById('btn-hero-history');
+    if (heroBtn) heroBtn.textContent = isHistoryOpen ? t('heroHistoryCloseLink') : t('heroHistoryLink');
   }
 
   function initHistoryAccordion() {
-    const btn = document.getElementById('btn-toggle-history');
     const panel = document.getElementById('history-panel');
     const heroBtn = document.getElementById('btn-hero-history');
-    if (!btn || !panel) return;
+    const closeTop = document.getElementById('btn-close-history');
+    const closeBottom = document.getElementById('btn-close-history-bottom');
+    if (!heroBtn || !panel) return;
 
     function setHistoryState(open) {
       isHistoryOpen = open;
       panel.classList.toggle('hidden', !isHistoryOpen);
-      btn.setAttribute('aria-expanded', String(isHistoryOpen));
+      heroBtn.setAttribute('aria-expanded', String(isHistoryOpen));
       updateHistoryToggleLabel();
       if (isHistoryOpen) bindZoomButtons(panel);
     }
 
-    btn.addEventListener('click', () => setHistoryState(!isHistoryOpen));
-
-    heroBtn?.addEventListener('click', () => {
-      setHistoryState(true);
-      btn.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
+    heroBtn.addEventListener('click', () => setHistoryState(!isHistoryOpen));
+    closeTop?.addEventListener('click', () => setHistoryState(false));
+    closeBottom?.addEventListener('click', () => setHistoryState(false));
   }
 
   function renderCapacityCategories() {

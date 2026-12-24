@@ -68,8 +68,8 @@
           <div class="w-20 h-1 rounded-full vico-gold-line"></div>
           <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
             <span data-i18n="heroSub">Hơn 3 thập kỷ kiến tạo chuẩn mực công nghiệp với hệ thống 05 nhà máy quy mô trên 300.000 tấn/năm. VICO tự hào là nhà sản xuất chiến lược đứng sau những tiêu chuẩn khắt khe nhất của các tập đoàn hàng đầu từ Hoa Kỳ, Nhật Bản, Đức, Singapore và Thái Lan như P&G, Kao, Metro, Wilmar, Toyota Tsusho — khẳng định vị thế dẫn đầu số 1 tại Việt Nam.</span>
-            <button id="btn-hero-history" type="button" data-i18n="heroHistoryLink" class="inline-flex items-center gap-1 ml-1.5 font-extrabold text-[#0e4da4] hover:text-amber-700 underline decoration-amber-500/70 decoration-2 underline-offset-4 transition cursor-pointer">
-              Khám phá lịch sử hơn 30 năm VICO →
+            <button id="btn-hero-history" type="button" aria-expanded="false" data-i18n="heroHistoryLink" class="inline-flex items-center gap-1 ml-1.5 font-extrabold text-[#0e4da4] hover:text-amber-700 underline decoration-amber-500/70 decoration-2 underline-offset-4 transition cursor-pointer">
+              Khám phá lịch sử hơn 30 năm VICO ▼
             </button>
           </p>
           <div class="flex flex-wrap gap-3.5 pt-2">
@@ -122,6 +122,101 @@
           </div>
         </div>
       </div>
+
+      <!-- BẢNG LỊCH SỬ HÀO HÙNG MỞ BUNG NGAY TẠI HERO (KHÔNG CUỘN TRANG) -->
+      <div id="history-panel" class="hidden mt-8 bg-white border-2 border-amber-300/80 rounded-3xl shadow-2xl overflow-hidden">
+        <div class="px-6 sm:px-8 py-4 bg-gradient-to-r from-[#0b2447] to-[#0e4da4] text-white flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span data-i18n="histAccordionTag" class="text-xs font-extrabold uppercase tracking-widest text-amber-300">★ HỒ SƠ TẬP ĐOÀN • LỊCH SỬ HƠN 30 NĂM VICO</span>
+          </div>
+          <button id="btn-close-history" type="button" data-i18n="histCloseBtn" class="bg-white/15 hover:bg-amber-400 hover:text-slate-950 text-white text-xs font-extrabold px-4 py-1.5 rounded-full transition">
+            Thu gọn ▲
+          </button>
+        </div>
+
+        <div class="p-6 sm:p-8 lg:p-10 space-y-10 bg-white">
+          <!-- Khối 1: Câu chuyện Lịch sử + 3 Chỉ số tăng trưởng -->
+          <div class="grid lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-8 space-y-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-1 rounded-full vico-gold-line"></div>
+                <span data-i18n="histStoryTag" class="text-xs font-extrabold uppercase tracking-widest text-[#0e4da4]">GIỚI THIỆU & HÀNH TRÌNH PHÁT TRIỂN</span>
+              </div>
+              <h3 data-i18n="histStoryTitle" class="text-2xl sm:text-3xl font-black text-[#0b2447] vn-safe-heading">
+                Hơn 3 Thập Kỷ Bản Lĩnh Tiên Phong — Từ Sao Biển (1994) Đến Tập Đoàn VICO Hàng Đầu Việt Nam
+              </h3>
+              <p data-i18n="histP1" class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                Công ty TNHH VICO được thành lập từ năm 1994 với tiền thân là Sao Biển và chính thức đổi tên thành Công ty TNHH VICO từ năm 1997. Là doanh nghiệp chuyên sản xuất, kinh doanh chất tẩy rửa, hóa mỹ phẩm và xuất nhập khẩu hóa chất chuyên ngành, trải qua hơn 30 năm phát triển bền bỉ và không ngừng đổi mới công nghệ, VICO đã vươn lên trở thành doanh nghiệp hàng đầu Việt Nam đi chinh phục thị trường thế giới.
+              </p>
+              <p data-i18n="histP2" class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                Không chỉ khẳng định uy tín vượt trội qua việc đáp ứng tiêu chuẩn sản xuất khắt khe của các tập đoàn đa quốc gia hàng đầu, VICO còn duy trì tốc độ tăng trưởng ổn định ở mức 2 con số hằng năm, phủ kín sản phẩm tại 63 tỉnh thành trên cả nước và sở hữu hệ sinh thái nhãn hiệu đa dạng phục vụ trọn vẹn nhu cầu chăm sóc gia đình – cá nhân.
+              </p>
+            </div>
+            <div class="lg:col-span-4 grid gap-3.5">
+              <div class="bg-gradient-to-br from-[#0b2447] to-[#0e4da4] text-white rounded-2xl p-5 shadow-md border border-amber-400/30">
+                <div data-i18n="histKpi1Val" class="text-2xl sm:text-3xl font-black text-amber-300">Tăng trưởng 2 con số</div>
+                <div data-i18n="histKpi1Desc" class="text-xs text-blue-100 mt-1">Duy trì đà tăng trưởng bền vững liên tục hằng năm suốt hơn 30 năm phát triển.</div>
+              </div>
+              <div class="bg-[#f4f9ff] border border-sky-200 rounded-2xl p-5">
+                <div data-i18n="histKpi2Val" class="text-2xl sm:text-3xl font-black text-[#0e4da4]">63 Tỉnh Thành</div>
+                <div data-i18n="histKpi2Desc" class="text-xs text-slate-600 mt-1">Sản phẩm VICO phủ kín toàn bộ 63 tỉnh thành trên khắp cả nước.</div>
+              </div>
+              <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-5">
+                <div data-i18n="histKpi3Val" class="text-2xl sm:text-3xl font-black text-amber-700">1994 → 2026</div>
+                <div data-i18n="histKpi3Desc" class="text-xs text-slate-700 mt-1">Hơn 3 thập kỷ đổi mới công nghệ, tự chủ nguyên liệu và vươn tầm quốc tế.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Khối 2: Dòng thời gian phát triển -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h4 data-i18n="histTimelineTitle" class="text-lg sm:text-xl font-black text-[#0b2447] vn-safe-heading">
+                Hành Trình Các Cột Mốc Phát Triển (1994 – 2022)
+              </h4>
+              <span data-i18n="clickToZoom" class="text-xs font-semibold text-slate-500">Bấm ảnh để phóng to</span>
+            </div>
+            <div data-zoom-img="./assets/factory/intro-1.jpg" data-zoom-cap="Hành trình hơn 30 năm phát triển của Công ty TNHH VICO (1994 – 2022)" class="btn-zoom-img cursor-zoom-in rounded-2xl overflow-hidden border border-sky-200 shadow-sm bg-slate-50">
+              <img src="./assets/factory/intro-1.jpg" alt="Hành trình phát triển VICO 1994-2022" class="w-full h-auto object-cover hover:scale-[1.01] transition duration-300" loading="lazy" />
+            </div>
+          </div>
+
+          <!-- Khối 3: Hệ sinh thái Nhãn hiệu Độc quyền của VICO -->
+          <div class="space-y-4">
+            <div>
+              <span data-i18n="histBrandsTag" class="text-xs font-extrabold uppercase tracking-widest text-emerald-700">CHỦ SỞ HỮU HỆ SINH THÁI THƯƠNG HIỆU ĐA DẠNG</span>
+              <h4 data-i18n="histBrandsTitle" class="text-lg sm:text-xl font-black text-[#0b2447] vn-safe-heading mt-0.5">
+                Danh Mục Các Nhãn Hiệu Nổi Tiếng Thuộc Sở Hữu Của VICO
+              </h4>
+            </div>
+            <div id="brand-ecosystem-grid" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
+          </div>
+
+          <!-- Khối 4: Tầm nhìn, Sứ mệnh & Mục tiêu 2030 -->
+          <div class="space-y-4 pt-2 border-t border-slate-200">
+            <div class="flex items-center justify-between gap-2">
+              <h4 data-i18n="histVisionTitle" class="text-lg sm:text-xl font-black text-[#0b2447] vn-safe-heading">
+                Tầm Nhìn, Sứ Mệnh & Khát Vọng Chiến Lược Đến Năm 2030
+              </h4>
+              <span data-i18n="clickToZoom" class="text-xs font-semibold text-slate-500">Bấm ảnh để phóng to</span>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-6">
+              <div data-zoom-img="./assets/factory/intro-3.jpg" data-zoom-cap="Tầm nhìn, Sứ mệnh và 5 Kim chỉ nam xuyên suốt của VICO" class="btn-zoom-img cursor-zoom-in rounded-2xl overflow-hidden border border-sky-200 shadow-sm bg-white">
+                <img src="./assets/factory/intro-3.jpg" alt="Tầm nhìn Sứ mệnh VICO" class="w-full h-auto object-cover hover:scale-[1.01] transition duration-300" loading="lazy" />
+              </div>
+              <div data-zoom-img="./assets/factory/intro-2.jpg" data-zoom-cap="Mục tiêu chiến lược của VICO đến năm 2030 (Doanh thu 3.000 tỷ đồng, 15% thị phần)" class="btn-zoom-img cursor-zoom-in rounded-2xl overflow-hidden border border-sky-200 shadow-sm bg-white">
+                <img src="./assets/factory/intro-2.jpg" alt="Mục tiêu VICO đến năm 2030" class="w-full h-auto object-cover hover:scale-[1.01] transition duration-300" loading="lazy" />
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-center pt-2">
+            <button id="btn-close-history-bottom" type="button" data-i18n="histCloseBtn" class="bg-[#0b2447] hover:bg-[#0e4da4] text-white text-xs sm:text-sm font-extrabold px-6 py-2.5 rounded-xl shadow transition">
+              Thu gọn ▲
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- Thanh Bảo chứng 5 Logo Đối tác Toàn cầu (Lớn, Nổi Bật Trải Đều 5 Cột) -->
@@ -148,104 +243,6 @@
           </p>
         </div>
         <div id="core-strengths-grid" class="grid md:grid-cols-2 lg:grid-cols-5 gap-5"></div>
-
-        <!-- KHỐI GẤP GỌN (ACCORDION): LỊCH SỬ HÌNH THÀNH & HỆ SINH THÁI THƯƠNG HIỆU VICO -->
-        <div class="mt-10 bg-white border-2 border-amber-300/75 rounded-3xl shadow-md overflow-hidden">
-          <button id="btn-toggle-history" type="button" aria-expanded="false" class="w-full px-6 sm:px-8 py-5 sm:py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-left bg-gradient-to-r from-[#fffdf7] via-white to-[#f4f9ff] hover:from-amber-50/70 transition">
-            <div class="space-y-1">
-              <span data-i18n="histAccordionTag" class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-widest text-amber-800 bg-amber-100/80 border border-amber-200 px-3 py-0.5 rounded-full">
-                ★ HỒ SƠ TẬP ĐOÀN • TÌM HIỂU SÂU HƠN
-              </span>
-              <h3 data-i18n="histAccordionTitle" class="text-lg sm:text-2xl font-black text-[#0b2447] vn-safe-heading">
-                Lịch Sử Hơn 30 Năm Hình Thành, Hệ Sinh Thái Thương Hiệu & Tầm Nhìn 2030
-              </h3>
-              <p data-i18n="histAccordionSub" class="text-xs sm:text-sm text-slate-600">
-                Từ khởi đầu năm 1994 đến vị thế tập đoàn dẫn đầu tăng trưởng 2 con số hằng năm, phủ kín 63 tỉnh thành và vươn ra thị trường thế giới.
-              </p>
-            </div>
-            <span id="hist-toggle-badge" data-i18n="histOpenBtn" class="inline-flex items-center justify-center gap-2 shrink-0 bg-[#0b2447] hover:bg-[#0e4da4] text-white text-xs sm:text-sm font-extrabold px-5 py-3 rounded-xl shadow transition">
-              Mở rộng xem chi tiết ▼
-            </span>
-          </button>
-
-          <!-- Nội dung mở rộng (Mặc định ẩn) -->
-          <div id="history-panel" class="hidden border-t border-amber-200/70 p-6 sm:p-8 lg:p-10 space-y-10 bg-white">
-            <!-- Khối 1: Câu chuyện Lịch sử + 3 Chỉ số tăng trưởng -->
-            <div class="grid lg:grid-cols-12 gap-8 items-start">
-              <div class="lg:col-span-8 space-y-4">
-                <div class="flex items-center gap-3">
-                  <div class="w-10 h-1 rounded-full vico-gold-line"></div>
-                  <span data-i18n="histStoryTag" class="text-xs font-extrabold uppercase tracking-widest text-[#0e4da4]">GIỚI THIỆU & HÀNH TRÌNH PHÁT TRIỂN</span>
-                </div>
-                <h4 data-i18n="histStoryTitle" class="text-2xl sm:text-3xl font-black text-[#0b2447] vn-safe-heading">
-                  Hơn 3 Thập Kỷ Bản Lĩnh Tiên Phong — Từ Sao Biển (1994) Đến Tập Đoàn VICO Hàng Đầu Việt Nam
-                </h4>
-                <p data-i18n="histP1" class="text-sm sm:text-base text-slate-700 leading-relaxed">
-                  <strong>Công ty TNHH VICO</strong> được thành lập từ năm <strong>1994</strong> với tiền thân là <strong>Sao Biển</strong> và chính thức mang tên <strong>Công ty TNHH VICO</strong> từ năm <strong>1997</strong>. Chuyên sâu trong lĩnh vực sản xuất, kinh doanh chất tẩy rửa, hóa mỹ phẩm và xuất nhập khẩu hóa chất chuyên ngành, trải qua hơn 30 năm phát triển bền bỉ và không ngừng đổi mới công nghệ, VICO đã vươn lên trở thành doanh nghiệp hàng đầu Việt Nam tự tin chinh phục thị trường thế giới.
-                </p>
-                <p data-i18n="histP2" class="text-sm sm:text-base text-slate-700 leading-relaxed">
-                  Không chỉ khẳng định uy tín vượt trội qua việc đáp ứng tiêu chuẩn sản xuất khắt khe của các tập đoàn đa quốc gia hàng đầu thế giới, VICO còn duy trì <strong>tốc độ tăng trưởng ổn định ở mức 2 con số hằng năm</strong>, xây dựng mạng lưới phân phối <strong>phủ kín 63 tỉnh thành trên cả nước</strong> và sở hữu hệ sinh thái nhãn hiệu đa dạng phục vụ trọn vẹn nhu cầu chăm sóc gia đình – cá nhân.
-                </p>
-              </div>
-              <div class="lg:col-span-4 grid gap-3.5">
-                <div class="bg-gradient-to-br from-[#0b2447] to-[#0e4da4] text-white rounded-2xl p-5 shadow-md border border-amber-400/30">
-                  <div data-i18n="histKpi1Val" class="text-2xl sm:text-3xl font-black text-amber-300">Tăng trưởng 2 con số</div>
-                  <div data-i18n="histKpi1Desc" class="text-xs text-blue-100 mt-1">Duy trì đà tăng trưởng bền vững liên tục hằng năm suốt hơn 30 năm phát triển.</div>
-                </div>
-                <div class="bg-[#f4f9ff] border border-sky-200 rounded-2xl p-5">
-                  <div data-i18n="histKpi2Val" class="text-2xl sm:text-3xl font-black text-[#0e4da4]">63 Tỉnh Thành</div>
-                  <div data-i18n="histKpi2Desc" class="text-xs text-slate-600 mt-1">Sản phẩm VICO phủ kín toàn bộ 63 tỉnh thành trên khắp cả nước.</div>
-                </div>
-                <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-5">
-                  <div data-i18n="histKpi3Val" class="text-2xl sm:text-3xl font-black text-amber-700">1994 → 2026</div>
-                  <div data-i18n="histKpi3Desc" class="text-xs text-slate-700 mt-1">Hơn 3 thập kỷ đổi mới công nghệ, tự chủ nguyên liệu và vươn tầm quốc tế.</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Khối 2: Dòng thời gian phát triển (Ảnh chính thức intro-1.jpg) -->
-            <div class="space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <h4 data-i18n="histTimelineTitle" class="text-lg sm:text-xl font-black text-[#0b2447] vn-safe-heading">
-                  Hành Trình Các Cột Mốc Phát Triển (1994 – 2022)
-                </h4>
-                <span data-i18n="clickToZoom" class="text-xs font-semibold text-slate-500">Bấm ảnh để phóng to</span>
-              </div>
-              <div data-zoom-img="./assets/factory/intro-1.jpg" data-zoom-cap="Hành trình hơn 30 năm phát triển của Công ty TNHH VICO (1994 – 2022)" class="btn-zoom-img cursor-zoom-in rounded-2xl overflow-hidden border border-sky-200 shadow-sm bg-slate-50">
-                <img src="./assets/factory/intro-1.jpg" alt="Hành trình phát triển VICO 1994-2022" class="w-full h-auto object-cover hover:scale-[1.01] transition duration-300" loading="lazy" />
-              </div>
-            </div>
-
-            <!-- Khối 3: Hệ sinh thái Nhãn hiệu Độc quyền của VICO -->
-            <div class="space-y-4">
-              <div>
-                <span data-i18n="histBrandsTag" class="text-xs font-extrabold uppercase tracking-widest text-emerald-700">CHỦ SỞ HỮU HỆ SINH THÁI THƯƠNG HIỆU ĐA DẠNG</span>
-                <h4 data-i18n="histBrandsTitle" class="text-lg sm:text-xl font-black text-[#0b2447] vn-safe-heading mt-0.5">
-                  Danh Mục Các Nhãn Hiệu Nổi Tiếng Thuộc Sở Hữu Của VICO
-                </h4>
-              </div>
-              <div id="brand-ecosystem-grid" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
-            </div>
-
-            <!-- Khối 4: Tầm nhìn, Sứ mệnh & Mục tiêu 2030 (Ảnh thật intro-3.jpg & intro-2.jpg) -->
-            <div class="space-y-4 pt-2 border-t border-slate-200">
-              <div class="flex items-center justify-between gap-2">
-                <h4 data-i18n="histVisionTitle" class="text-lg sm:text-xl font-black text-[#0b2447] vn-safe-heading">
-                  Tầm Nhìn, Sứ Mệnh & Khát Vọng Chiến Lược Đến Năm 2030
-                </h4>
-                <span data-i18n="clickToZoom" class="text-xs font-semibold text-slate-500">Bấm ảnh để phóng to</span>
-              </div>
-              <div class="grid lg:grid-cols-2 gap-6">
-                <div data-zoom-img="./assets/factory/intro-3.jpg" data-zoom-cap="Tầm nhìn, Sứ mệnh và 5 Kim chỉ nam xuyên suốt của VICO" class="btn-zoom-img cursor-zoom-in rounded-2xl overflow-hidden border border-sky-200 shadow-sm bg-white">
-                  <img src="./assets/factory/intro-3.jpg" alt="Tầm nhìn Sứ mệnh VICO" class="w-full h-auto object-cover hover:scale-[1.01] transition duration-300" loading="lazy" />
-                </div>
-                <div data-zoom-img="./assets/factory/intro-2.jpg" data-zoom-cap="Mục tiêu chiến lược của VICO đến năm 2030 (Doanh thu 3.000 tỷ đồng, 15% thị phần)" class="btn-zoom-img cursor-zoom-in rounded-2xl overflow-hidden border border-sky-200 shadow-sm bg-white">
-                  <img src="./assets/factory/intro-2.jpg" alt="Mục tiêu VICO đến năm 2030" class="w-full h-auto object-cover hover:scale-[1.01] transition duration-300" loading="lazy" />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   </section>
