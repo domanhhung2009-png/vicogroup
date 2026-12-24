@@ -12,6 +12,24 @@ window.VICO_DATA = {
     websiteOld: 'https://vicogroup.com.vn/',
   },
 
+  heroFactorySlides: [
+    {
+      img: './assets/factory/capacity-2.jpg',
+      caption: 'Hệ thống 05 Nhà máy quy mô lớn tại Hải Phòng & Bình Dương — Chuẩn mực sản xuất hàng đầu Việt Nam',
+      captionEn: '05 Large-Scale Manufacturing Plants in Hai Phong & Binh Duong — Vietnam’s Leading Production Standard',
+    },
+    {
+      img: './assets/factory/intro-1.jpg',
+      caption: 'Hơn 30 năm kiến tạo vị thế dẫn đầu (1994–2026) • Phủ sóng toàn quốc & xuất khẩu toàn cầu',
+      captionEn: 'Over 30 Years Shaping Industry Leadership (1994–2026) • Nationwide & Global Footprint',
+    },
+    {
+      img: './assets/factory/capacity-1.jpg',
+      caption: 'Tổng công suất trên 300.000 tấn/năm — Tự chủ chuỗi cung ứng từ nguyên liệu gốc LAS đến thành phẩm',
+      captionEn: 'Over 300,000 Tons/Year Total Capacity — Vertically Integrated From LAS Raw Material to Finished Goods',
+    },
+  ],
+
   heroSlides: [
     {
       img: './assets/slides/vidan-thqg.jpg',
@@ -46,11 +64,11 @@ window.VICO_DATA = {
   ],
 
   partners: [
-    { name: 'Procter & Gamble (P&G)', img: './assets/partners/pg.jpg' },
-    { name: 'Kao (Japan)', img: './assets/partners/kao.jpg' },
-    { name: 'Metro Cash & Carry (Germany)', img: './assets/partners/metro.jpg' },
-    { name: 'Toyota Tsusho', img: './assets/partners/toyota.jpg' },
-    { name: 'Wilmar International', img: './assets/partners/wilmar.jpg' },
+    { name: 'Procter & Gamble (P&G)', country: 'Hoa Kỳ', countryEn: 'United States', img: './assets/partners/pg.jpg' },
+    { name: 'Kao Corporation', country: 'Nhật Bản', countryEn: 'Japan', img: './assets/partners/kao.jpg' },
+    { name: 'Metro / MM Mega Market', country: 'Đức • Thái Lan', countryEn: 'Germany • Thailand', img: './assets/partners/metro.jpg' },
+    { name: 'Toyota Tsusho', country: 'Nhật Bản', countryEn: 'Japan', img: './assets/partners/toyota.jpg' },
+    { name: 'Wilmar International', country: 'Singapore', countryEn: 'Singapore', img: './assets/partners/wilmar.jpg' },
   ],
 
   oemShowcase: [

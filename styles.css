@@ -9,11 +9,21 @@
 }
 
 .vico-hero-bg {
-  background: linear-gradient(135deg, #eff6ff 0%, #e0f2fe 52%, #f0fdf4 100%);
+  background: linear-gradient(135deg, #f8fbff 0%, #edf6ff 52%, #fffdf7 100%);
 }
 
 .vico-oem-bg {
   background: linear-gradient(180deg, #edf6ff 0%, #f8fbff 100%);
+}
+
+.vico-gold-line {
+  background: linear-gradient(90deg, #b45309 0%, #eab308 50%, #b45309 100%);
+}
+
+.vico-prestige-badge {
+  background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%);
+  border: 1px solid rgba(217, 119, 6, 0.35);
+  color: #92400e;
 }
 
 html {

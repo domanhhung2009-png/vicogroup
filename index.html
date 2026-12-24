@@ -52,75 +52,83 @@
   </header>
 
   <!-- ===================================================================== -->
-  <!-- MỤC 1: GIỚI THIỆU CÔNG TY VICO (HERO + ĐỐI TÁC + 5 ƯU ĐIỂM CỐT LÕI)  -->
+  <!-- MỤC 1: GIỚI THIỆU CÔNG TY VICO (HERO SANG TRỌNG + ĐỐI TÁC + 5 ƯU ĐIỂM) -->
   <!-- ===================================================================== -->
-  <section id="about-section" class="relative vico-hero-bg text-slate-900 overflow-hidden border-b border-sky-100">
+  <section id="about-section" class="relative vico-hero-bg text-slate-900 overflow-hidden border-b border-amber-200/60">
+    <div class="h-1 w-full vico-gold-line"></div>
     <div class="max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 py-12 lg:py-16">
       <div class="grid lg:grid-cols-12 gap-10 items-center">
-        <div class="lg:col-span-7 space-y-5">
-          <div data-i18n="heroBadge" class="inline-flex items-center gap-2 bg-white/90 border border-sky-200 text-[#0e4da4] text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-sm">
-            THÀNH LẬP TỪ 1994 • HƠN 30 NĂM TIÊN PHONG NGÀNH CHẤT TẨY RỬA VIỆT NAM
+        <div class="lg:col-span-6 space-y-5">
+          <div data-i18n="heroBadge" class="inline-flex items-center gap-2 vico-prestige-badge text-xs font-extrabold px-4 py-1.5 rounded-full shadow-sm">
+            ★ VỊ THẾ DẪN ĐẦU TỪ 1994 • CHUẨN MỰC SẢN XUẤT ĐẲNG CẤP QUỐC TẾ
           </div>
-          <h1 data-i18n="heroTitle" class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight vn-safe-heading text-[#0c2d57]">
-            Tập Đoàn Sản Xuất Chất Tẩy Rửa & Hóa Mỹ Phẩm Hàng Đầu Việt Nam
+          <h1 data-i18n="heroTitle" class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight vn-safe-heading text-[#0b2447]">
+            Vị Thế Dẫn Đầu Ngành Sản Xuất Chất Tẩy Rửa Việt Nam
           </h1>
-          <p data-i18n="heroSub" class="text-base sm:text-lg text-slate-700 leading-relaxed max-w-2xl">
-            Với hơn 30 năm kiến tạo chuẩn mực công nghiệp, VICO sở hữu hệ thống 05 nhà máy quy mô lớn tại Hải Phòng & Bình Dương (trên 300.000 tấn/năm), tự hào là đối tác chiến lược ngang hàng của các tập đoàn đa quốc gia P&G, Kao, Metro, Toyota Tsusho, Wilmar và phục vụ triệu gia đình Việt.
+          <div class="w-20 h-1 rounded-full vico-gold-line"></div>
+          <p data-i18n="heroSub" class="text-base sm:text-lg text-slate-700 leading-relaxed">
+            Hơn 3 thập kỷ kiến tạo chuẩn mực công nghiệp với hệ thống 05 nhà máy quy mô trên 300.000 tấn/năm. VICO tự hào là nhà sản xuất chiến lược đứng sau những tiêu chuẩn khắt khe nhất của các tập đoàn hàng đầu từ Hoa Kỳ, Nhật Bản, Đức, Singapore và Thái Lan như P&G, Kao, Metro, Wilmar, Toyota Tsusho — khẳng định vị thế dẫn đầu số 1 tại Việt Nam.
           </p>
-          <div class="flex flex-wrap gap-3.5 pt-1">
-            <a href="#capacity-section" data-i18n="heroCta1" class="bg-[#0e4da4] hover:bg-blue-800 text-white font-extrabold px-6 py-3.5 rounded-xl shadow-lg shadow-blue-900/15 transition">
+          <div class="flex flex-wrap gap-3.5 pt-2">
+            <a href="#capacity-section" data-i18n="heroCta1" class="bg-[#0b2447] hover:bg-[#0e4da4] text-white font-extrabold px-7 py-3.5 rounded-xl shadow-lg shadow-blue-950/15 transition border border-amber-400/30">
               Hồ sơ Năng lực
             </a>
-            <a href="#connect-section" data-i18n="heroCta2" class="bg-white hover:bg-sky-50 border-2 border-[#0e4da4] text-[#0e4da4] font-extrabold px-6 py-3.5 rounded-xl shadow-sm transition">
+            <a href="#connect-section" data-i18n="heroCta2" class="bg-white hover:bg-amber-50/70 border-2 border-amber-600/70 text-[#0b2447] font-extrabold px-7 py-3.5 rounded-xl shadow-sm transition">
               Kết nối Hợp tác
             </a>
           </div>
-        </div>
 
-        <!-- Slider Banner Thực Tế + 4 Chỉ số nổi bật -->
-        <div class="lg:col-span-5 space-y-4">
-          <div class="relative rounded-2xl overflow-hidden border border-sky-200 shadow-xl bg-white">
-            <img id="hero-slide-img" src="./assets/slides/vidan-thqg.jpg" alt="VICO Group" class="w-full h-64 sm:h-80 object-cover transition-all duration-500" />
-            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-900/85 via-slate-900/45 to-transparent p-4 pt-10 flex items-end justify-between gap-2">
-              <p id="hero-slide-caption" class="text-xs sm:text-sm font-bold text-white leading-snug"></p>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button id="hero-prev" class="w-7 h-7 rounded-full bg-white/25 hover:bg-white/40 text-white text-xs font-bold">‹</button>
-                <button id="hero-next" class="w-7 h-7 rounded-full bg-white/25 hover:bg-white/40 text-white text-xs font-bold">›</button>
-              </div>
+          <!-- 4 Chỉ số tầm vóc tập đoàn -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3">
+            <div class="bg-white/95 border border-amber-200/70 rounded-xl p-3.5 shadow-sm">
+              <div class="text-xl sm:text-2xl font-black text-[#0b2447]">300.000+</div>
+              <div data-i18n="stat1" class="text-[11px] font-semibold text-slate-600 mt-0.5">Tấn/năm công suất</div>
             </div>
-            <div id="hero-slide-dots" class="absolute top-3 right-3 flex items-center gap-1.5 bg-slate-900/45 px-2.5 py-1.5 rounded-full backdrop-blur"></div>
-          </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3">
-            <div class="bg-white/95 border border-sky-100 rounded-xl p-3.5 shadow-sm">
-              <div class="text-2xl font-black text-[#0e4da4]">300.000+</div>
-              <div data-i18n="stat1" class="text-[11px] font-semibold text-slate-600 mt-0.5">Tấn/năm tổng công suất</div>
-            </div>
-            <div class="bg-white/95 border border-emerald-100 rounded-xl p-3.5 shadow-sm">
-              <div data-i18n="stat2Val" class="text-2xl font-black text-emerald-600">05 Nhà máy</div>
+            <div class="bg-white/95 border border-amber-200/70 rounded-xl p-3.5 shadow-sm">
+              <div data-i18n="stat2Val" class="text-xl sm:text-2xl font-black text-[#0e4da4]">05 Nhà máy</div>
               <div data-i18n="stat2" class="text-[11px] font-semibold text-slate-600 mt-0.5">Hải Phòng & Bình Dương</div>
             </div>
-            <div class="bg-white/95 border border-amber-100 rounded-xl p-3.5 shadow-sm">
-              <div data-i18n="stat3Val" class="text-2xl font-black text-amber-600">30+ Năm</div>
-              <div data-i18n="stat3" class="text-[11px] font-semibold text-slate-600 mt-0.5">Từ 1994 • ISO 9001 & 14001</div>
+            <div class="bg-white/95 border border-amber-200/70 rounded-xl p-3.5 shadow-sm">
+              <div data-i18n="stat3Val" class="text-xl sm:text-2xl font-black text-amber-700">30+ Năm</div>
+              <div data-i18n="stat3" class="text-[11px] font-semibold text-slate-600 mt-0.5">Từ 1994 • ISO & GMP</div>
             </div>
-            <div class="bg-white/95 border border-cyan-100 rounded-xl p-3.5 shadow-sm">
-              <div data-i18n="stat4Val" class="text-2xl font-black text-cyan-600">10+ Quốc gia</div>
-              <div data-i18n="stat4" class="text-[11px] font-semibold text-slate-600 mt-0.5">Thị trường xuất khẩu</div>
+            <div class="bg-white/95 border border-amber-200/70 rounded-xl p-3.5 shadow-sm">
+              <div data-i18n="stat4Val" class="text-xl sm:text-2xl font-black text-emerald-700">10+ Quốc gia</div>
+              <div data-i18n="stat4" class="text-[11px] font-semibold text-slate-600 mt-0.5">Mỹ, Nhật, Úc, Đức...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Khung hình ảnh chủ đạo: ẢNH THỰC TẾ HỆ THỐNG 05 NHÀ MÁY TỪ WEBSITE CŨ -->
+        <div class="lg:col-span-6">
+          <div class="relative rounded-3xl overflow-hidden border-2 border-amber-300/70 shadow-2xl shadow-blue-950/10 bg-white">
+            <div class="px-5 py-3 bg-gradient-to-r from-[#0b2447] to-[#0e4da4] text-white flex items-center justify-between gap-2">
+              <span data-i18n="heroPlantHeader" class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-amber-300">★ HÌNH ẢNH THỰC TẾ HỆ THỐNG 05 NHÀ MÁY VICO</span>
+              <div id="hero-slide-dots" class="flex items-center gap-1.5"></div>
+            </div>
+            <div class="relative bg-white">
+              <img id="hero-slide-img" src="./assets/factory/capacity-2.jpg" alt="Hệ thống 05 Nhà máy thực tế VICO" class="w-full h-72 sm:h-96 object-contain bg-[#f8fbff] cursor-zoom-in transition-all duration-500" />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0b2447]/95 via-[#0b2447]/65 to-transparent p-4 pt-10 flex items-end justify-between gap-3">
+                <p id="hero-slide-caption" class="text-xs sm:text-sm font-bold text-white leading-snug"></p>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button id="hero-prev" class="w-8 h-8 rounded-full bg-white/20 hover:bg-amber-400 hover:text-slate-950 text-white text-sm font-bold transition">‹</button>
+                  <button id="hero-next" class="w-8 h-8 rounded-full bg-white/20 hover:bg-amber-400 hover:text-slate-950 text-white text-sm font-bold transition">›</button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Thanh Bảo chứng 5 Logo Đối tác Chiến lược -->
-    <div class="bg-white border-y border-slate-200 py-7">
-      <div class="max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 flex flex-col lg:flex-row items-center justify-between gap-5">
-        <div class="text-center lg:text-left">
-          <span data-i18n="partnersTag" class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Bảo chứng vị thế quốc tế</span>
-          <div data-i18n="partnersTitle" class="text-sm font-bold text-[#0c2d57]">Đối tác chiến lược của các tập đoàn đa quốc gia hàng đầu</div>
+    <!-- Thanh Bảo chứng 5 Logo Đối tác Toàn cầu (Kèm Quốc gia Mỹ, Nhật, Đức, Thái Lan, Singapore) -->
+    <div class="bg-white border-y border-amber-200/70 py-8">
+      <div class="max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 flex flex-col xl:flex-row items-center justify-between gap-6">
+        <div class="text-center xl:text-left max-w-md">
+          <span data-i18n="partnersTag" class="text-xs font-extrabold uppercase tracking-widest text-amber-700">★ BẢO CHỨNG VỊ THẾ SỐ 1 TẠI VIỆT NAM</span>
+          <div data-i18n="partnersTitle" class="text-base font-black text-[#0b2447] mt-0.5">Đối tác sản xuất tin cậy của các tập đoàn đa quốc gia Hoa Kỳ, Nhật Bản, Đức, Singapore & Thái Lan</div>
         </div>
-        <div id="partners-logo-bar" class="flex flex-wrap items-center justify-center gap-3 sm:gap-4"></div>
+        <div id="partners-logo-bar" class="flex flex-wrap items-center justify-center gap-3.5"></div>
       </div>
     </div>
 
@@ -256,6 +264,19 @@
 
       <!-- NHÁNH 1: THỊ TRƯỜNG NỘI ĐỊA -->
       <div id="panel-domestic" class="space-y-10">
+        <!-- Trình chiếu Banner Chiến dịch Sản phẩm Chủ lực (đưa từ Hero về Mục 3) -->
+        <div class="relative rounded-3xl overflow-hidden border border-sky-200 shadow-lg bg-white">
+          <img id="market-slide-img" src="./assets/slides/vidan-thqg.jpg" alt="Chiến dịch sản phẩm VICO" class="w-full h-56 sm:h-80 lg:h-96 object-cover transition-all duration-500" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/85 via-slate-950/40 to-transparent p-4 sm:p-6 pt-12 flex items-end justify-between gap-3">
+            <p id="market-slide-caption" class="text-xs sm:text-base font-extrabold text-white leading-snug"></p>
+            <div class="flex items-center gap-2 shrink-0">
+              <button id="market-prev" class="w-8 h-8 rounded-full bg-white/25 hover:bg-white/45 text-white text-sm font-bold transition">‹</button>
+              <button id="market-next" class="w-8 h-8 rounded-full bg-white/25 hover:bg-white/45 text-white text-sm font-bold transition">›</button>
+            </div>
+          </div>
+          <div id="market-slide-dots" class="absolute top-3 right-3 flex items-center gap-1.5 bg-slate-900/45 px-2.5 py-1.5 rounded-full backdrop-blur"></div>
+        </div>
+
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200">
           <div class="flex flex-wrap gap-2">
             <button data-cat="all" data-i18n="catAll" class="cat-btn bg-[#0c2d57] text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-full border border-slate-200 transition">Tất cả sản phẩm (12)</button>
@@ -375,17 +396,29 @@
           </div>
         </div>
 
-        <!-- Cột phải: Bộ Chứng nhận Quốc tế thực tế (award-2.png) -->
-        <div class="lg:col-span-6 bg-white border border-sky-200 rounded-3xl p-6 shadow-md flex flex-col justify-between">
-          <div class="flex items-center justify-between gap-3 mb-4">
-            <div>
-              <span data-i18n="certTag" class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Chứng chỉ kiểm định & Đánh giá quốc tế</span>
-              <h3 class="text-xl font-black text-[#0c2d57] vn-safe-heading mt-0.5">ISO 9001 (QUACERT) • BRCI 5-Star • Best Enterprise (UK)</h3>
+        <!-- Cột phải: Hệ thống QLCL thực tế (intro-6.jpg) & Bộ Chứng nhận Quốc tế (award-2.png) -->
+        <div class="lg:col-span-6 space-y-6 flex flex-col justify-between">
+          <div class="bg-white border border-sky-200 rounded-3xl overflow-hidden shadow-md">
+            <div class="px-5 pt-4 pb-2 flex items-center justify-between">
+              <span data-i18n="qmsImgTag" class="text-xs font-extrabold uppercase tracking-wider text-[#0e4da4]">Tiêu chuẩn ISO • GMP ASEAN • SMETA • Đối tác Quốc tế</span>
+              <span data-i18n="clickToZoom" class="text-[11px] font-semibold text-slate-500">Bấm ảnh để phóng to</span>
             </div>
-            <span data-i18n="clickToZoom" class="text-[11px] font-semibold text-slate-500 shrink-0">Bấm ảnh để phóng to</span>
+            <div data-zoom-img="./assets/factory/intro-6.jpg" data-zoom-cap="Hệ thống Quản lý Chất lượng VICO: ISO 9001, ISO 14001, GMP ASEAN, SMETA, P&G, Toyota Tsusho, MM Mega Market" class="btn-zoom-img cursor-zoom-in overflow-hidden">
+              <img src="./assets/factory/intro-6.jpg" alt="Hệ thống Quản lý Chất lượng VICO" class="w-full h-auto object-cover hover:scale-[1.01] transition duration-300" loading="lazy" />
+            </div>
           </div>
-          <div data-zoom-img="./assets/factory/award-2.png" data-zoom-cap="ISO 9001 (QUACERT), BRCI 5-Star & Best Enterprise (Europe Business Assembly)" class="btn-zoom-img cursor-zoom-in bg-slate-50 rounded-2xl p-3 border border-slate-100 flex-1 flex items-center justify-center overflow-hidden">
-            <img src="./assets/factory/award-2.png" alt="VICO ISO and International Certificates" class="w-full h-auto object-contain hover:scale-[1.02] transition duration-300" loading="lazy" />
+
+          <div class="bg-white border border-amber-200/80 rounded-3xl p-5 shadow-md">
+            <div class="flex items-center justify-between gap-3 mb-3">
+              <div>
+                <span data-i18n="certTag" class="text-xs font-extrabold uppercase tracking-wider text-amber-700">Chứng chỉ kiểm định & Đánh giá quốc tế</span>
+                <h3 class="text-base sm:text-lg font-black text-[#0b2447] vn-safe-heading mt-0.5">ISO 9001 (QUACERT) • BRCI 5-Star • Best Enterprise (UK)</h3>
+              </div>
+              <span data-i18n="clickToZoom" class="text-[11px] font-semibold text-slate-500 shrink-0">Bấm ảnh để phóng to</span>
+            </div>
+            <div data-zoom-img="./assets/factory/award-2.png" data-zoom-cap="ISO 9001 (QUACERT), BRCI 5-Star & Best Enterprise (Europe Business Assembly)" class="btn-zoom-img cursor-zoom-in bg-slate-50 rounded-2xl p-2 border border-slate-100 flex items-center justify-center overflow-hidden">
+              <img src="./assets/factory/award-2.png" alt="VICO ISO and International Certificates" class="w-full h-auto object-contain hover:scale-[1.02] transition duration-300" loading="lazy" />
+            </div>
           </div>
         </div>
       </div>

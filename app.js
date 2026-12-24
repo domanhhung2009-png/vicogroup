@@ -12,6 +12,8 @@
   let currentSearch = '';
   let currentSlideIdx = 0;
   let slideTimer = null;
+  let marketSlideIdx = 0;
+  let marketSlideTimer = null;
   let mapInstance = null;
   let tileLayer = null;
   let currentMapStyle = 'm';
@@ -72,20 +74,22 @@
       navQuality: 'Quản lý chất lượng',
       navAwards: 'Danh hiệu',
       ctaConnect: 'Kết nối hợp tác',
-      heroBadge: 'THÀNH LẬP TỪ 1994 • HƠN 30 NĂM TIÊN PHONG NGÀNH CHẤT TẨY RỬA VIỆT NAM',
-      heroTitle: 'Tập Đoàn Sản Xuất Chất Tẩy Rửa & Hóa Mỹ Phẩm Hàng Đầu Việt Nam',
-      heroSub: 'Với hơn 30 năm kiến tạo chuẩn mực công nghiệp, VICO sở hữu hệ thống 05 nhà máy quy mô lớn tại Hải Phòng & Bình Dương (trên 300.000 tấn/năm), tự hào là đối tác chiến lược ngang hàng của các tập đoàn đa quốc gia P&G, Kao, Metro, Toyota Tsusho, Wilmar và phục vụ triệu gia đình Việt.',
+      heroBadge: '★ VỊ THẾ DẪN ĐẦU TỪ 1994 • CHUẨN MỰC SẢN XUẤT ĐẲNG CẤP QUỐC TẾ',
+      heroTitle: 'Vị Thế Dẫn Đầu Ngành Sản Xuất Chất Tẩy Rửa Việt Nam',
+      heroSub: 'Hơn 3 thập kỷ kiến tạo chuẩn mực công nghiệp với hệ thống 05 nhà máy quy mô trên 300.000 tấn/năm. VICO tự hào là nhà sản xuất chiến lược đứng sau những tiêu chuẩn khắt khe nhất của các tập đoàn hàng đầu từ Hoa Kỳ, Nhật Bản, Đức, Singapore và Thái Lan như P&G, Kao, Metro, Wilmar, Toyota Tsusho — khẳng định vị thế dẫn đầu số 1 tại Việt Nam.',
+      heroPlantHeader: '★ HÌNH ẢNH THỰC TẾ HỆ THỐNG 05 NHÀ MÁY VICO',
       heroCta1: 'Hồ sơ Năng lực',
       heroCta2: 'Kết nối Hợp tác',
-      stat1: 'Tấn/năm tổng công suất',
+      stat1: 'Tấn/năm công suất',
       stat2Val: '05 Nhà máy',
       stat2: 'Hải Phòng & Bình Dương',
       stat3Val: '30+ Năm',
-      stat3: 'Từ 1994 • ISO 9001 & 14001',
+      stat3: 'Từ 1994 • ISO & GMP',
       stat4Val: '10+ Quốc gia',
-      stat4: 'Thị trường xuất khẩu',
-      partnersTag: 'Bảo chứng vị thế quốc tế',
-      partnersTitle: 'Đối tác chiến lược của các tập đoàn đa quốc gia hàng đầu',
+      stat4: 'Mỹ, Nhật, Úc, Đức...',
+      partnersTag: '★ BẢO CHỨNG VỊ THẾ SỐ 1 TẠI VIỆT NAM',
+      partnersTitle: 'Đối tác sản xuất tin cậy của các tập đoàn đa quốc gia Hoa Kỳ, Nhật Bản, Đức, Singapore & Thái Lan',
+      qmsImgTag: 'Tiêu chuẩn ISO • GMP ASEAN • SMETA • Đối tác Quốc tế',
       strengthsTag: '01 • GIỚI THIỆU CÔNG TY VICO',
       strengthsTitle: '5 Ưu Điểm Cốt Lõi Tạo Nên Vị Thế Dẫn Đầu Của VICO',
       strengthsSub: 'Nền tảng vững chắc được hun đúc suốt hơn 3 thập kỷ giúp VICO trở thành điểm tựa tin cậy của người tiêu dùng Việt và các tập đoàn lớn trên thế giới.',
@@ -231,20 +235,22 @@
       navQuality: 'Quality Management',
       navAwards: 'Honors & Awards',
       ctaConnect: 'Partner With Us',
-      heroBadge: 'ESTABLISHED 1994 • 30+ YEARS PIONEERING VIETNAM’S DETERGENT INDUSTRY',
-      heroTitle: 'Vietnam’s Leading Detergent & Home Care Manufacturing Group',
-      heroSub: 'With over 30 years shaping industry standards, VICO operates 05 large-scale plants in Hai Phong & Binh Duong (300,000+ tons/year), serving as a strategic manufacturing partner to global corporations including P&G, Kao, Metro, Toyota Tsusho, Wilmar and millions of households.',
+      heroBadge: '★ MARKET LEADER SINCE 1994 • WORLD-CLASS MANUFACTURING BENCHMARK',
+      heroTitle: 'Vietnam’s Foremost Leader in Detergent & Home Care Manufacturing',
+      heroSub: 'Over three decades setting industrial benchmarks with 05 modern plants exceeding 300,000 tons/year. VICO stands proudly as the trusted manufacturing powerhouse behind the world’s strictest corporate standards from the United States, Japan, Germany, Singapore, and Thailand — including P&G, Kao, Metro, Wilmar, and Toyota Tsusho.',
+      heroPlantHeader: '★ ACTUAL FACILITIES OF VICO’S 05 MANUFACTURING PLANTS',
       heroCta1: 'Capability Profile',
       heroCta2: 'Partner With Us',
-      stat1: 'Tons/year total capacity',
+      stat1: 'Tons/year capacity',
       stat2Val: '05 Factories',
       stat2: 'Hai Phong & Binh Duong',
       stat3Val: '30+ Years',
-      stat3: 'Since 1994 • ISO 9001 & 14001',
+      stat3: 'Since 1994 • ISO & GMP',
       stat4Val: '10+ Countries',
-      stat4: 'Global export markets',
-      partnersTag: 'Global Industrial Standing',
-      partnersTitle: 'Strategic Partner of Leading Multinational Corporations',
+      stat4: 'USA, Japan, Australia, EU...',
+      partnersTag: '★ NO. 1 MANUFACTURING CREDENTIALS IN VIETNAM',
+      partnersTitle: 'Trusted Strategic Manufacturer for Global Corporations from the USA, Japan, Germany, Singapore & Thailand',
+      qmsImgTag: 'ISO • GMP ASEAN • SMETA • Global Partner Standards',
       strengthsTag: '01 • ABOUT VICO GROUP',
       strengthsTitle: '5 Core Pillars Behind VICO’s Industry Leadership',
       strengthsSub: 'Three decades of industrial excellence establishing VICO as a trusted partner for Vietnamese families and global enterprises.',
@@ -410,6 +416,8 @@
     if (btn) btn.textContent = lang === 'vi' ? 'EN' : 'VI';
 
     updateHeroSlideCaption();
+    updateMarketSlideCaption();
+    renderPartners();
     renderCoreStrengths();
     renderCapacityCategories();
     renderExportSection();
@@ -417,9 +425,10 @@
     renderFactoryListAndPopups();
   }
 
-  // ----- 4. HERO SLIDER -----
+  // ----- 4. HERO FACTORY SLIDER & MARKET PRODUCT SLIDER -----
   function updateHeroSlideCaption() {
-    const slide = DATA.heroSlides[currentSlideIdx];
+    const slides = DATA.heroFactorySlides;
+    const slide = slides[currentSlideIdx];
     const imgEl = document.getElementById('hero-slide-img');
     const capEl = document.getElementById('hero-slide-caption');
     if (!slide) return;
@@ -429,16 +438,17 @@
   }
 
   function initHeroSlider() {
+    const slides = DATA.heroFactorySlides;
     const imgEl = document.getElementById('hero-slide-img');
     const dotsEl = document.getElementById('hero-slide-dots');
     if (!imgEl || !dotsEl) return;
 
     function showSlide(idx) {
-      currentSlideIdx = (idx + DATA.heroSlides.length) % DATA.heroSlides.length;
-      imgEl.src = DATA.heroSlides[currentSlideIdx].img;
+      currentSlideIdx = (idx + slides.length) % slides.length;
+      imgEl.src = slides[currentSlideIdx].img;
       updateHeroSlideCaption();
-      dotsEl.innerHTML = DATA.heroSlides
-        .map((_, i) => `<button data-idx="${i}" class="h-2 rounded-full transition-all ${i === currentSlideIdx ? 'w-7 bg-cyan-400' : 'w-2 bg-white/40 hover:bg-white/70'}" aria-label="Slide ${i + 1}"></button>`)
+      dotsEl.innerHTML = slides
+        .map((_, i) => `<button data-idx="${i}" class="h-2 rounded-full transition-all ${i === currentSlideIdx ? 'w-7 bg-amber-400' : 'w-2 bg-white/40 hover:bg-white/75'}" aria-label="Factory Slide ${i + 1}"></button>`)
         .join('');
       dotsEl.querySelectorAll('button').forEach((b) => {
         b.addEventListener('click', () => { showSlide(Number(b.getAttribute('data-idx'))); resetTimer(); });
@@ -447,11 +457,55 @@
 
     function resetTimer() {
       clearInterval(slideTimer);
-      slideTimer = setInterval(() => showSlide(currentSlideIdx + 1), 4500);
+      slideTimer = setInterval(() => showSlide(currentSlideIdx + 1), 5000);
     }
 
+    imgEl.addEventListener('click', () => {
+      const s = slides[currentSlideIdx];
+      openLightbox(s.img, currentLang === 'en' ? s.captionEn : s.caption);
+    });
     document.getElementById('hero-prev')?.addEventListener('click', () => { showSlide(currentSlideIdx - 1); resetTimer(); });
     document.getElementById('hero-next')?.addEventListener('click', () => { showSlide(currentSlideIdx + 1); resetTimer(); });
+
+    showSlide(0);
+    resetTimer();
+  }
+
+  function updateMarketSlideCaption() {
+    const slide = DATA.heroSlides[marketSlideIdx];
+    const imgEl = document.getElementById('market-slide-img');
+    const capEl = document.getElementById('market-slide-caption');
+    if (!slide) return;
+    const caption = currentLang === 'en' ? slide.captionEn : slide.caption;
+    if (imgEl) imgEl.alt = caption;
+    if (capEl) capEl.textContent = caption;
+  }
+
+  function initMarketSlider() {
+    const slides = DATA.heroSlides;
+    const imgEl = document.getElementById('market-slide-img');
+    const dotsEl = document.getElementById('market-slide-dots');
+    if (!imgEl || !dotsEl) return;
+
+    function showSlide(idx) {
+      marketSlideIdx = (idx + slides.length) % slides.length;
+      imgEl.src = slides[marketSlideIdx].img;
+      updateMarketSlideCaption();
+      dotsEl.innerHTML = slides
+        .map((_, i) => `<button data-idx="${i}" class="h-2 rounded-full transition-all ${i === marketSlideIdx ? 'w-7 bg-cyan-400' : 'w-2 bg-white/40 hover:bg-white/75'}" aria-label="Product Slide ${i + 1}"></button>`)
+        .join('');
+      dotsEl.querySelectorAll('button').forEach((b) => {
+        b.addEventListener('click', () => { showSlide(Number(b.getAttribute('data-idx'))); resetTimer(); });
+      });
+    }
+
+    function resetTimer() {
+      clearInterval(marketSlideTimer);
+      marketSlideTimer = setInterval(() => showSlide(marketSlideIdx + 1), 4500);
+    }
+
+    document.getElementById('market-prev')?.addEventListener('click', () => { showSlide(marketSlideIdx - 1); resetTimer(); });
+    document.getElementById('market-next')?.addEventListener('click', () => { showSlide(marketSlideIdx + 1); resetTimer(); });
 
     showSlide(0);
     resetTimer();
@@ -483,11 +537,13 @@
   function renderPartners() {
     const el = document.getElementById('partners-logo-bar');
     if (!el) return;
+    const isEn = currentLang === 'en';
     el.innerHTML = DATA.partners
       .map(
         (p) => `
-      <div class="bg-white border border-slate-200 rounded-xl px-4 py-2.5 flex items-center justify-center shadow-sm hover:shadow transition" title="${escapeHtml(p.name)}">
-        <img src="${p.img}" alt="${escapeHtml(p.name)}" class="h-9 sm:h-10 w-auto max-w-[120px] object-contain" loading="lazy" />
+      <div class="bg-white border border-amber-200/80 rounded-2xl px-4 py-2.5 flex flex-col items-center justify-center shadow-sm hover:shadow-md hover:border-amber-400 transition min-w-[132px]" title="${escapeHtml(p.name)}">
+        <img src="${p.img}" alt="${escapeHtml(p.name)}" class="h-9 sm:h-10 w-auto max-w-[116px] object-contain" loading="lazy" />
+        <span class="mt-1.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-800 bg-amber-50 px-2 py-0.5 rounded-full">${escapeHtml(isEn ? p.countryEn : p.country)}</span>
       </div>`
       )
       .join('');
@@ -957,6 +1013,7 @@
     purgeWatermarks();
     renderPartners();
     initHeroSlider();
+    initMarketSlider();
     initMarketTabs();
     initFactoryMap();
     applyLanguage(currentLang);
