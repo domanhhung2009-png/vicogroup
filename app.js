@@ -71,7 +71,7 @@
       navAbout: 'Giới thiệu',
       navCapacity: 'Năng lực sản xuất',
       navMarket: 'Mảng thị trường',
-      navQuality: 'Quản lý chất lượng',
+      navQuality: 'Chất lượng & Nhà máy',
       navAwards: 'Danh hiệu',
       ctaConnect: 'Kết nối hợp tác',
       heroBadge: '★ VỊ THẾ DẪN ĐẦU TỪ 1994 • CHUẨN MỰC SẢN XUẤT ĐẲNG CẤP QUỐC TẾ',
@@ -155,18 +155,38 @@
       exportDesc: 'Sản phẩm do hệ thống nhà máy VICO sản xuất đã hiện diện vững chắc tại nhiều thị trường đòi hỏi tiêu chuẩn kỹ thuật và kiểm định nghiêm ngặt như Nhật Bản, Úc, Singapore, Đài Loan cùng mạng lưới đối tác tại Châu Á, Trung Đông và Châu Phi.',
       exportShowcaseTitle: 'Thư Viện Sản Phẩm Xuất Khẩu Thực Tế Tại Nhà Máy VICO',
       exportShowcaseDesc: 'Hình ảnh hàng hóa thực tế đã được VICO trực tiếp sản xuất, kiểm định và xuất khẩu cho các thị trường quốc tế. Bấm vào từng sản phẩm để phóng to xem rõ bao bì.',
-      qualTag: '04 • HỆ THỐNG QUẢN LÝ CHẤT LƯỢNG',
-      qualTitle: 'Kiểm Soát Chất Lượng Chuẩn Quốc Tế — Khép Kín Từ Nguyên Liệu Đến Thành Phẩm',
-      qualDesc: 'Toàn bộ 05 nhà máy VICO vận hành theo hệ thống quản lý chất lượng và môi trường nghiêm ngặt, đáp ứng chuẩn đánh giá của các tập đoàn đa quốc gia và cơ quan kiểm định xuất khẩu.',
+      qualTag: '04 • TIÊU CHUẨN NHÀ MÁY & QUẢN LÝ CHẤT LƯỢNG',
+      qualTitle: 'Tiêu Chuẩn Nhà Máy & Hệ Thống Quản Lý Chất Lượng VICO',
+      qualDesc: 'Hệ thống 05 nhà máy VICO vận hành theo chuẩn mực sản xuất, vệ sinh nhà xưởng, an toàn lao động (EHS) và đạo đức kinh doanh SMETA — vượt qua các chương trình đánh giá khắt khe nhất của P&G, Toyota Tsusho và MM Mega Market.',
+      tabFactoryStd: '🏭 Tiêu chuẩn Nhà máy Quốc tế',
+      tabQaSmeta: '🛡️ Quản lý Chất lượng & SMETA',
+      fstd1Tag: '01 • HẠ TẦNG & TỰ ĐỘNG HÓA',
+      fstd1Title: 'Dây Chuyền Sản Xuất Hiện Đại, Tự Động Hóa Khép Kín',
+      fstd1Desc: 'Đầu tư đồng bộ hạ tầng công nghiệp quy mô lớn với dây chuyền trộn, chiết rót và đóng gói tự động khép kín, hạn chế tối đa tiếp xúc thủ công và đảm bảo độ đồng nhất tuyệt đối.',
+      fstd2Tag: '02 • FOREIGN MATTER CONTROL',
+      fstd2Title: 'Tiêu Chuẩn Vệ Sinh Nhà Xưởng, Kiểm Soát Bụi Bẩn & Dị Vật',
+      fstd2Desc: 'Áp dụng quy chuẩn 5S và quy trình kiểm soát bụi mịn, tạp chất, dị vật (Foreign Matter Control) xuyên suốt từ khu vực tiếp nhận nguyên liệu đến thành phẩm đóng gói.',
+      fstd3Tag: '03 • ACCESS & SANITATION PROTOCOL',
+      fstd3Title: 'Quy Trình Vệ Sinh, An Toàn & Kiểm Soát Ra Vào Nghiêm Ngặt',
+      fstd3Desc: 'Phân luồng sạch – bẩn rõ ràng tại khu vực sản xuất; toàn bộ nhân sự và khách tham quan tuân thủ nghiêm ngặt quy định bảo hộ, khử khuẩn và kiểm soát ra vào theo chuẩn GMP ASEAN.',
+      fstd4Tag: '04 • WORKPLACE STANDARDS & EHS',
+      fstd4Title: 'Môi Trường Làm Việc Chuẩn Mực & An Toàn Lao Động (EHS)',
+      fstd4Desc: 'Đảm bảo không gian làm việc thông thoáng, an toàn PCCC, bảo hộ lao động chuẩn EHS cùng chính sách chăm lo phúc lợi, bữa ăn ca và đời sống tinh thần cho toàn thể cán bộ công nhân viên.',
+      fstdImg1Tag: 'Dây chuyền Tự động • Phòng Lab • Kho bãi Chuẩn Quốc tế',
+      fstdImg2Tag: 'Môi trường Làm việc & Chăm lo Phúc lợi Người lao động',
       iso1Title: 'Hệ thống Quản lý Chất lượng',
-      iso1Desc: 'Chuẩn hóa toàn bộ quy trình vận hành, đảm bảo độ ổn định đồng nhất trên từng lô sản xuất.',
+      iso1Desc: 'Duy trì liên tục từ 2002 (2000 → 2008 → 2015), chuẩn hóa và đảm bảo độ ổn định từng lô hàng.',
       iso2Title: 'Hệ thống Quản lý Môi trường',
-      iso2Desc: 'Sản xuất xanh, tuân thủ nghiêm ngặt giấy phép môi trường và hướng tới công thức phân hủy sinh học.',
-      iso3Title: 'Tiêu chuẩn Xuất khẩu Quốc tế',
-      iso3Desc: 'Đạt đánh giá TISI (Thái Lan) và vượt qua các đợt đánh giá nhà máy định kỳ từ đối tác đa quốc gia.',
-      iso4Title: 'Phòng Lab Kiểm Nghiệm Tiên Tiến',
-      iso4Desc: 'Phân tích toàn diện chỉ tiêu hóa lý, độ tẩy rửa, độ an toàn da tay và độ ổn định bảo quản.',
-      qcProcessTitle: 'Quy trình kiểm soát chất lượng khép kín 5 bước',
+      iso2Desc: 'Đạt chuẩn từ 2019 — sản xuất xanh, tuân thủ nghiêm ngặt quy định môi trường và phát triển bền vững.',
+      iso3Title: 'Thực hành Sản xuất Tốt (Từ 2021)',
+      iso3Desc: 'Đạt chuẩn GMP ASEAN từ năm 2021 cùng đánh giá TISI (Thái Lan) cho sản phẩm xuất khẩu.',
+      iso4Title: 'Đạo đức Kinh doanh & Xã hội',
+      iso4Desc: 'Chuẩn đánh giá trách nhiệm xã hội quốc tế — minh bạch phúc lợi, an toàn và đạo đức doanh nghiệp.',
+      smetaTitle: 'Cam Kết Trách Nhiệm Xã Hội & Đạo Đức Kinh Doanh Chuẩn Quốc Tế',
+      smetaP1: 'Tuân thủ đầy đủ mọi quy định pháp luật về tiền lương, bảo hiểm, thời gian làm việc và quyền lợi chính đáng của người lao động.',
+      smetaP2: 'Cam kết tuyệt đối không sử dụng lao động trẻ em và không sử dụng lao động cưỡng bức dưới mọi hình thức.',
+      auditTitle: 'Vượt qua chương trình đánh giá (Audit) thực tế của đối tác quốc tế:',
+      qcProcessTitle: 'Quy trình kiểm soát chất lượng khép kín 5 bước (Từ nguyên liệu LAS đến thành phẩm)',
       qc1Lbl: 'Bước 1', qc1Txt: 'Kiểm soát nguyên liệu đầu vào (LAS)',
       qc2Lbl: 'Bước 2', qc2Txt: 'Nghiên cứu & chuẩn hóa công thức R&D',
       qc3Lbl: 'Bước 3', qc3Txt: 'Sản xuất trên dây chuyền tự động',
@@ -253,7 +273,7 @@
       navAbout: 'About Us',
       navCapacity: 'Production Capacity',
       navMarket: 'Markets',
-      navQuality: 'Quality Management',
+      navQuality: 'Quality & Standards',
       navAwards: 'Honors & Awards',
       ctaConnect: 'Partner With Us',
       heroBadge: '★ MARKET LEADER SINCE 1994 • WORLD-CLASS MANUFACTURING BENCHMARK',
@@ -337,18 +357,38 @@
       exportDesc: 'Products manufactured at VICO facilities have established a strong presence in strict-compliance markets including Japan, Australia, Singapore, Taiwan, as well as Asia, the Middle East, and Africa.',
       exportShowcaseTitle: 'Featured Export Products Manufactured at VICO Plants',
       exportShowcaseDesc: 'Actual products formulated, tested, and exported from VICO facilities for international markets. Click any item to zoom packaging details.',
-      qualTag: '04 • QUALITY MANAGEMENT SYSTEM',
-      qualTitle: 'International Quality Control — Closed-Loop From Raw Materials to Dispatch',
-      qualDesc: 'All 05 VICO plants operate under rigorous quality and environmental management systems, passing multinational corporate audits and international export inspections.',
+      qualTag: '04 • FACTORY STANDARDS & QUALITY MANAGEMENT',
+      qualTitle: 'VICO Factory Standards & Quality Management System',
+      qualDesc: 'All 05 VICO plants operate under international manufacturing hygiene, occupational safety (EHS), and SMETA ethical standards — consistently passing stringent audits by P&G, Toyota Tsusho, and MM Mega Market.',
+      tabFactoryStd: '🏭 International Factory Standards',
+      tabQaSmeta: '🛡️ Quality Management & SMETA',
+      fstd1Tag: '01 • AUTOMATED INFRASTRUCTURE',
+      fstd1Title: 'Modern Closed-Loop Automated Production Lines',
+      fstd1Desc: 'Large-scale industrial infrastructure equipped with automated mixing, filling, and packaging lines to minimize manual handling and ensure batch-to-batch uniformity.',
+      fstd2Tag: '02 • FOREIGN MATTER CONTROL',
+      fstd2Title: 'Plant Hygiene, Dust & Foreign Matter Control',
+      fstd2Desc: 'Strict 5S housekeeping and Foreign Matter Control protocols implemented end-to-end from raw material intake to finished product packaging.',
+      fstd3Tag: '03 • ACCESS & SANITATION PROTOCOL',
+      fstd3Title: 'Rigorous Sanitation, Safety & Access Control',
+      fstd3Desc: 'Clear zoning between clean and utility areas; all staff and visitors adhere strictly to protective gear, sanitization, and entry protocols aligned with GMP ASEAN.',
+      fstd4Tag: '04 • WORKPLACE STANDARDS & EHS',
+      fstd4Title: 'Exemplary Workplace Environment & EHS Safety',
+      fstd4Desc: 'Well-ventilated workspaces, fire safety, EHS occupational protection, and comprehensive employee welfare programs including union meal initiatives.',
+      fstdImg1Tag: 'Automated Lines • QA Lab • Multinational-Grade Warehousing',
+      fstdImg2Tag: 'Workplace Standards & Employee Welfare at VICO',
       iso1Title: 'Quality Management System',
-      iso1Desc: 'Standardized production protocols ensuring consistent quality across every manufacturing batch.',
+      iso1Desc: 'Continuously certified since 2002 (2000 → 2008 → 2015), standardizing processes for consistent batch quality.',
       iso2Title: 'Environmental Management System',
-      iso2Desc: 'Green manufacturing adhering to environmental permits and biodegradable formulation standards.',
-      iso3Title: 'International Export Standards',
-      iso3Desc: 'Certified under TISI (Thailand) and periodically audited by global multinational partners.',
-      iso4Title: 'Advanced R&D & QA Laboratory',
-      iso4Desc: 'Comprehensive physicochemical testing, detergency evaluation, skin safety, and shelf stability.',
-      qcProcessTitle: 'Closed-Loop 5-Step Quality Control Process',
+      iso2Desc: 'Certified since 2019 — green production complying with environmental regulations and sustainability goals.',
+      iso3Title: 'Good Manufacturing Practice (Since 2021)',
+      iso3Desc: 'GMP ASEAN certified since 2021 alongside TISI (Thailand) certification for international export lines.',
+      iso4Title: 'Ethical Trade & Social Compliance',
+      iso4Desc: 'Internationally recognized social audit framework verifying fair labor, safety, and business ethics.',
+      smetaTitle: 'International Social Responsibility & Ethical Trade Commitment',
+      smetaP1: 'Full compliance with labor regulations covering fair wages, social insurance, working hours, and employee rights.',
+      smetaP2: 'Strict zero-tolerance commitment against child labor and forced labor in any form across all operations.',
+      auditTitle: 'Verified by real-world global partner compliance audits:',
+      qcProcessTitle: 'Closed-Loop 5-Step Quality Control Process (From LAS Raw Material to Dispatch)',
       qc1Lbl: 'Step 1', qc1Txt: 'Raw material inspection (in-house LAS)',
       qc2Lbl: 'Step 2', qc2Txt: 'R&D formulation & specification lock',
       qc3Lbl: 'Step 3', qc3Txt: 'Automated closed-loop manufacturing',
@@ -712,7 +752,29 @@
     }
   }
 
-  // ----- 7. TAB MẢNG THỊ TRƯỜNG (NỘI ĐỊA / QUỐC TẾ) -----
+  // ----- 7. TAB MẢNG THỊ TRƯỜNG & TAB MỤC 4 CHẤT LƯỢNG -----
+  function initQualityTabs() {
+    const btns = document.querySelectorAll('.qual-tab-btn');
+    const p1 = document.getElementById('panel-factory-std');
+    const p2 = document.getElementById('panel-qa-smeta');
+    if (!btns.length || !p1 || !p2) return;
+
+    function setQualTab(tab) {
+      btns.forEach((b) => {
+        const active = b.getAttribute('data-qual-tab') === tab;
+        b.classList.toggle('bg-[#0b2447]', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('shadow', active);
+        b.classList.toggle('text-slate-700', !active);
+      });
+      p1.classList.toggle('hidden', tab !== 'factory-std');
+      p2.classList.toggle('hidden', tab !== 'qa-smeta');
+    }
+
+    btns.forEach((b) => b.addEventListener('click', () => setQualTab(b.getAttribute('data-qual-tab'))));
+    setQualTab('factory-std');
+  }
+
   function initMarketTabs() {
     const btns = document.querySelectorAll('.market-tab-btn');
     const domPanel = document.getElementById('panel-domestic');
@@ -1108,6 +1170,7 @@
     initHeroSlider();
     initMarketSlider();
     initMarketTabs();
+    initQualityTabs();
     initHistoryAccordion();
     initFactoryMap();
     applyLanguage(currentLang);

@@ -35,7 +35,7 @@
         <a href="#about-section" data-i18n="navAbout" class="hover:text-[#0e4da4] transition">Giới thiệu</a>
         <a href="#capacity-section" data-i18n="navCapacity" class="hover:text-[#0e4da4] transition">Năng lực sản xuất</a>
         <a href="#market-section" data-i18n="navMarket" class="hover:text-[#0e4da4] transition">Mảng thị trường</a>
-        <a href="#quality-section" data-i18n="navQuality" class="hover:text-[#0e4da4] transition">Quản lý chất lượng</a>
+        <a href="#quality-section" data-i18n="navQuality" class="hover:text-[#0e4da4] transition">Chất lượng & Nhà máy</a>
         <a href="#awards-section" data-i18n="navAwards" class="hover:text-[#0e4da4] transition">Danh hiệu</a>
       </nav>
 
@@ -431,80 +431,212 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- MỤC 4: HỆ THỐNG QUẢN LÝ CHẤT LƯỢNG (ISO, LAB, 5 BƯỚC & CHỨNG NHẬN)   -->
+  <!-- MỤC 4: TIÊU CHUẨN NHÀ MÁY & HỆ THỐNG QUẢN LÝ CHẤT LƯỢNG VICO         -->
   <!-- ===================================================================== -->
-  <section id="quality-section" class="py-16 lg:py-20 bg-[#f4f9ff] border-b border-sky-100">
+  <section id="quality-section" class="py-16 lg:py-20 bg-[#f4f9ff] border-b border-amber-200/60">
     <div class="max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
-      <div class="max-w-3xl mb-10">
-        <span data-i18n="qualTag" class="inline-block text-xs font-extrabold uppercase tracking-widest text-emerald-700 bg-white border border-emerald-200 px-3 py-1 rounded-full">04 • HỆ THỐNG QUẢN LÝ CHẤT LƯỢNG</span>
-        <h2 data-i18n="qualTitle" class="text-3xl sm:text-4xl font-black text-[#0c2d57] vn-safe-heading mt-2">
-          Kiểm Soát Chất Lượng Chuẩn Quốc Tế — Khép Kín Từ Nguyên Liệu Đến Thành Phẩm
-        </h2>
-        <p data-i18n="qualDesc" class="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
-          Toàn bộ 05 nhà máy VICO vận hành theo hệ thống quản lý chất lượng và môi trường nghiêm ngặt, đáp ứng chuẩn đánh giá của các tập đoàn đa quốc gia và cơ quan kiểm định xuất khẩu.
-        </p>
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div class="max-w-3xl">
+          <span data-i18n="qualTag" class="inline-block text-xs font-extrabold uppercase tracking-widest vico-prestige-badge px-3.5 py-1 rounded-full">04 • TIÊU CHUẨN NHÀ MÁY & QUẢN LÝ CHẤT LƯỢNG</span>
+          <h2 data-i18n="qualTitle" class="text-3xl sm:text-4xl font-black text-[#0b2447] vn-safe-heading mt-2">
+            Tiêu Chuẩn Nhà Máy & Hệ Thống Quản Lý Chất Lượng VICO
+          </h2>
+          <p data-i18n="qualDesc" class="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
+            Hệ thống 05 nhà máy VICO vận hành theo chuẩn mực sản xuất, vệ sinh nhà xưởng, an toàn lao động (EHS) và đạo đức kinh doanh SMETA — vượt qua các chương trình đánh giá khắt khe nhất của P&G, Toyota Tsusho và MM Mega Market.
+          </p>
+        </div>
+
+        <!-- 2 Tab trực quan cho 2 Trụ cột -->
+        <div class="inline-flex bg-white p-1.5 rounded-2xl border border-amber-200 shadow-sm self-start lg:self-auto">
+          <button id="tab-factory-std" data-qual-tab="factory-std" data-i18n="tabFactoryStd" class="qual-tab-btn bg-[#0b2447] text-white text-xs sm:text-sm font-extrabold px-5 py-3 rounded-xl shadow transition">
+            🏭 Tiêu chuẩn Nhà máy Quốc tế
+          </button>
+          <button id="tab-qa-smeta" data-qual-tab="qa-smeta" data-i18n="tabQaSmeta" class="qual-tab-btn text-slate-700 hover:text-[#0b2447] text-xs sm:text-sm font-extrabold px-5 py-3 rounded-xl transition">
+            🛡️ Quản lý Chất lượng & SMETA
+          </button>
+        </div>
       </div>
 
-      <div class="grid lg:grid-cols-12 gap-8 items-stretch">
-        <!-- Cột trái: 4 Trụ cột Tiêu chuẩn + Quy trình 5 bước -->
-        <div class="lg:col-span-6 space-y-6 flex flex-col justify-between">
-          <div class="grid sm:grid-cols-2 gap-4">
-            <div class="bg-white border border-sky-200 rounded-2xl p-5 shadow-sm">
-              <div class="text-lg font-black text-[#0e4da4] mb-1">ISO 9001</div>
-              <div data-i18n="iso1Title" class="font-bold text-slate-900 text-sm mb-1">Hệ thống Quản lý Chất lượng</div>
-              <p data-i18n="iso1Desc" class="text-xs text-slate-600 leading-relaxed">Chuẩn hóa toàn bộ quy trình vận hành, đảm bảo độ ổn định đồng nhất trên từng lô sản xuất.</p>
-            </div>
-            <div class="bg-white border border-emerald-200 rounded-2xl p-5 shadow-sm">
-              <div class="text-lg font-black text-emerald-700 mb-1">ISO 14001</div>
-              <div data-i18n="iso2Title" class="font-bold text-slate-900 text-sm mb-1">Hệ thống Quản lý Môi trường</div>
-              <p data-i18n="iso2Desc" class="text-xs text-slate-600 leading-relaxed">Sản xuất xanh, tuân thủ nghiêm ngặt giấy phép môi trường và hướng tới công thức phân hủy sinh học.</p>
-            </div>
-            <div class="bg-white border border-amber-200 rounded-2xl p-5 shadow-sm">
-              <div class="text-lg font-black text-amber-700 mb-1">TISI & Audit</div>
-              <div data-i18n="iso3Title" class="font-bold text-slate-900 text-sm mb-1">Tiêu chuẩn Xuất khẩu Quốc tế</div>
-              <p data-i18n="iso3Desc" class="text-xs text-slate-600 leading-relaxed">Đạt đánh giá TISI (Thái Lan) và vượt qua các đợt đánh giá nhà máy định kỳ từ đối tác đa quốc gia.</p>
-            </div>
-            <div class="bg-white border border-cyan-200 rounded-2xl p-5 shadow-sm">
-              <div class="text-lg font-black text-cyan-700 mb-1">R&D & QA Lab</div>
-              <div data-i18n="iso4Title" class="font-bold text-slate-900 text-sm mb-1">Phòng Lab Kiểm Nghiệm Tiên Tiến</div>
-              <p data-i18n="iso4Desc" class="text-xs text-slate-600 leading-relaxed">Phân tích toàn diện chỉ tiêu hóa lý, độ tẩy rửa, độ an toàn da tay và độ ổn định bảo quản.</p>
+      <!-- TRỤ CỘT 1: TIÊU CHUẨN NHÀ MÁY ĐẠT CHUẨN QUỐC TẾ -->
+      <div id="panel-factory-std" class="grid lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Cột trái: 4 Chuẩn mực Nhà máy trực quan -->
+        <div class="lg:col-span-6 flex flex-col justify-between gap-4">
+          <div class="bg-white border border-sky-200 rounded-2xl p-5 sm:p-6 shadow-sm hover:shadow-md transition flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-sky-50 border border-sky-200 flex items-center justify-center text-2xl shrink-0">⚙️</div>
+            <div>
+              <div data-i18n="fstd1Tag" class="text-[11px] font-extrabold uppercase tracking-wider text-[#0e4da4]">01 • HẠ TẦNG & TỰ ĐỘNG HÓA</div>
+              <h3 data-i18n="fstd1Title" class="text-base sm:text-lg font-black text-[#0b2447] vn-safe-heading mt-0.5">Dây Chuyền Sản Xuất Hiện Đại, Tự Động Hóa Khép Kín</h3>
+              <p data-i18n="fstd1Desc" class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                Đầu tư đồng bộ hạ tầng công nghiệp quy mô lớn với dây chuyền trộn, chiết rót và đóng gói tự động khép kín, hạn chế tối đa tiếp xúc thủ công và đảm bảo độ đồng nhất tuyệt đối.
+              </p>
             </div>
           </div>
 
-          <div class="bg-white border border-sky-200 rounded-2xl p-6 shadow-sm">
-            <h3 data-i18n="qcProcessTitle" class="text-sm font-extrabold uppercase tracking-wider text-[#0e4da4] mb-4">Quy trình kiểm soát chất lượng khép kín 5 bước</h3>
-            <div class="grid sm:grid-cols-5 gap-2.5 text-xs text-slate-700">
-              <div class="bg-sky-50/70 p-3 rounded-xl border border-sky-100"><div data-i18n="qc1Lbl" class="font-black text-[#0e4da4] mb-1">Bước 1</div><span data-i18n="qc1Txt">Kiểm soát nguyên liệu đầu vào (LAS)</span></div>
-              <div class="bg-sky-50/70 p-3 rounded-xl border border-sky-100"><div data-i18n="qc2Lbl" class="font-black text-[#0e4da4] mb-1">Bước 2</div><span data-i18n="qc2Txt">Nghiên cứu & chuẩn hóa công thức R&D</span></div>
-              <div class="bg-sky-50/70 p-3 rounded-xl border border-sky-100"><div data-i18n="qc3Lbl" class="font-black text-[#0e4da4] mb-1">Bước 3</div><span data-i18n="qc3Txt">Sản xuất trên dây chuyền tự động</span></div>
-              <div class="bg-sky-50/70 p-3 rounded-xl border border-sky-100"><div data-i18n="qc4Lbl" class="font-black text-[#0e4da4] mb-1">Bước 4</div><span data-i18n="qc4Txt">Kiểm định QA/QC tại phòng Lab</span></div>
-              <div class="bg-sky-50/70 p-3 rounded-xl border border-sky-100"><div data-i18n="qc5Lbl" class="font-black text-[#0e4da4] mb-1">Bước 5</div><span data-i18n="qc5Txt">Truy xuất lô hàng & Xuất xưởng</span></div>
+          <div class="bg-white border border-emerald-200 rounded-2xl p-5 sm:p-6 shadow-sm hover:shadow-md transition flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-2xl shrink-0">✨</div>
+            <div>
+              <div data-i18n="fstd2Tag" class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">02 • FOREIGN MATTER CONTROL</div>
+              <h3 data-i18n="fstd2Title" class="text-base sm:text-lg font-black text-[#0b2447] vn-safe-heading mt-0.5">Tiêu Chuẩn Vệ Sinh Nhà Xưởng, Kiểm Soát Bụi Bẩn & Dị Vật</h3>
+              <p data-i18n="fstd2Desc" class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                Áp dụng quy chuẩn 5S và quy trình kiểm soát bụi mịn, tạp chất, dị vật (Foreign Matter Control) xuyên suốt từ khu vực tiếp nhận nguyên liệu đến thành phẩm đóng gói.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white border border-amber-200 rounded-2xl p-5 sm:p-6 shadow-sm hover:shadow-md transition flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-2xl shrink-0">🛡️</div>
+            <div>
+              <div data-i18n="fstd3Tag" class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700">03 • ACCESS & SANITATION PROTOCOL</div>
+              <h3 data-i18n="fstd3Title" class="text-base sm:text-lg font-black text-[#0b2447] vn-safe-heading mt-0.5">Quy Trình Vệ Sinh, An Toàn & Kiểm Soát Ra Vào Nghiêm Ngặt</h3>
+              <p data-i18n="fstd3Desc" class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                Phân luồng sạch – bẩn rõ ràng tại khu vực sản xuất; toàn bộ nhân sự và khách tham quan tuân thủ nghiêm ngặt quy định bảo hộ, khử khuẩn và kiểm soát ra vào theo chuẩn GMP ASEAN.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white border border-cyan-200 rounded-2xl p-5 sm:p-6 shadow-sm hover:shadow-md transition flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-cyan-50 border border-cyan-200 flex items-center justify-center text-2xl shrink-0">🦺</div>
+            <div>
+              <div data-i18n="fstd4Tag" class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-700">04 • WORKPLACE STANDARDS & EHS</div>
+              <h3 data-i18n="fstd4Title" class="text-base sm:text-lg font-black text-[#0b2447] vn-safe-heading mt-0.5">Môi Trường Làm Việc Chuẩn Mực & An Toàn Lao Động (EHS)</h3>
+              <p data-i18n="fstd4Desc" class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                Đảm bảo không gian làm việc thông thoáng, an toàn PCCC, bảo hộ lao động chuẩn EHS cùng chính sách chăm lo phúc lợi, bữa ăn ca và đời sống tinh thần cho toàn thể cán bộ công nhân viên.
+              </p>
             </div>
           </div>
         </div>
 
-        <!-- Cột phải: Hệ thống QLCL thực tế (intro-6.jpg) & Bộ Chứng nhận Quốc tế (award-2.png) -->
-        <div class="lg:col-span-6 space-y-6 flex flex-col justify-between">
+        <!-- Cột phải: Bộ hình ảnh thực tế Dây chuyền, Lab, Kho bãi & Phúc lợi Người lao động -->
+        <div class="lg:col-span-6 flex flex-col justify-between gap-6">
           <div class="bg-white border border-sky-200 rounded-3xl overflow-hidden shadow-md">
             <div class="px-5 pt-4 pb-2 flex items-center justify-between">
-              <span data-i18n="qmsImgTag" class="text-xs font-extrabold uppercase tracking-wider text-[#0e4da4]">Tiêu chuẩn ISO • GMP ASEAN • SMETA • Đối tác Quốc tế</span>
+              <span data-i18n="fstdImg1Tag" class="text-xs font-extrabold uppercase tracking-wider text-[#0e4da4]">Dây chuyền Tự động • Phòng Lab • Kho bãi Chuẩn Quốc tế</span>
               <span data-i18n="clickToZoom" class="text-[11px] font-semibold text-slate-500">Bấm ảnh để phóng to</span>
             </div>
-            <div data-zoom-img="./assets/factory/intro-6.jpg" data-zoom-cap="Hệ thống Quản lý Chất lượng VICO: ISO 9001, ISO 14001, GMP ASEAN, SMETA, P&G, Toyota Tsusho, MM Mega Market" class="btn-zoom-img cursor-zoom-in overflow-hidden">
-              <img src="./assets/factory/intro-6.jpg" alt="Hệ thống Quản lý Chất lượng VICO" class="w-full h-auto object-cover hover:scale-[1.01] transition duration-300" loading="lazy" />
+            <div data-zoom-img="./assets/factory/intro-7.jpg" data-zoom-cap="Hệ thống dây chuyền sản xuất, phòng Lab kiểm nghiệm và kho bãi tiêu chuẩn đa quốc gia của VICO" class="btn-zoom-img cursor-zoom-in overflow-hidden">
+              <img src="./assets/factory/intro-7.jpg" alt="Dây chuyền sản xuất và phòng Lab VICO" class="w-full h-auto object-cover hover:scale-[1.01] transition duration-300" loading="lazy" />
             </div>
           </div>
 
-          <div class="bg-white border border-amber-200/80 rounded-3xl p-5 shadow-md">
-            <div class="flex items-center justify-between gap-3 mb-3">
-              <div>
-                <span data-i18n="certTag" class="text-xs font-extrabold uppercase tracking-wider text-amber-700">Chứng chỉ kiểm định & Đánh giá quốc tế</span>
-                <h3 class="text-base sm:text-lg font-black text-[#0b2447] vn-safe-heading mt-0.5">ISO 9001 (QUACERT) • BRCI 5-Star • Best Enterprise (UK)</h3>
-              </div>
-              <span data-i18n="clickToZoom" class="text-[11px] font-semibold text-slate-500 shrink-0">Bấm ảnh để phóng to</span>
+          <div class="bg-white border border-amber-200/80 rounded-3xl overflow-hidden shadow-md">
+            <div class="px-5 pt-4 pb-2 flex items-center justify-between">
+              <span data-i18n="fstdImg2Tag" class="text-xs font-extrabold uppercase tracking-wider text-amber-700">Môi trường Làm việc & Chăm lo Phúc lợi Người lao động</span>
+              <span data-i18n="clickToZoom" class="text-[11px] font-semibold text-slate-500">Bấm ảnh để phóng to</span>
             </div>
-            <div data-zoom-img="./assets/factory/award-2.png" data-zoom-cap="ISO 9001 (QUACERT), BRCI 5-Star & Best Enterprise (Europe Business Assembly)" class="btn-zoom-img cursor-zoom-in bg-slate-50 rounded-2xl p-2 border border-slate-100 flex items-center justify-center overflow-hidden">
-              <img src="./assets/factory/award-2.png" alt="VICO ISO and International Certificates" class="w-full h-auto object-contain hover:scale-[1.02] transition duration-300" loading="lazy" />
+            <div data-zoom-img="./assets/factory/plant-3.jpg" data-zoom-cap="Hoạt động chăm lo đời sống và môi trường làm việc chuẩn mực tại Công ty TNHH VICO" class="btn-zoom-img cursor-zoom-in overflow-hidden">
+              <img src="./assets/factory/plant-3.jpg" alt="Môi trường làm việc và phúc lợi người lao động tại VICO" class="w-full h-64 sm:h-72 object-cover hover:scale-[1.01] transition duration-300" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRỤ CỘT 2: HỆ THỐNG QUẢN LÝ CHẤT LƯỢNG & TRÁCH NHIỆM XÃ HỘI (QA/QC & SMETA) -->
+      <div id="panel-qa-smeta" class="hidden space-y-8">
+        <!-- 4 Tiêu chuẩn Quốc tế nổi bật -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white border border-sky-200 rounded-2xl p-5 shadow-sm">
+            <div class="text-lg font-black text-[#0e4da4] mb-1">ISO 9001:2015</div>
+            <div data-i18n="iso1Title" class="font-bold text-slate-900 text-sm mb-1">Hệ thống Quản lý Chất lượng</div>
+            <p data-i18n="iso1Desc" class="text-xs text-slate-600 leading-relaxed">Duy trì liên tục từ 2002 (2000 → 2008 → 2015), chuẩn hóa và đảm bảo độ ổn định từng lô hàng.</p>
+          </div>
+          <div class="bg-white border border-emerald-200 rounded-2xl p-5 shadow-sm">
+            <div class="text-lg font-black text-emerald-700 mb-1">ISO 14001:2015</div>
+            <div data-i18n="iso2Title" class="font-bold text-slate-900 text-sm mb-1">Hệ thống Quản lý Môi trường</div>
+            <p data-i18n="iso2Desc" class="text-xs text-slate-600 leading-relaxed">Đạt chuẩn từ 2019 — sản xuất xanh, tuân thủ nghiêm ngặt quy định môi trường và phát triển bền vững.</p>
+          </div>
+          <div class="bg-white border border-amber-200 rounded-2xl p-5 shadow-sm">
+            <div class="text-lg font-black text-amber-700 mb-1">GMP ASEAN & TISI</div>
+            <div data-i18n="iso3Title" class="font-bold text-slate-900 text-sm mb-1">Thực hành Sản xuất Tốt (Từ 2021)</div>
+            <p data-i18n="iso3Desc" class="text-xs text-slate-600 leading-relaxed">Đạt chuẩn GMP ASEAN từ năm 2021 cùng đánh giá TISI (Thái Lan) cho sản phẩm xuất khẩu.</p>
+          </div>
+          <div class="bg-white border border-cyan-200 rounded-2xl p-5 shadow-sm">
+            <div class="text-lg font-black text-cyan-700 mb-1">SMETA (Từ 2014)</div>
+            <div data-i18n="iso4Title" class="font-bold text-slate-900 text-sm mb-1">Đạo đức Kinh doanh & Xã hội</div>
+            <p data-i18n="iso4Desc" class="text-xs text-slate-600 leading-relaxed">Chuẩn đánh giá trách nhiệm xã hội quốc tế — minh bạch phúc lợi, an toàn và đạo đức doanh nghiệp.</p>
+          </div>
+        </div>
+
+        <!-- Quy trình Kiểm soát Chất lượng Khép kín 5 Bước -->
+        <div class="bg-white border border-sky-200 rounded-3xl p-6 shadow-sm">
+          <h3 data-i18n="qcProcessTitle" class="text-sm font-extrabold uppercase tracking-wider text-[#0e4da4] mb-4">Quy trình kiểm soát chất lượng khép kín 5 bước (Từ nguyên liệu LAS đến thành phẩm)</h3>
+          <div class="grid sm:grid-cols-5 gap-3 text-xs text-slate-700">
+            <div class="bg-sky-50/70 p-3.5 rounded-xl border border-sky-100"><div data-i18n="qc1Lbl" class="font-black text-[#0e4da4] mb-1">Bước 1</div><span data-i18n="qc1Txt">Kiểm soát nguyên liệu đầu vào (LAS)</span></div>
+            <div class="bg-sky-50/70 p-3.5 rounded-xl border border-sky-100"><div data-i18n="qc2Lbl" class="font-black text-[#0e4da4] mb-1">Bước 2</div><span data-i18n="qc2Txt">Nghiên cứu & chuẩn hóa công thức R&D</span></div>
+            <div class="bg-sky-50/70 p-3.5 rounded-xl border border-sky-100"><div data-i18n="qc3Lbl" class="font-black text-[#0e4da4] mb-1">Bước 3</div><span data-i18n="qc3Txt">Sản xuất trên dây chuyền tự động</span></div>
+            <div class="bg-sky-50/70 p-3.5 rounded-xl border border-sky-100"><div data-i18n="qc4Lbl" class="font-black text-[#0e4da4] mb-1">Bước 4</div><span data-i18n="qc4Txt">Kiểm định QA/QC tại phòng Lab</span></div>
+            <div class="bg-sky-50/70 p-3.5 rounded-xl border border-sky-100"><div data-i18n="qc5Lbl" class="font-black text-[#0e4da4] mb-1">Bước 5</div><span data-i18n="qc5Txt">Truy xuất lô hàng & Xuất xưởng</span></div>
+          </div>
+        </div>
+
+        <!-- 2 Cột cân đối: Trái (Cam kết SMETA + Audit Quốc tế + 05 Nhà máy) | Phải (intro-6.jpg + award-2.png) -->
+        <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+          <div class="lg:col-span-6 flex flex-col justify-between gap-6">
+            <!-- Cam kết SMETA & Đạo đức kinh doanh -->
+            <div class="bg-gradient-to-br from-[#0b2447] to-[#0e4da4] text-white rounded-3xl p-6 sm:p-7 shadow-lg border border-amber-400/40 space-y-4">
+              <div class="inline-flex items-center gap-2 bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
+                ★ SMETA • TỪ NĂM 2014
+              </div>
+              <h3 data-i18n="smetaTitle" class="text-xl sm:text-2xl font-black text-white vn-safe-heading">
+                Cam Kết Trách Nhiệm Xã Hội & Đạo Đức Kinh Doanh Chuẩn Quốc Tế
+              </h3>
+              <ul class="space-y-3 text-xs sm:text-sm text-blue-50">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-amber-300 font-black mt-0.5">✓</span>
+                  <span data-i18n="smetaP1">Tuân thủ đầy đủ mọi quy định pháp luật về tiền lương, bảo hiểm, thời gian làm việc và quyền lợi chính đáng của người lao động.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-amber-300 font-black mt-0.5">✓</span>
+                  <span data-i18n="smetaP2">Cam kết tuyệt đối <strong>không sử dụng lao động trẻ em</strong> và <strong>không sử dụng lao động cưỡng bức</strong> dưới mọi hình thức.</span>
+                </li>
+              </ul>
+              <div class="pt-3 border-t border-white/15">
+                <div data-i18n="auditTitle" class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300 mb-2">Vượt qua chương trình đánh giá (Audit) thực tế của đối tác quốc tế:</div>
+                <div class="flex flex-wrap gap-2 text-xs font-bold">
+                  <span class="bg-white/15 px-3 py-1 rounded-full">P&G (2007–2012)</span>
+                  <span class="bg-white/15 px-3 py-1 rounded-full">Toyota Tsusho (2010)</span>
+                  <span class="bg-white/15 px-3 py-1 rounded-full">MM Mega Market / Metro (Từ 2011)</span>
+                  <span class="bg-white/15 px-3 py-1 rounded-full">QUACERT ISO 9001</span>
+                  <span class="bg-white/15 px-3 py-1 rounded-full">BRCI 5-Star</span>
+                  <span class="bg-white/15 px-3 py-1 rounded-full">Best Enterprise (UK)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Ảnh thực tế 05 Nhà máy vận hành đồng bộ chuẩn QLCL -->
+            <div class="bg-white border border-sky-200 rounded-3xl overflow-hidden shadow-md">
+              <div class="px-5 pt-4 pb-2 flex items-center justify-between">
+                <span data-i18n="realPlantsTag" class="text-xs font-extrabold uppercase tracking-wider text-[#0e4da4]">Ảnh thực tế hệ thống 05 nhà máy</span>
+                <span data-i18n="clickToZoom" class="text-[11px] font-semibold text-slate-500">Bấm ảnh để phóng to</span>
+              </div>
+              <div data-zoom-img="./assets/factory/capacity-2.jpg" data-zoom-cap="Hệ thống 05 Nhà máy VICO vận hành đồng bộ theo tiêu chuẩn ISO, GMP ASEAN & SMETA" class="btn-zoom-img cursor-zoom-in overflow-hidden">
+                <img src="./assets/factory/capacity-2.jpg" alt="Hệ thống 05 Nhà máy VICO" class="w-full h-auto object-cover hover:scale-[1.01] transition duration-300" loading="lazy" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Cột phải: Hệ thống QLCL thực tế (intro-6.jpg) & Bộ Chứng nhận Quốc tế (award-2.png) -->
+          <div class="lg:col-span-6 flex flex-col justify-between gap-6">
+            <div class="bg-white border border-sky-200 rounded-3xl overflow-hidden shadow-md">
+              <div class="px-5 pt-4 pb-2 flex items-center justify-between">
+                <span data-i18n="qmsImgTag" class="text-xs font-extrabold uppercase tracking-wider text-[#0e4da4]">Tiêu chuẩn ISO • GMP ASEAN • SMETA • Đối tác Quốc tế</span>
+                <span data-i18n="clickToZoom" class="text-[11px] font-semibold text-slate-500">Bấm ảnh để phóng to</span>
+              </div>
+              <div data-zoom-img="./assets/factory/intro-6.jpg" data-zoom-cap="Hệ thống Quản lý Chất lượng VICO: ISO 9001, ISO 14001, GMP ASEAN, SMETA, P&G, Toyota Tsusho, MM Mega Market" class="btn-zoom-img cursor-zoom-in overflow-hidden">
+                <img src="./assets/factory/intro-6.jpg" alt="Hệ thống Quản lý Chất lượng VICO" class="w-full h-auto object-cover hover:scale-[1.01] transition duration-300" loading="lazy" />
+              </div>
+            </div>
+
+            <div class="bg-white border border-amber-200/80 rounded-3xl p-5 shadow-md">
+              <div class="flex items-center justify-between gap-3 mb-3">
+                <div>
+                  <span data-i18n="certTag" class="text-xs font-extrabold uppercase tracking-wider text-amber-700">Chứng chỉ kiểm định & Đánh giá quốc tế</span>
+                  <h3 class="text-base sm:text-lg font-black text-[#0b2447] vn-safe-heading mt-0.5">ISO 9001 (QUACERT) • BRCI 5-Star • Best Enterprise (UK)</h3>
+                </div>
+                <span data-i18n="clickToZoom" class="text-[11px] font-semibold text-slate-500 shrink-0">Bấm ảnh để phóng to</span>
+              </div>
+              <div data-zoom-img="./assets/factory/award-2.png" data-zoom-cap="ISO 9001 (QUACERT), BRCI 5-Star & Best Enterprise (Europe Business Assembly)" class="btn-zoom-img cursor-zoom-in bg-slate-50 rounded-2xl p-2 border border-slate-100 flex items-center justify-center overflow-hidden">
+                <img src="./assets/factory/award-2.png" alt="VICO ISO and International Certificates" class="w-full h-auto object-contain hover:scale-[1.02] transition duration-300" loading="lazy" />
+              </div>
             </div>
           </div>
         </div>
