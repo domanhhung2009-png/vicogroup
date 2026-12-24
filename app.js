@@ -1,4 +1,4 @@
-// VICO Group Webapp — Full Synchronized Bilingual Engine (VI / EN) + Real Assets + Mini CRM
+// VICO Group Webapp — 5-Section Corporate Architecture + Full Synchronized Bilingual (VI / EN)
 (function () {
   const DATA = window.VICO_DATA;
   const STORAGE_KEY_LEADS = 'vico_crm_leads_v1';
@@ -7,6 +7,7 @@
   const ADMIN_PIN = '2026';
 
   let currentLang = localStorage.getItem(STORAGE_KEY_LANG) === 'en' ? 'en' : 'vi';
+  let currentMarketTab = 'domestic';
   let currentCategory = 'all';
   let currentSearch = '';
   let currentSlideIdx = 0;
@@ -63,152 +64,149 @@
   // ----- 3. TỪ ĐIỂN SONG NGỮ ĐỒNG BỘ 100% (VI / EN) -----
   const I18N = {
     vi: {
-      pageTitle: 'VICO Group — Sản Xuất & Gia Công OEM/ODM Chất Tẩy Rửa Hàng Đầu Việt Nam',
-      headerSub: 'Công ty TNHH VICO • 300.000 tấn/năm',
-      navHome: 'Trang chủ',
-      navOem: 'Gia công OEM/ODM',
-      navNpp: 'Nhà phân phối',
-      navProducts: 'Sản phẩm',
-      navFactories: '5 Nhà máy',
-      ctaQuote: 'Báo giá OEM',
+      pageTitle: 'VICO Group — Tập Đoàn Sản Xuất Chất Tẩy Rửa & Hóa Mỹ Phẩm Hàng Đầu Việt Nam',
+      headerSub: 'Công ty TNHH VICO • 300.000+ tấn/năm',
+      navAbout: 'Giới thiệu',
+      navCapacity: 'Năng lực sản xuất',
+      navMarket: 'Mảng thị trường',
+      navQuality: 'Quản lý chất lượng',
+      navAwards: 'Danh hiệu',
+      ctaConnect: 'Kết nối hợp tác',
       heroBadge: 'THÀNH LẬP TỪ 1994 • HƠN 30 NĂM TIÊN PHONG NGÀNH CHẤT TẨY RỬA VIỆT NAM',
-      heroTitle: 'Đối Tác Sản Xuất & Gia Công Chất Tẩy Rửa Hàng Đầu Việt Nam',
-      heroSub: 'Sở hữu hệ thống 05 nhà máy hiện đại tại Hải Phòng & Bình Dương với tổng công suất trên 300.000 tấn/năm. Đạt chuẩn ISO 9001 & ISO 14001, đồng hành cùng P&G, Kao, Metro, Toyota Tsusho, Wilmar và triệu gia đình Việt.',
-      heroCta1: 'Yêu cầu báo giá OEM/ODM',
-      heroCta2: 'Đăng ký làm Nhà phân phối',
+      heroTitle: 'Tập Đoàn Sản Xuất Chất Tẩy Rửa & Hóa Mỹ Phẩm Hàng Đầu Việt Nam',
+      heroSub: 'Với hơn 30 năm kiến tạo chuẩn mực công nghiệp, VICO sở hữu hệ thống 05 nhà máy quy mô lớn tại Hải Phòng & Bình Dương (trên 300.000 tấn/năm), tự hào là đối tác chiến lược ngang hàng của các tập đoàn đa quốc gia P&G, Kao, Metro, Toyota Tsusho, Wilmar và phục vụ triệu gia đình Việt.',
+      heroCta1: 'Hồ sơ Năng lực',
+      heroCta2: 'Kết nối Hợp tác',
       stat1: 'Tấn/năm tổng công suất',
       stat2Val: '05 Nhà máy',
       stat2: 'Hải Phòng & Bình Dương',
       stat3Val: '30+ Năm',
       stat3: 'Từ 1994 • ISO 9001 & 14001',
       stat4Val: '10+ Quốc gia',
-      stat4: 'Nhật, Úc, Singapore, Đài Loan...',
-      route1Tag: 'Mục tiêu 01 • B2B',
-      route1Title: 'Đặt Gia Công OEM / ODM',
-      route1Desc: 'Sản xuất nhãn hàng riêng, xuất khẩu quốc tế, chủ động nguyên liệu LAS.',
-      route2Tag: 'Mục tiêu 02 • B2B',
-      route2Title: 'Hợp Tác Nhà Phân Phối',
-      route2Desc: 'Nguồn hàng thiết yếu quay vòng nhanh, chiết khấu trực tiếp từ nhà máy.',
-      route3Tag: 'Mục tiêu 03 • B2C',
-      route3Title: 'Sản Phẩm & Người Tiêu Dùng',
-      route3Desc: 'Vì Dân, VICO 5S, VF, Flora, Max100 — kiểm nghiệm Lab quốc tế, an toàn cho gia đình.',
-      partnersTag: 'Bảo chứng năng lực sản xuất quốc tế',
-      partnersTitle: 'Đối tác chiến lược của các tập đoàn hàng đầu thế giới',
-      oemTag: 'MỤC TIÊU 01 • DỊCH VỤ GIA CÔNG OEM / ODM',
-      oemTitle: 'Gia Công Trọn Gói OEM / ODM — Từ Công Thức Đến Thành Phẩm Xuất Khẩu',
-      oemDesc: 'VICO sở hữu chuỗi sản xuất khép kín hiếm có tại Việt Nam: tự chủ sản xuất nguyên liệu gốc LAS (28.000 tấn/năm), hệ thống phòng Lab R&D hiện đại và chứng nhận ISO 9001, ISO 14001, TISI. Cam kết bảo mật công thức (NDA) 100% cho đối tác.',
-      oemProcessTitle: 'Quy trình hợp tác OEM / ODM 5 bước minh bạch',
-      step1Lbl: 'Bước 1', step1Txt: 'Tiếp nhận yêu cầu & ký bảo mật NDA',
-      step2Lbl: 'Bước 2', step2Txt: 'Phòng Lab R&D phát triển mẫu thử',
-      step3Lbl: 'Bước 3', step3Txt: 'Duyệt mẫu, chốt MOQ & Báo giá',
-      step4Lbl: 'Bước 4', step4Txt: 'Sản xuất quy mô lớn & Kiểm định ISO',
-      step5Lbl: 'Bước 5', step5Txt: 'Đóng gói, hỗ trợ thủ tục & Giao hàng',
-      oemFormBadge: 'Phản hồi trong 24h',
-      oemFormTitle: 'Yêu Cầu Tư Vấn & Báo Giá OEM/ODM',
-      oemFormSub: 'Điền thông tin để nhận hồ sơ năng lực nhà máy (Profile) và báo giá theo sản lượng.',
-      fNameLbl: 'Họ và tên người liên hệ *',
-      fNamePh: 'VD: Nguyễn Văn A',
-      fPhoneLbl: 'Số điện thoại / Zalo *',
-      fPhonePh: '09xx xxx xxx',
-      fCompLbl: 'Tên công ty / Thương hiệu',
-      fCompPh: 'Tên doanh nghiệp',
-      oemScopeLbl: 'Dòng sản phẩm muốn gia công *',
-      oemOpt1: 'Bột giặt OEM (Nội địa / Xuất khẩu)',
-      oemOpt2: 'Nước giặt / Nước xả vải OEM',
-      oemOpt3: 'Nước rửa chén / Chăm sóc nhà cửa OEM',
-      oemOpt4: 'Hóa mỹ phẩm (Dầu gội, Sữa tắm) OEM',
-      oemOpt5: 'Nguyên liệu chất hoạt động bề mặt LAS',
-      oemNoteLbl: 'Sản lượng dự kiến / Thị trường tiêu thụ',
-      oemNotePh: 'VD: 50 tấn/tháng, xuất khẩu thị trường Nhật Bản hoặc phân phối chuỗi siêu thị...',
-      oemSubmitBtn: 'Gửi Yêu Cầu Báo Giá OEM Ngay',
+      stat4: 'Thị trường xuất khẩu',
+      partnersTag: 'Bảo chứng vị thế quốc tế',
+      partnersTitle: 'Đối tác chiến lược của các tập đoàn đa quốc gia hàng đầu',
+      strengthsTag: '01 • GIỚI THIỆU CÔNG TY VICO',
+      strengthsTitle: '5 Ưu Điểm Cốt Lõi Tạo Nên Vị Thế Dẫn Đầu Của VICO',
+      strengthsSub: 'Nền tảng vững chắc được hun đúc suốt hơn 3 thập kỷ giúp VICO trở thành điểm tựa tin cậy của người tiêu dùng Việt và các tập đoàn lớn trên thế giới.',
+      capTag: '02 • NĂNG LỰC SẢN XUẤT',
+      capTitle: 'Hệ Thống 05 Nhà Máy Hiện Đại — Tổng Công Suất Trên 300.000 Tấn/Năm',
+      capDesc: 'Sở hữu đồng bộ dây chuyền công nghệ tiên tiến tại 02 vùng kinh tế trọng điểm Hải Phòng & Bình Dương, chủ động từ sản xuất nguyên liệu gốc LAS đến thành phẩm hoàn chỉnh.',
+      capInfoTag: 'Tổng quan công suất toàn hệ thống',
       realPlantsTag: 'Ảnh thực tế hệ thống 05 nhà máy',
       clickToZoom: 'Bấm ảnh để phóng to',
-      certTag: 'Chứng chỉ kiểm định & Uy tín quốc tế',
-      oemShowcaseTag: 'HÀNG HÓA THỰC TẾ ĐÃ SẢN XUẤT CHO KHÁCH HÀNG',
-      oemShowcaseTitle: 'Dự Án Gia Công OEM & Xuất Khẩu Tiêu Biểu',
-      oemShowcaseDesc: 'Hình ảnh thực tế các dòng sản phẩm xuất khẩu và nhãn hàng riêng do hệ thống nhà máy VICO trực tiếp sản xuất & đóng gói.',
-      nppTag: 'MỤC TIÊU 02 • MỞ RỘNG MẠNG LƯỚI PHÂN PHỐI',
-      nppTitle: 'Hợp Tác Phân Phối Cùng VICO — Nguồn Hàng Thiết Yếu, Lợi Nhuận Bền Vững',
-      nppDesc: 'Với 02 trung tâm sản xuất lớn tại Hải Phòng (Miền Bắc) và KCN VSIP II-A Bình Dương (Miền Nam), VICO đảm bảo nguồn cung ổn định, tối ưu cước vận chuyển và chính sách chiết khấu trực tiếp từ nhà máy cho Nhà phân phối toàn quốc.',
-      nppB1Title: 'Tốc độ quay vòng vốn nhanh',
-      nppB1Desc: 'Hàng tiêu dùng thiết yếu mua lặp lại hàng tháng; thương hiệu Vì Dân đã quen thuộc với người tiêu dùng Việt.',
-      nppB2Title: 'Giá gốc trực tiếp 2 miền',
-      nppB2Desc: 'Cung ứng trực tiếp từ nhà máy Hải Phòng & Bình Dương, rút ngắn thời gian giao hàng và tăng biên lợi nhuận.',
-      nppB3Title: 'Bảo vệ vùng thị trường',
-      nppB3Desc: 'Chính sách phân vùng minh bạch giúp Nhà phân phối yên tâm đầu tư mở rộng đại lý và tạp hóa khu vực.',
-      nppB4Title: 'Hỗ trợ POSM & Khuyến mãi',
-      nppB4Desc: 'Cung cấp vật phẩm trưng bày, chương trình thúc đẩy bán hàng định kỳ và đồng hành từ đội ngũ Sale khu vực.',
-      nppZoneTitle: 'Khu vực ưu tiên tuyển mới Nhà phân phối',
-      nppZone1: 'Miền Bắc (Trung du & Miền núi)',
-      nppZone2: 'Miền Trung & Tây Nguyên',
-      nppZone3: 'Đông Nam Bộ & Miền Tây',
-      nppZone4: 'Kênh Horeca / Chuỗi Siêu thị Mini',
-      nppFormBadge: 'Nhận bảng giá sỉ & Chính sách NPP',
-      nppFormTitle: 'Đăng Ký Hợp Tác Nhà Phân Phối',
-      nppFormSub: 'Để lại thông tin khu vực, Giám sát kinh doanh VICO sẽ liên hệ gửi chính sách chiết khấu.',
-      nppNameLbl: 'Họ và tên chủ NPP / Đại lý *',
-      nppNamePh: 'VD: Trần Thị B',
-      nppCityLbl: 'Tỉnh / Thành phố *',
-      nppCityPh: 'VD: Nghệ An, Cần Thơ...',
-      nppChannelLbl: 'Kênh phân phối hiện có',
-      nppOpt1: 'Nhà phân phối tuyến Tỉnh / Huyện (Kênh GT)',
-      nppOpt2: 'Đại lý sỉ / Cửa hàng tạp hóa lớn',
-      nppOpt3: 'Chuỗi Siêu thị Mini / Cửa hàng tiện lợi (MT)',
-      nppOpt4: 'Kênh Horeca (Khách sạn, Nhà hàng, Giặt là)',
-      nppOpt5: 'Kinh doanh Thương mại điện tử (Shopee/TikTok)',
-      nppNoteLbl: 'Ghi chú thêm (nếu có)',
-      nppNotePh: 'Số lượng điểm bán đang phủ, kho bãi...',
-      nppSubmitBtn: 'Nhận Chính Sách & Bảng Giá NPP',
-      prodTag: 'MỤC TIÊU 03 • NIỀM TIN NGƯỜI TIÊU DÙNG',
-      prodTitle: 'An Toàn Cho Gia Đình — Sạch Sâu Chuẩn Quốc Tế',
-      prodDesc: 'Mỗi sản phẩm VICO đều được kiểm nghiệm nghiêm ngặt tại phòng Lab đạt chuẩn ISO 9001 & ISO 14001, ưu tiên chiết xuất thiên nhiên thân thiện môi trường.',
-      prodSearchPh: 'Tìm Vì Dân, VICO 5S, VF Baby, Chanh...',
-      catAll: 'Tất cả sản phẩm (12)',
-      catPowder: 'Bột giặt',
-      catLiquid: 'Nước giặt xả',
-      catDish: 'Nước rửa chén',
-      emptyTitle: 'Không tìm thấy sản phẩm phù hợp',
-      emptyDesc: 'Vui lòng thử từ khóa khác hoặc xem lại toàn bộ danh mục sản phẩm chính hãng VICO.',
-      emptyReset: 'Xem tất cả sản phẩm',
-      familyTag: 'ĐỒNG HÀNH CÙNG TRIỆU GIA ĐÌNH VIỆT',
-      familyTitle: 'An Toàn Da Tay — Thân Thiện Môi Trường',
-      familyDesc: 'Các dòng nước rửa chén và nước giặt thế hệ mới của VICO ưu tiên tinh chất thiên nhiên (Chanh, Gừng Quế) có khả năng phân hủy sinh học, giúp công việc nội trợ trở nên nhẹ nhàng và an tâm tuyệt đối.',
-      awardTag: 'BẢO CHỨNG CHẤT LƯỢNG TỪ NHÀ NƯỚC & NGƯỜI TIÊU DÙNG',
-      awardTitle: 'Thương Hiệu Quốc Gia, Huân Chương Lao Động & Hàng Việt Nam Chất Lượng Cao',
-      mapTag: 'HẠ TẦNG SẢN XUẤT THỰC TẾ',
-      mapTitle: 'Bản Đồ Hệ Thống 05 Nhà Máy VICO Toàn Quốc',
+      hubNorthTag: 'Cụm Công nghiệp Phía Bắc',
+      hubNorthTitle: '04 Nhà máy tại TP. Hải Phòng',
+      hubNorthDesc: 'Kết nối trực tiếp Cảng biển quốc tế Hải Phòng & KCN Nam Đình Vũ — tối ưu xuất khẩu và cung ứng khu vực phía Bắc.',
+      hubSouthTag: 'Trung tâm Công nghiệp Phía Nam',
+      hubSouthTitle: 'Nhà máy VICO South (VSIP II-A)',
+      hubSouthDesc: 'Quy mô 30.000 m² tại Bình Dương với tổng công suất 99.000 tấn/năm, phục vụ thị trường phía Nam và xuất khẩu.',
+      mapTag: 'BẢN ĐỒ HẠ TẦNG SẢN XUẤT',
+      mapTitle: 'Bản Đồ Tương Tác Hệ Thống 05 Nhà Máy VICO Toàn Quốc',
       mapDesc: 'Nhấp vào từng nhà máy để xem vị trí và mở chỉ đường trực tiếp qua Google Maps.',
       mapBtnNorth: 'Cụm 4 Nhà máy Hải Phòng',
       mapBtnSouth: 'Nhà máy VICO South (Bình Dương)',
       mapBtnSat: 'Chế độ Vệ tinh',
       mapBtnRoad: 'Chế độ Đường phố',
       sovereignty: '★ Quần đảo Hoàng Sa và Trường Sa là của Việt Nam',
+      marketTag: '03 • MẢNG THỊ TRƯỜNG',
+      marketTitle: 'Phủ Sóng Thị Trường Nội Địa & Vươn Tầm Xuất Khẩu Quốc Tế',
+      marketDesc: 'Hai trụ cột thương mại song hành: hệ sinh thái nhãn hiệu uy tín phục vụ triệu gia đình Việt và năng lực xuất khẩu chuẩn quốc tế tới hơn 10 quốc gia.',
+      tabDomestic: '🇻🇳 Thị trường Nội địa',
+      tabExport: '🌏 Quốc tế & Xuất khẩu',
+      catAll: 'Tất cả sản phẩm (12)',
+      catPowder: 'Bột giặt',
+      catLiquid: 'Nước giặt xả',
+      catDish: 'Nước rửa chén',
+      prodSearchPh: 'Tìm Vì Dân, VICO 5S, VF Baby, Chanh...',
+      emptyTitle: 'Không tìm thấy sản phẩm phù hợp',
+      emptyDesc: 'Vui lòng thử từ khóa khác hoặc xem lại toàn bộ danh mục sản phẩm chính hãng VICO.',
+      emptyReset: 'Xem tất cả sản phẩm',
+      familyTag: 'ĐỒNG HÀNH CÙNG TRIỆU GIA ĐÌNH VIỆT',
+      familyTitle: 'An Toàn Da Tay — Thân Thiện Môi Trường',
+      familyDesc: 'Các dòng nước rửa chén và nước giặt thế hệ mới của VICO ưu tiên tinh chất thiên nhiên (Chanh, Gừng Quế) có khả năng phân hủy sinh học, được kiểm nghiệm khắt khe tại phòng Lab quốc tế, giúp công việc nội trợ nhẹ nhàng và an tâm tuyệt đối.',
+      exportTag: 'XUẤT KHẨU TOÀN CẦU • HƠN 10 QUỐC GIA & VÙNG LÃNH THỔ',
+      exportTitle: 'Chinh Phục Các Thị Trường Khó Tính Với Tiêu Chuẩn Xuất Khẩu Quốc Tế',
+      exportDesc: 'Sản phẩm do hệ thống nhà máy VICO sản xuất đã hiện diện vững chắc tại nhiều thị trường đòi hỏi tiêu chuẩn kỹ thuật và kiểm định nghiêm ngặt như Nhật Bản, Úc, Singapore, Đài Loan cùng mạng lưới đối tác tại Châu Á, Trung Đông và Châu Phi.',
+      exportShowcaseTitle: 'Thư Viện Sản Phẩm Xuất Khẩu Thực Tế Tại Nhà Máy VICO',
+      exportShowcaseDesc: 'Hình ảnh hàng hóa thực tế đã được VICO trực tiếp sản xuất, kiểm định và xuất khẩu cho các thị trường quốc tế. Bấm vào từng sản phẩm để phóng to xem rõ bao bì.',
+      qualTag: '04 • HỆ THỐNG QUẢN LÝ CHẤT LƯỢNG',
+      qualTitle: 'Kiểm Soát Chất Lượng Chuẩn Quốc Tế — Khép Kín Từ Nguyên Liệu Đến Thành Phẩm',
+      qualDesc: 'Toàn bộ 05 nhà máy VICO vận hành theo hệ thống quản lý chất lượng và môi trường nghiêm ngặt, đáp ứng chuẩn đánh giá của các tập đoàn đa quốc gia và cơ quan kiểm định xuất khẩu.',
+      iso1Title: 'Hệ thống Quản lý Chất lượng',
+      iso1Desc: 'Chuẩn hóa toàn bộ quy trình vận hành, đảm bảo độ ổn định đồng nhất trên từng lô sản xuất.',
+      iso2Title: 'Hệ thống Quản lý Môi trường',
+      iso2Desc: 'Sản xuất xanh, tuân thủ nghiêm ngặt giấy phép môi trường và hướng tới công thức phân hủy sinh học.',
+      iso3Title: 'Tiêu chuẩn Xuất khẩu Quốc tế',
+      iso3Desc: 'Đạt đánh giá TISI (Thái Lan) và vượt qua các đợt đánh giá nhà máy định kỳ từ đối tác đa quốc gia.',
+      iso4Title: 'Phòng Lab Kiểm Nghiệm Tiên Tiến',
+      iso4Desc: 'Phân tích toàn diện chỉ tiêu hóa lý, độ tẩy rửa, độ an toàn da tay và độ ổn định bảo quản.',
+      qcProcessTitle: 'Quy trình kiểm soát chất lượng khép kín 5 bước',
+      qc1Lbl: 'Bước 1', qc1Txt: 'Kiểm soát nguyên liệu đầu vào (LAS)',
+      qc2Lbl: 'Bước 2', qc2Txt: 'Nghiên cứu & chuẩn hóa công thức R&D',
+      qc3Lbl: 'Bước 3', qc3Txt: 'Sản xuất trên dây chuyền tự động',
+      qc4Lbl: 'Bước 4', qc4Txt: 'Kiểm định QA/QC tại phòng Lab',
+      qc5Lbl: 'Bước 5', qc5Txt: 'Truy xuất lô hàng & Xuất xưởng',
+      certTag: 'Chứng chỉ kiểm định & Đánh giá quốc tế',
+      awardSectionTag: '05 • CÁC DANH HIỆU ĐẠT ĐƯỢC',
+      awardTitle: 'Thương Hiệu Quốc Gia, Huân Chương Lao Động & Hàng Việt Nam Chất Lượng Cao',
+      aw1Title: 'Thương Hiệu Quốc Gia',
+      aw1Desc: 'Chứng nhận Vietnam Value uy tín cho dòng sản phẩm Bột giặt Vì Dân.',
+      aw2Title: 'Huân Chương Lao Động',
+      aw2Desc: 'Phần thưởng cao quý của Nhà nước ghi nhận đóng góp phát triển kinh tế – xã hội.',
+      aw3Title: 'Giải Thưởng Sao Vàng Đất Việt',
+      aw3Desc: 'Tôn vinh thương hiệu Việt tiêu biểu có năng lực cạnh tranh hội nhập quốc tế.',
+      aw4Title: 'Hàng Việt Nam Chất Lượng Cao',
+      aw4Desc: 'Liên tục được người tiêu dùng trên toàn quốc tín nhiệm bình chọn nhiều năm liền.',
+      connTag: 'KẾT NỐI HỢP TÁC CHIẾN LƯỢC',
+      connTitle: 'Đồng Hành Phát Triển Bền Vững Cùng Tập Đoàn VICO',
+      connDesc: 'VICO chào đón các tổ chức, thương hiệu, đối tác thương mại quốc tế và hệ thống phân phối có chung tầm nhìn chất lượng cùng trao đổi kế hoạch hợp tác dài hạn.',
+      connAddrLbl: 'Trụ sở chính Công ty TNHH VICO',
+      connAddrVal: 'Số 275, đường 208, Phường An Hải, TP. Hải Phòng',
+      connHotlineLbl: 'Tổng đài tiếp nhận',
+      connFormBadge: 'Ban Đối Ngoại & Kinh Doanh VICO',
+      connFormTitle: 'Gửi Thông Tin Kết Nối Hợp Tác',
+      connFormSub: 'Đội ngũ phụ trách mảng tương ứng tại VICO sẽ chủ động liên hệ trao đổi chi tiết trong vòng 24 giờ làm việc.',
+      fNameLbl: 'Họ và tên đại diện *',
+      fNamePh: 'VD: Nguyễn Văn A',
+      fPhoneLbl: 'Số điện thoại liên hệ *',
+      fPhonePh: '09xx xxx xxx',
+      fCompLbl: 'Doanh nghiệp / Tổ chức / Khu vực',
+      fCompPh: 'Tên công ty hoặc tỉnh/thành phố...',
+      connScopeLbl: 'Mục đích kết nối hợp tác *',
+      connOpt1: 'Hợp tác Sản xuất theo yêu cầu kỹ thuật',
+      connOpt2: 'Hợp tác Phân phối khu vực',
+      connOpt3: 'Hợp tác Xuất khẩu & Thương mại Quốc tế',
+      connNoteLbl: 'Nội dung trao đổi dự kiến',
+      connNotePh: 'Mô tả sơ bộ nhu cầu sản phẩm, thị trường mục tiêu hoặc quy mô hợp tác...',
+      connSubmitBtn: 'Gửi Thông Tin Kết Nối Hợp Tác',
       footerCompany: 'CÔNG TY TNHH VICO',
-      footerAbout: 'Hơn 30 năm tiên phong sản xuất chất tẩy rửa, hóa mỹ phẩm và gia công OEM/ODM đạt chuẩn ISO 9001 & ISO 14001 tại Việt Nam.',
+      footerAbout: 'Tập đoàn sản xuất chất tẩy rửa & hóa mỹ phẩm hàng đầu Việt Nam từ 1994, vận hành 05 nhà máy đạt chuẩn ISO 9001 & ISO 14001.',
       footerContactTitle: 'Trụ sở & Liên hệ chính thức',
       footerAddr: '📍 Số 275, đường 208, Phường An Hải, TP. Hải Phòng',
       footerHotlineLbl: '📞 Hotline miễn cước:',
-      footerLinksTitle: 'Lối tắt nhanh',
-      footerL1: '→ Dịch vụ Gia công OEM / ODM',
-      footerL2: '→ Đăng ký Hợp tác Nhà phân phối',
-      footerL3: '→ Danh mục sản phẩm chính hãng',
+      footerLinksTitle: 'Danh mục chính',
+      footerL1: '→ Giới thiệu Công ty VICO',
+      footerL2: '→ Năng lực Sản xuất & 05 Nhà máy',
+      footerL3: '→ Mảng Thị trường Nội địa & Xuất khẩu',
+      footerL4: '→ Hệ thống Quản lý Chất lượng',
+      footerL5: '→ Các Danh hiệu Đạt được',
       footerCopy: '© 2026 Công ty TNHH VICO. Bảo lưu mọi quyền.',
       footerNote: 'Cổng thông tin chính thức VICO Group',
-      floatZalo: '💬 Chat Zalo VICO',
-      mobCall: '📞 Gọi ngay',
-      mobOem: '🏭 Báo giá OEM',
-      mobNpp: '🤝 Làm NPP',
+      mobCall: '📞 Gọi Hotline',
+      mobCap: '🏭 Năng lực SX',
+      mobConnect: '🤝 Kết nối Hợp tác',
       // Dynamic strings
       zoomBtn: '🔍 Phóng to',
       zoomPackBtn: '🔍 Xem rõ bao bì',
       zoomFullBtn: '🔍 Phóng to toàn màn hình',
       btnDetail: 'Xem chi tiết & Chứng nhận',
-      btnWholesale: 'Nhập sỉ',
+      btnConnectShort: 'Kết nối',
       modalSafetyTitle: 'Cam kết An toàn & Kiểm định Chất lượng',
       modalVariantTitle: 'Quy cách đóng gói phổ biến',
       modalUsageTitle: 'Hướng dẫn sử dụng hiệu quả',
       modalCallBtn: 'Gọi Hotline 1800 558 829 (Điểm bán chính hãng)',
-      modalOemBtn: 'Đặt gia công dòng sản phẩm này',
+      modalConnectBtn: 'Kết nối hợp tác dòng sản phẩm này',
       regionNorth: 'Miền Bắc • Hải Phòng',
       regionSouth: 'Miền Nam • Bình Dương',
       sinceYear: 'Từ',
@@ -216,162 +214,158 @@
       viewOnMap: 'Xem trên bản đồ →',
       openGmaps: 'Chỉ đường Google Maps ↗',
       gmapsBtn: 'Chỉ Đường Google Maps',
-      sendingTxt: 'Đang gửi yêu cầu...',
+      sendingTxt: 'Đang gửi thông tin...',
       errRateLimit: 'Bạn vừa gửi nhiều yêu cầu liên tiếp. Vui lòng chờ 1 phút để tránh spam.',
       errName: 'Vui lòng nhập Họ và tên hợp lệ.',
       errPhone: 'Số điện thoại chưa đúng định dạng (8–15 chữ số).',
-      okTitle: '✅ Đã tiếp nhận yêu cầu thành công!',
-      okSub: 'Thông tin đã được lưu vào hệ thống CRM VICO. Kết nối ngay qua Zalo để nhận báo giá / chính sách trong 30 giây:',
-      okZaloBtn: '💬 Nhắn Zalo VICO ngay (Đã soạn sẵn nội dung)',
-      okToast: 'Đã ghi nhận yêu cầu! Đội ngũ VICO sẽ phản hồi sớm.',
+      okTitle: '✅ Đã tiếp nhận thông tin kết nối thành công!',
+      okSub: 'Thông tin của Quý đối tác đã được chuyển tới Ban Đối Ngoại & Kinh Doanh VICO. Chúng tôi sẽ phản hồi trong vòng 24 giờ làm việc.',
+      okToast: 'Đã tiếp nhận thông tin kết nối hợp tác thành công!',
     },
     en: {
-      pageTitle: 'VICO Group — Vietnam’s Leading Detergent & Home Care OEM/ODM Manufacturer',
-      headerSub: 'VICO Co., Ltd • 300,000 tons/year',
-      navHome: 'Home',
-      navOem: 'OEM / ODM',
-      navNpp: 'Distributors',
-      navProducts: 'Products',
-      navFactories: '5 Factories',
-      ctaQuote: 'OEM Quote',
-      heroBadge: 'ESTABLISHED 1994 • 30+ YEARS LEADING DETERGENT MANUFACTURER IN VIETNAM',
-      heroTitle: 'Vietnam’s Leading Detergent & Home Care OEM/ODM Manufacturer',
-      heroSub: 'Operating 05 modern factories in Hai Phong & Binh Duong with 300,000+ tons/year capacity. ISO 9001 & ISO 14001 certified, trusted partner of P&G, Kao, Metro, Toyota Tsusho, Wilmar and millions of households.',
-      heroCta1: 'Request OEM/ODM Quote',
-      heroCta2: 'Become a Distributor',
+      pageTitle: 'VICO Group — Vietnam’s Leading Detergent & Home Care Manufacturing Group',
+      headerSub: 'VICO Co., Ltd • 300,000+ tons/year',
+      navAbout: 'About Us',
+      navCapacity: 'Production Capacity',
+      navMarket: 'Markets',
+      navQuality: 'Quality Management',
+      navAwards: 'Honors & Awards',
+      ctaConnect: 'Partner With Us',
+      heroBadge: 'ESTABLISHED 1994 • 30+ YEARS PIONEERING VIETNAM’S DETERGENT INDUSTRY',
+      heroTitle: 'Vietnam’s Leading Detergent & Home Care Manufacturing Group',
+      heroSub: 'With over 30 years shaping industry standards, VICO operates 05 large-scale plants in Hai Phong & Binh Duong (300,000+ tons/year), serving as a strategic manufacturing partner to global corporations including P&G, Kao, Metro, Toyota Tsusho, Wilmar and millions of households.',
+      heroCta1: 'Capability Profile',
+      heroCta2: 'Partner With Us',
       stat1: 'Tons/year total capacity',
       stat2Val: '05 Factories',
       stat2: 'Hai Phong & Binh Duong',
       stat3Val: '30+ Years',
       stat3: 'Since 1994 • ISO 9001 & 14001',
       stat4Val: '10+ Countries',
-      stat4: 'Japan, Australia, Singapore, Taiwan...',
-      route1Tag: 'Focus 01 • B2B',
-      route1Title: 'OEM / ODM Manufacturing',
-      route1Desc: 'Private label & export production with in-house LAS surfactant plant.',
-      route2Tag: 'Focus 02 • B2B',
-      route2Title: 'Distribution Partnership',
-      route2Desc: 'Fast-moving essential products with direct factory pricing & regional support.',
-      route3Tag: 'Focus 03 • B2C',
-      route3Title: 'Consumer Brands & Trust',
-      route3Desc: 'Vi Dan, VICO 5S, VF, Flora, Max100 — lab-tested international safety for families.',
-      partnersTag: 'International Manufacturing Credentials',
-      partnersTitle: 'Trusted Strategic Partner of Global Multinationals',
-      oemTag: 'FOCUS 01 • OEM / ODM MANUFACTURING SERVICES',
-      oemTitle: 'Turnkey OEM / ODM Manufacturing — From R&D Formula to Global Export',
-      oemDesc: 'VICO operates a rare vertically integrated supply chain in Vietnam: in-house LAS surfactant production (28,000 tons/year), modern R&D laboratories, and ISO 9001, ISO 14001 & TISI certifications. 100% NDA formula confidentiality guaranteed.',
-      oemProcessTitle: 'Transparent 5-Step OEM / ODM Partnership Process',
-      step1Lbl: 'Step 1', step1Txt: 'Requirement intake & NDA signing',
-      step2Lbl: 'Step 2', step2Txt: 'R&D Lab formula & sample creation',
-      step3Lbl: 'Step 3', step3Txt: 'Sample approval, MOQ & Quotation',
-      step4Lbl: 'Step 4', step4Txt: 'Mass production & ISO QC testing',
-      step5Lbl: 'Step 5', step5Txt: 'Packaging, export docs & delivery',
-      oemFormBadge: 'Response within 24h',
-      oemFormTitle: 'Request OEM/ODM Consultation & Quote',
-      oemFormSub: 'Submit your inquiry to receive our Factory Profile and volume-based quotation.',
-      fNameLbl: 'Full Name / Contact Person *',
-      fNamePh: 'e.g. John Nguyen',
-      fPhoneLbl: 'Phone / WhatsApp / Zalo *',
-      fPhonePh: '+84 9xx xxx xxx',
-      fCompLbl: 'Company / Brand Name',
-      fCompPh: 'Your company name',
-      oemScopeLbl: 'Product Category for OEM/ODM *',
-      oemOpt1: 'Detergent Powder OEM (Domestic / Export)',
-      oemOpt2: 'Liquid Detergent & Fabric Softener OEM',
-      oemOpt3: 'Dishwashing Liquid & Home Care OEM',
-      oemOpt4: 'Personal Care (Shampoo, Body Wash) OEM',
-      oemOpt5: 'Surfactant Raw Material (LAS / HLAS)',
-      oemNoteLbl: 'Estimated Volume / Target Market',
-      oemNotePh: 'e.g. 50 tons/month for Japan export or supermarket private label...',
-      oemSubmitBtn: 'Request OEM Quotation Now',
+      stat4: 'Global export markets',
+      partnersTag: 'Global Industrial Standing',
+      partnersTitle: 'Strategic Partner of Leading Multinational Corporations',
+      strengthsTag: '01 • ABOUT VICO GROUP',
+      strengthsTitle: '5 Core Pillars Behind VICO’s Industry Leadership',
+      strengthsSub: 'Three decades of industrial excellence establishing VICO as a trusted partner for Vietnamese families and global enterprises.',
+      capTag: '02 • PRODUCTION CAPACITY',
+      capTitle: '05 Modern Manufacturing Plants — Over 300,000 Tons/Year Total Capacity',
+      capDesc: 'Synchronized advanced production lines across two strategic hubs in Hai Phong & Binh Duong, vertically integrated from LAS surfactant raw material to finished goods.',
+      capInfoTag: 'Total System Capacity Overview',
       realPlantsTag: 'Actual Photos of Our 05 Factories',
       clickToZoom: 'Click image to zoom',
-      certTag: 'Quality Certifications & International Recognition',
-      oemShowcaseTag: 'ACTUAL PRODUCTS MANUFACTURED FOR CLIENTS',
-      oemShowcaseTitle: 'Featured OEM & Export Manufacturing Projects',
-      oemShowcaseDesc: 'Real export and private-label products directly formulated, manufactured, and packaged at VICO factories.',
-      nppTag: 'FOCUS 02 • DISTRIBUTION NETWORK EXPANSION',
-      nppTitle: 'Partner with VICO — Fast-Moving Essentials, Sustainable Margins',
-      nppDesc: 'With 02 major manufacturing hubs in Hai Phong (North) and VSIP II-A Binh Duong (South), VICO ensures stable inventory, optimized logistics, and direct factory pricing for distributors nationwide.',
-      nppB1Title: 'Fast Inventory Turnover',
-      nppB1Desc: 'Monthly repeat-purchase household essentials backed by Vi Dan’s strong brand recognition across Vietnam.',
-      nppB2Title: 'Direct Factory Pricing (North & South)',
-      nppB2Desc: 'Direct dispatch from Hai Phong & Binh Duong plants reduces freight costs and maximizes distributor margins.',
-      nppB3Title: 'Protected Regional Territory',
-      nppB3Desc: 'Clear regional zoning policies empower distributors to confidently expand retail & grocery coverage.',
-      nppB4Title: 'POSM & Trade Marketing Support',
-      nppB4Desc: 'Display materials, seasonal promotions, and dedicated support from VICO regional sales supervisors.',
-      nppZoneTitle: 'Priority Regions Recruiting New Distributors',
-      nppZone1: 'Northern Midlands & Mountains',
-      nppZone2: 'Central & Central Highlands',
-      nppZone3: 'Southeast & Mekong Delta',
-      nppZone4: 'Horeca / Mini-Supermarket Chains',
-      nppFormBadge: 'Get Wholesale Price List & Policy',
-      nppFormTitle: 'Distributor Partnership Registration',
-      nppFormSub: 'Leave your region details and our Sales Supervisor will send you the distributor discount policy.',
-      nppNameLbl: 'Distributor / Owner Full Name *',
-      nppNamePh: 'e.g. Tran Thi B',
-      nppCityLbl: 'Province / City *',
-      nppCityPh: 'e.g. Ho Chi Minh City, Da Nang...',
-      nppChannelLbl: 'Current Distribution Channel',
-      nppOpt1: 'Provincial / District Distributor (GT Channel)',
-      nppOpt2: 'Wholesale Agent / Large Grocery Store',
-      nppOpt3: 'Mini-Supermarket / Convenience Chain (MT)',
-      nppOpt4: 'Horeca Channel (Hotels, Restaurants, Laundry)',
-      nppOpt5: 'E-Commerce Retail (Shopee / TikTok Shop)',
-      nppNoteLbl: 'Additional Notes (Optional)',
-      nppNotePh: 'Number of retail outlets covered, warehouse capacity...',
-      nppSubmitBtn: 'Get Distributor Policy & Price List',
-      prodTag: 'FOCUS 03 • CONSUMER TRUST & SAFETY',
-      prodTitle: 'Safe for Every Family — International Cleaning Standards',
-      prodDesc: 'Every VICO product is strictly tested at our ISO 9001 & ISO 14001 certified laboratory, prioritizing biodegradable natural extracts.',
-      prodSearchPh: 'Search Vi Dan, VICO 5S, VF Baby, Lemon...',
-      catAll: 'All Products (12)',
-      catPowder: 'Detergent Powder',
-      catLiquid: 'Liquid Detergent',
-      catDish: 'Dishwashing Liquid',
-      emptyTitle: 'No matching products found',
-      emptyDesc: 'Please try another keyword or view the full range of authentic VICO products.',
-      emptyReset: 'View All Products',
-      familyTag: 'TRUSTED BY MILLIONS OF FAMILIES',
-      familyTitle: 'Gentle on Hands — Eco-Friendly Formulas',
-      familyDesc: 'VICO’s new-generation dishwashing and laundry liquids prioritize biodegradable natural extracts (Lemon, Ginger & Cinnamon) for effortless, worry-free home care.',
-      awardTag: 'NATIONAL & CONSUMER QUALITY ENDORSEMENTS',
-      awardTitle: 'Vietnam National Brand, Labor Medal & High-Quality Vietnamese Goods',
-      mapTag: 'REAL MANUFACTURING INFRASTRUCTURE',
+      hubNorthTag: 'Northern Industrial Cluster',
+      hubNorthTitle: '04 Factories in Hai Phong City',
+      hubNorthDesc: 'Direct access to Hai Phong International Seaport & Nam Dinh Vu IP — optimizing global exports and Northern supply.',
+      hubSouthTag: 'Southern Industrial Hub',
+      hubSouthTitle: 'VICO South Plant (VSIP II-A)',
+      hubSouthDesc: '30,000 m² facility in Binh Duong with 99,000 tons/year capacity serving Southern Vietnam and international export routes.',
+      mapTag: 'MANUFACTURING INFRASTRUCTURE MAP',
       mapTitle: 'Interactive Map of VICO’s 05 Factories Nationwide',
-      mapDesc: 'Click any factory card to locate it on the map or open turn-by-turn directions on Google Maps.',
+      mapDesc: 'Click any factory card to locate it on the map or open Google Maps directions.',
       mapBtnNorth: '4 Hai Phong Factories (North)',
       mapBtnSouth: 'VICO South Plant (Binh Duong)',
       mapBtnSat: 'Satellite View',
       mapBtnRoad: 'Street View',
       sovereignty: '★ Hoang Sa & Truong Sa Archipelagos Belong to Vietnam',
+      marketTag: '03 • MARKETS',
+      marketTitle: 'Domestic Market Leadership & Global Export Footprint',
+      marketDesc: 'Two commercial pillars working in tandem: trusted household brands across Vietnam and export-grade manufacturing reaching over 10 countries.',
+      tabDomestic: '🇻🇳 Domestic Market',
+      tabExport: '🌏 International & Export',
+      catAll: 'All Products (12)',
+      catPowder: 'Detergent Powder',
+      catLiquid: 'Liquid Detergent',
+      catDish: 'Dishwashing Liquid',
+      prodSearchPh: 'Search Vi Dan, VICO 5S, VF Baby, Lemon...',
+      emptyTitle: 'No matching products found',
+      emptyDesc: 'Please try another keyword or view the full range of authentic VICO products.',
+      emptyReset: 'View All Products',
+      familyTag: 'TRUSTED BY MILLIONS OF FAMILIES',
+      familyTitle: 'Gentle on Hands — Eco-Friendly Formulas',
+      familyDesc: 'VICO’s new-generation dishwashing and laundry liquids prioritize biodegradable natural extracts (Lemon, Ginger & Cinnamon), strictly verified by our international-standard laboratory.',
+      exportTag: 'GLOBAL EXPORT • 10+ COUNTRIES & TERRITORIES',
+      exportTitle: 'Meeting Strict International Standards Across Demanding Markets',
+      exportDesc: 'Products manufactured at VICO facilities have established a strong presence in strict-compliance markets including Japan, Australia, Singapore, Taiwan, as well as Asia, the Middle East, and Africa.',
+      exportShowcaseTitle: 'Featured Export Products Manufactured at VICO Plants',
+      exportShowcaseDesc: 'Actual products formulated, tested, and exported from VICO facilities for international markets. Click any item to zoom packaging details.',
+      qualTag: '04 • QUALITY MANAGEMENT SYSTEM',
+      qualTitle: 'International Quality Control — Closed-Loop From Raw Materials to Dispatch',
+      qualDesc: 'All 05 VICO plants operate under rigorous quality and environmental management systems, passing multinational corporate audits and international export inspections.',
+      iso1Title: 'Quality Management System',
+      iso1Desc: 'Standardized production protocols ensuring consistent quality across every manufacturing batch.',
+      iso2Title: 'Environmental Management System',
+      iso2Desc: 'Green manufacturing adhering to environmental permits and biodegradable formulation standards.',
+      iso3Title: 'International Export Standards',
+      iso3Desc: 'Certified under TISI (Thailand) and periodically audited by global multinational partners.',
+      iso4Title: 'Advanced R&D & QA Laboratory',
+      iso4Desc: 'Comprehensive physicochemical testing, detergency evaluation, skin safety, and shelf stability.',
+      qcProcessTitle: 'Closed-Loop 5-Step Quality Control Process',
+      qc1Lbl: 'Step 1', qc1Txt: 'Raw material inspection (in-house LAS)',
+      qc2Lbl: 'Step 2', qc2Txt: 'R&D formulation & specification lock',
+      qc3Lbl: 'Step 3', qc3Txt: 'Automated closed-loop manufacturing',
+      qc4Lbl: 'Step 4', qc4Txt: 'In-house QA/QC laboratory verification',
+      qc5Lbl: 'Step 5', qc5Txt: 'Batch traceability & final dispatch',
+      certTag: 'Quality Certifications & International Recognition',
+      awardSectionTag: '05 • HONORS & AWARDS',
+      awardTitle: 'Vietnam National Brand, Labor Medal & High-Quality Vietnamese Goods',
+      aw1Title: 'Vietnam National Brand',
+      aw1Desc: 'Prestigious Vietnam Value recognition awarded to Vi Dan Detergent Powder.',
+      aw2Title: 'State Labor Medal',
+      aw2Desc: 'National honor recognizing VICO’s outstanding socio-economic contributions.',
+      aw3Title: 'Vietnam Gold Star Award',
+      aw3Desc: 'Honoring top Vietnamese brands with strong international competitiveness.',
+      aw4Title: 'High-Quality Vietnamese Goods',
+      aw4Desc: 'Consistently voted by consumers nationwide for decades of trusted quality.',
+      connTag: 'STRATEGIC PARTNERSHIP',
+      connTitle: 'Building Long-Term Sustainable Growth With VICO Group',
+      connDesc: 'VICO welcomes corporations, brand owners, international trade partners, and regional distribution networks sharing our commitment to quality to initiate strategic discussions.',
+      connAddrLbl: 'VICO Co., Ltd Headquarters',
+      connAddrVal: 'No. 275, Road 208, An Hai Ward, Hai Phong City, Vietnam',
+      connHotlineLbl: 'Official Hotline',
+      connFormBadge: 'VICO Corporate Relations & Business Division',
+      connFormTitle: 'Initiate a Strategic Partnership Inquiry',
+      connFormSub: 'Our dedicated division at VICO will review and respond within 24 business hours.',
+      fNameLbl: 'Representative Full Name *',
+      fNamePh: 'e.g. John Nguyen',
+      fPhoneLbl: 'Contact Phone Number *',
+      fPhonePh: '+84 9xx xxx xxx',
+      fCompLbl: 'Company / Organization / Region',
+      fCompPh: 'Company name or province/country...',
+      connScopeLbl: 'Partnership Scope *',
+      connOpt1: 'Technical Specification Manufacturing Partnership',
+      connOpt2: 'Regional Distribution Partnership',
+      connOpt3: 'Export & International Trade Partnership',
+      connNoteLbl: 'Proposed Discussion Overview',
+      connNotePh: 'Briefly share your product category, target market, or collaboration scale...',
+      connSubmitBtn: 'Submit Partnership Inquiry',
       footerCompany: 'VICO CO., LTD (VICO GROUP)',
-      footerAbout: 'Over 30 years pioneering detergent, personal care, and ISO 9001 & ISO 14001 certified OEM/ODM manufacturing in Vietnam.',
+      footerAbout: 'Vietnam’s leading detergent & home care manufacturing group since 1994, operating 05 ISO 9001 & ISO 14001 certified factories.',
       footerContactTitle: 'Headquarters & Official Contact',
       footerAddr: '📍 No. 275, Road 208, An Hai Ward, Hai Phong City, Vietnam',
       footerHotlineLbl: '📞 Toll-Free Hotline:',
-      footerLinksTitle: 'Quick Links',
-      footerL1: '→ OEM / ODM Manufacturing Services',
-      footerL2: '→ Distributor Partnership Registration',
-      footerL3: '→ Authentic Consumer Products',
+      footerLinksTitle: 'Main Sections',
+      footerL1: '→ About VICO Group',
+      footerL2: '→ Production Capacity & 05 Factories',
+      footerL3: '→ Domestic & Export Markets',
+      footerL4: '→ Quality Management System',
+      footerL5: '→ Honors & Awards',
       footerCopy: '© 2026 VICO Co., Ltd. All rights reserved.',
-      footerNote: 'VICO Group Official Webapp',
-      floatZalo: '💬 Chat VICO Zalo',
-      mobCall: '📞 Call Now',
-      mobOem: '🏭 OEM Quote',
-      mobNpp: '🤝 Distribute',
+      footerNote: 'VICO Group Official Portal',
+      mobCall: '📞 Hotline',
+      mobCap: '🏭 Capacity',
+      mobConnect: '🤝 Partner',
       // Dynamic strings
       zoomBtn: '🔍 Zoom',
       zoomPackBtn: '🔍 Zoom Packaging',
       zoomFullBtn: '🔍 Fullscreen Zoom',
       btnDetail: 'Details & Certifications',
-      btnWholesale: 'Wholesale',
+      btnConnectShort: 'Connect',
       modalSafetyTitle: 'Safety & Quality Assurance',
       modalVariantTitle: 'Available Pack Sizes',
       modalUsageTitle: 'Usage Instructions',
       modalCallBtn: 'Call Hotline 1800 558 829 (Where to Buy)',
-      modalOemBtn: 'Request OEM for This Product Line',
+      modalConnectBtn: 'Inquire About This Product Line',
       regionNorth: 'North • Hai Phong',
       regionSouth: 'South • Binh Duong',
       sinceYear: 'Since',
@@ -381,12 +375,11 @@
       gmapsBtn: 'Google Maps Directions',
       sendingTxt: 'Submitting inquiry...',
       errRateLimit: 'Too many requests in a short time. Please wait 1 minute.',
-      errName: 'Please enter a valid contact name.',
+      errName: 'Please enter a valid representative name.',
       errPhone: 'Please enter a valid phone number (8–15 digits).',
-      okTitle: '✅ Inquiry received successfully!',
-      okSub: 'Your details have been recorded in VICO CRM. Connect instantly via Zalo for a 30-second response:',
-      okZaloBtn: '💬 Chat VICO on Zalo Now (Pre-filled Message)',
-      okToast: 'Inquiry submitted! Our VICO team will respond shortly.',
+      okTitle: '✅ Partnership inquiry received successfully!',
+      okSub: 'Your inquiry has been routed to VICO Corporate Relations & Business Division. Our team will respond within 24 business hours.',
+      okToast: 'Partnership inquiry submitted successfully!',
     },
   };
 
@@ -416,14 +409,15 @@
     const btn = document.getElementById('lang-toggle');
     if (btn) btn.textContent = lang === 'vi' ? 'EN' : 'VI';
 
-    // Re-render toàn bộ thành phần động đồng bộ theo ngôn ngữ mới
     updateHeroSlideCaption();
-    renderOemSection();
+    renderCoreStrengths();
+    renderCapacityCategories();
+    renderExportSection();
     renderProducts();
     renderFactoryListAndPopups();
   }
 
-  // ----- 4. HERO BANNER SLIDER -----
+  // ----- 4. HERO SLIDER -----
   function updateHeroSlideCaption() {
     const slide = DATA.heroSlides[currentSlideIdx];
     const imgEl = document.getElementById('hero-slide-img');
@@ -447,10 +441,7 @@
         .map((_, i) => `<button data-idx="${i}" class="h-2 rounded-full transition-all ${i === currentSlideIdx ? 'w-7 bg-cyan-400' : 'w-2 bg-white/40 hover:bg-white/70'}" aria-label="Slide ${i + 1}"></button>`)
         .join('');
       dotsEl.querySelectorAll('button').forEach((b) => {
-        b.addEventListener('click', () => {
-          showSlide(Number(b.getAttribute('data-idx')));
-          resetTimer();
-        });
+        b.addEventListener('click', () => { showSlide(Number(b.getAttribute('data-idx'))); resetTimer(); });
       });
     }
 
@@ -488,7 +479,7 @@
     });
   }
 
-  // ----- 6. RENDER ĐỐI TÁC & OEM -----
+  // ----- 6. RENDER ĐỐI TÁC, 5 ƯU ĐIỂM, CÔNG SUẤT & XUẤT KHẨU -----
   function renderPartners() {
     const el = document.getElementById('partners-logo-bar');
     if (!el) return;
@@ -502,22 +493,50 @@
       .join('');
   }
 
-  function renderOemSection() {
+  function renderCoreStrengths() {
+    const el = document.getElementById('core-strengths-grid');
+    if (!el) return;
     const isEn = currentLang === 'en';
+    el.innerHTML = DATA.coreStrengths
+      .map(
+        (s) => `
+      <div class="bg-white border border-sky-100 rounded-2xl p-5 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition flex flex-col">
+        <div class="flex items-center justify-between mb-3">
+          <span class="w-11 h-11 rounded-xl bg-sky-50 border border-sky-100 flex items-center justify-center text-2xl">${s.icon}</span>
+          <span class="text-xs font-black text-sky-400">${s.num}</span>
+        </div>
+        <h3 class="text-base font-extrabold text-[#0c2d57] vn-safe-heading mb-2">${escapeHtml(isEn ? s.titleEn : s.title)}</h3>
+        <p class="text-xs text-slate-600 leading-relaxed flex-1">${escapeHtml(isEn ? s.descEn : s.desc)}</p>
+      </div>`
+      )
+      .join('');
+  }
+
+  function renderCapacityCategories() {
     const catEl = document.getElementById('oem-categories-grid');
-    if (catEl) {
-      catEl.innerHTML = DATA.oemCategories
-        .map(
-          (item, idx) => `
-        <div class="bg-white border border-sky-200 rounded-2xl p-4 shadow-sm hover:shadow-md transition">
-          <div class="flex items-center justify-between gap-2 mb-1.5">
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#0e4da4]">0${idx + 1} • OEM/ODM</span>
-            <span class="text-[11px] font-bold bg-sky-100 text-[#0e4da4] px-2.5 py-0.5 rounded-full">${escapeHtml(isEn ? item.capEn : item.cap)}</span>
-          </div>
-          <h4 class="text-base font-extrabold text-[#0c2d57] vn-safe-heading mb-1">${escapeHtml(isEn ? item.titleEn : item.title)}</h4>
-          <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(isEn ? item.descEn : item.desc)}</p>
-        </div>`
-        )
+    if (!catEl) return;
+    const isEn = currentLang === 'en';
+    catEl.innerHTML = DATA.oemCategories
+      .map(
+        (item, idx) => `
+      <div class="bg-white border border-sky-200 rounded-2xl p-4 shadow-sm hover:shadow-md transition">
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#0e4da4]">0${idx + 1}</span>
+          <span class="text-[11px] font-bold bg-sky-100 text-[#0e4da4] px-2.5 py-0.5 rounded-full">${escapeHtml(isEn ? item.capEn : item.cap)}</span>
+        </div>
+        <h4 class="text-base font-extrabold text-[#0c2d57] vn-safe-heading mb-1">${escapeHtml(isEn ? item.titleEn : item.title)}</h4>
+        <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(isEn ? item.descEn : item.desc)}</p>
+      </div>`
+      )
+      .join('');
+  }
+
+  function renderExportSection() {
+    const isEn = currentLang === 'en';
+    const chipsEl = document.getElementById('export-markets-chips');
+    if (chipsEl) {
+      chipsEl.innerHTML = DATA.exportMarkets
+        .map((m) => `<span class="bg-white border border-sky-200 text-[#0c2d57] text-xs font-bold px-3.5 py-1.5 rounded-full shadow-sm">🌐 ${escapeHtml(isEn ? m.en : m.vi)}</span>`)
         .join('');
     }
 
@@ -528,14 +547,14 @@
           const name = isEn ? item.nameEn : item.name;
           const market = isEn ? item.marketEn : item.market;
           return `
-        <div class="bg-white rounded-2xl overflow-hidden text-slate-900 shadow-lg hover:-translate-y-1 transition flex flex-col group">
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden text-slate-900 shadow-sm hover:shadow-xl hover:-translate-y-1 transition flex flex-col group">
           <div data-zoom-img="${item.img}" data-zoom-cap="${escapeHtml(name)} — ${escapeHtml(market)}" class="btn-zoom-img cursor-zoom-in relative h-72 sm:h-80 w-full bg-white flex items-center justify-center overflow-hidden border-b border-slate-100">
             <img src="${item.img}" alt="${escapeHtml(name)}" class="w-full h-full object-contain group-hover:scale-105 transition duration-300" loading="lazy" />
             <span class="absolute bottom-2.5 right-2.5 bg-slate-900/75 text-white text-[11px] font-bold px-2.5 py-1 rounded-full backdrop-blur">${t('zoomBtn')}</span>
           </div>
           <div class="p-4 text-center">
             <div class="text-sm font-extrabold text-slate-900 leading-snug">${escapeHtml(name)}</div>
-            <div class="text-xs font-semibold text-cyan-700 mt-1">${escapeHtml(market)}</div>
+            <div class="text-xs font-semibold text-[#0e4da4] mt-1">${escapeHtml(market)}</div>
           </div>
         </div>`;
         })
@@ -544,7 +563,30 @@
     }
   }
 
-  // ----- 7. RENDER SẢN PHẨM B2C & MODAL -----
+  // ----- 7. TAB MẢNG THỊ TRƯỜNG (NỘI ĐỊA / QUỐC TẾ) -----
+  function initMarketTabs() {
+    const btns = document.querySelectorAll('.market-tab-btn');
+    const domPanel = document.getElementById('panel-domestic');
+    const expPanel = document.getElementById('panel-export');
+
+    function setTab(tab) {
+      currentMarketTab = tab;
+      btns.forEach((b) => {
+        const active = b.getAttribute('data-market-tab') === tab;
+        b.classList.toggle('bg-[#0e4da4]', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('shadow', active);
+        b.classList.toggle('text-slate-700', !active);
+      });
+      domPanel?.classList.toggle('hidden', tab !== 'domestic');
+      expPanel?.classList.toggle('hidden', tab !== 'export');
+    }
+
+    btns.forEach((b) => b.addEventListener('click', () => setTab(b.getAttribute('data-market-tab'))));
+    setTab('domestic');
+  }
+
+  // ----- 8. RENDER SẢN PHẨM NỘI ĐỊA & MODAL -----
   function renderProducts() {
     const grid = document.getElementById('products-grid');
     const empty = document.getElementById('products-empty');
@@ -582,13 +624,13 @@
       <article class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl transition overflow-hidden flex flex-col group">
         <div data-zoom-img="${p.img}" data-zoom-cap="${escapeHtml(name)}" class="btn-zoom-img cursor-zoom-in relative h-80 sm:h-96 w-full bg-white flex items-center justify-center border-b border-slate-100 overflow-hidden">
           <img src="${p.img}" alt="${escapeHtml(name)}" class="w-full h-full object-contain group-hover:scale-[1.04] transition duration-300" loading="lazy" />
-          <span class="absolute top-2.5 left-2.5 text-[11px] font-extrabold uppercase bg-[#0b2447]/90 text-white px-2.5 py-1 rounded-full shadow-sm backdrop-blur">${escapeHtml(catLbl)}</span>
+          <span class="absolute top-2.5 left-2.5 text-[11px] font-extrabold uppercase bg-[#0c2d57]/90 text-white px-2.5 py-1 rounded-full shadow-sm backdrop-blur">${escapeHtml(catLbl)}</span>
           <span class="absolute top-2.5 right-2.5 text-[11px] font-bold bg-emerald-50/95 text-emerald-800 border border-emerald-200 px-2.5 py-1 rounded-full">✓ ${escapeHtml(badge)}</span>
           <span class="absolute bottom-2.5 right-2.5 bg-slate-900/70 text-white text-[11px] font-bold px-2.5 py-1 rounded-full opacity-90 group-hover:opacity-100 transition">${t('zoomPackBtn')}</span>
         </div>
         <div class="p-5 flex-1 flex flex-col justify-between">
           <div>
-            <div class="text-[11px] font-extrabold uppercase tracking-wider text-blue-700">${escapeHtml(p.brand)}</div>
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#0e4da4]">${escapeHtml(p.brand)}</div>
             <h3 class="text-lg font-extrabold text-slate-900 vn-safe-heading mt-0.5 mb-2">${escapeHtml(name)}</h3>
             <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">${escapeHtml(desc)}</p>
             <ul class="space-y-1 mb-4">
@@ -596,11 +638,11 @@
             </ul>
           </div>
           <div class="flex items-center gap-2 pt-3 border-t border-slate-100">
-            <button data-product-id="${p.id}" class="btn-product-detail flex-1 bg-slate-900 hover:bg-blue-800 text-white text-xs sm:text-sm font-bold py-2.5 px-3 rounded-xl transition">
+            <button data-product-id="${p.id}" class="btn-product-detail flex-1 bg-[#0c2d57] hover:bg-[#0e4da4] text-white text-xs sm:text-sm font-bold py-2.5 px-3 rounded-xl transition">
               ${t('btnDetail')}
             </button>
-            <a href="#npp-section" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 px-3 py-2.5 rounded-xl border border-amber-200 transition">
-              ${t('btnWholesale')}
+            <a href="#connect-section" class="text-xs font-bold text-[#0e4da4] bg-sky-50 hover:bg-sky-100 px-3 py-2.5 rounded-xl border border-sky-200 transition">
+              ${t('btnConnectShort')}
             </a>
           </div>
         </div>
@@ -635,7 +677,7 @@
         </div>
         <div class="sm:col-span-6">
           <span class="text-xs font-extrabold uppercase bg-blue-100 text-blue-800 px-3 py-1 rounded-full">${escapeHtml(p.brand)} • ${escapeHtml(badge)}</span>
-          <h3 class="text-2xl font-black text-[#0b2447] vn-safe-heading mt-3">${escapeHtml(name)}</h3>
+          <h3 class="text-2xl font-black text-[#0c2d57] vn-safe-heading mt-3">${escapeHtml(name)}</h3>
           <p class="text-sm text-slate-600 mt-2 leading-relaxed">${escapeHtml(desc)}</p>
         </div>
       </div>
@@ -655,11 +697,11 @@
           <p>${escapeHtml(usage)}</p>
         </div>
         <div class="flex flex-wrap gap-3 pt-2">
-          <a href="tel:${DATA.contact.hotlineRaw}" class="flex-1 text-center bg-blue-700 hover:bg-blue-800 text-white font-semibold py-3 px-4 rounded-xl transition">
+          <a href="tel:${DATA.contact.hotlineRaw}" class="flex-1 text-center bg-[#0e4da4] hover:bg-blue-800 text-white font-semibold py-3 px-4 rounded-xl transition">
             ${t('modalCallBtn')}
           </a>
-          <a href="#oem-section" onclick="document.getElementById('product-modal').classList.add('hidden')" class="flex-1 text-center bg-slate-100 hover:bg-slate-200 text-slate-900 font-semibold py-3 px-4 rounded-xl transition">
-            ${t('modalOemBtn')}
+          <a href="#connect-section" onclick="document.getElementById('product-modal').classList.add('hidden')" class="flex-1 text-center bg-slate-100 hover:bg-slate-200 text-slate-900 font-semibold py-3 px-4 rounded-xl transition">
+            ${t('modalConnectBtn')}
           </a>
         </div>
       </div>`;
@@ -667,7 +709,7 @@
     bindZoomButtons(body);
   }
 
-  // ----- 8. BẢN ĐỒ 5 NHÀ MÁY (ĐỒNG BỘ SONG NGỮ) -----
+  // ----- 9. BẢN ĐỒ 05 NHÀ MÁY -----
   function getFactoryPopupHtml(f) {
     const isEn = currentLang === 'en';
     const name = isEn ? f.nameEn : f.name;
@@ -675,7 +717,7 @@
     const addr = isEn ? f.addressEn : f.address;
     return `
       <div style="min-width:230px;font-family:'Be Vietnam Pro',sans-serif;">
-        <div style="font-weight:800;color:#0b2447;font-size:14px;margin-bottom:4px;">${escapeHtml(name)}</div>
+        <div style="font-weight:800;color:#0c2d57;font-size:14px;margin-bottom:4px;">${escapeHtml(name)}</div>
         <div style="font-size:12px;color:#0891b2;font-weight:700;margin-bottom:4px;">${t('capPrefix')} ${escapeHtml(cap)}</div>
         <div style="font-size:12px;color:#334155;margin-bottom:8px;">${escapeHtml(addr)}</div>
         <a href="https://www.google.com/maps/dir/?api=1&destination=${f.lat},${f.lng}" target="_blank" rel="noopener"
@@ -700,7 +742,7 @@
         const addr = isEn ? f.addressEn : f.address;
         const regionLbl = f.region === 'north' ? t('regionNorth') : t('regionSouth');
         return `
-      <div data-factory-id="${f.id}" class="factory-card cursor-pointer bg-white border border-slate-200 hover:border-blue-500 rounded-2xl p-4 transition shadow-sm">
+      <div data-factory-id="${f.id}" class="factory-card cursor-pointer bg-white border border-sky-100 hover:border-[#0e4da4] rounded-2xl p-4 transition shadow-sm">
         <div class="flex items-center justify-between gap-2 mb-1">
           <span class="text-xs font-bold uppercase px-2.5 py-0.5 rounded-full ${f.region === 'north' ? 'bg-blue-50 text-blue-700' : 'bg-emerald-50 text-emerald-700'}">
             ${regionLbl}
@@ -711,7 +753,7 @@
         <div class="text-xs font-semibold text-cyan-700 mt-1">${t('capPrefix')} ${escapeHtml(cap)}</div>
         <p class="text-xs text-slate-600 mt-1">${escapeHtml(addr)}</p>
         <div class="mt-2.5 flex items-center gap-3">
-          <span class="text-xs font-semibold text-blue-700">${t('viewOnMap')}</span>
+          <span class="text-xs font-semibold text-[#0e4da4]">${t('viewOnMap')}</span>
           <a href="https://www.google.com/maps/dir/?api=1&destination=${f.lat},${f.lng}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="text-xs font-semibold text-emerald-700 hover:underline">
             ${t('openGmaps')}
           </a>
@@ -777,7 +819,7 @@
     }).addTo(mapInstance);
   }
 
-  // ----- 9. MINI CRM LEADS & ZALO 30s -----
+  // ----- 10. FORM KẾT NỐI HỢP TÁC & MINI CRM -----
   function getLeads() {
     try { return JSON.parse(localStorage.getItem(STORAGE_KEY_LEADS) || '[]'); } catch { return []; }
   }
@@ -788,8 +830,8 @@
     localStorage.setItem(STORAGE_KEY_LEADS, JSON.stringify(leads));
   }
 
-  function bindLeadForm(formId, type) {
-    const form = document.getElementById(formId);
+  function bindPartnerForm() {
+    const form = document.getElementById('partner-form');
     if (!form) return;
 
     form.addEventListener('submit', async (e) => {
@@ -815,13 +857,13 @@
       submitBtn.innerHTML = `<span class="inline-block animate-spin mr-2">⏳</span> ${t('sendingTxt')}`;
 
       const details = `${scope}${note ? ' | ' + note : ''}`;
-      saveLead({ type, name, phone, company, details });
+      saveLead({ type: 'PARTNER', name, phone, company, details });
 
       try {
         await fetch('/api/submit-lead', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ type, name, phone, company, details }),
+          body: JSON.stringify({ type: 'PARTNER', name, phone, company, details }),
         });
       } catch {}
 
@@ -830,24 +872,13 @@
         submitBtn.innerHTML = oldText;
         form.reset();
 
-        const zaloMsg =
-          currentLang === 'en'
-            ? `Hello VICO Group, I am ${name} (${company || type}), Phone: ${phone}. Inquiry (${type}): ${details}.`
-            : type === 'OEM'
-            ? `Chào VICO Group, tôi là ${name} (${company || 'Đối tác OEM'}), SĐT: ${phone}. Tôi muốn nhận tư vấn & báo giá gia công OEM/ODM: ${details}.`
-            : `Chào VICO Group, tôi là ${name}, SĐT: ${phone}. Tôi muốn đăng ký hợp tác Nhà phân phối khu vực/kênh: ${details}.`;
-
-        const resultBox = document.getElementById(`${formId}-result`);
+        const resultBox = document.getElementById('partner-form-result');
         if (resultBox) {
           resultBox.classList.remove('hidden');
           resultBox.innerHTML = `
-            <div class="bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-xl p-4 text-sm space-y-2.5">
+            <div class="bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-xl p-4 text-sm space-y-1.5">
               <div class="font-bold">${t('okTitle')}</div>
               <p class="text-xs text-emerald-800">${t('okSub')}</p>
-              <a href="https://zalo.me/${DATA.contact.zaloPhone}?text=${encodeURIComponent(zaloMsg)}" target="_blank" rel="noopener"
-                 class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-lg text-xs transition">
-                ${t('okZaloBtn')}
-              </a>
             </div>`;
         }
         showToast(t('okToast'));
@@ -855,7 +886,7 @@
     });
   }
 
-  // ----- 10. ADMIN MINI CRM -----
+  // ----- 11. ADMIN MINI CRM (ẨN NỘI BỘ) -----
   function initAdminCrm() {
     const modal = document.getElementById('admin-modal');
     const loginView = document.getElementById('admin-login-view');
@@ -873,7 +904,7 @@
         renderAdminLeads('ALL');
         showToast('Đăng nhập Admin Mini CRM thành công.');
       } else {
-        showToast('Mã PIN không chính xác (Mã demo: 2026).', 'error');
+        showToast('Mã PIN không chính xác.', 'error');
       }
     });
 
@@ -882,14 +913,14 @@
     document.getElementById('btn-export-csv')?.addEventListener('click', () => {
       const leads = getLeads();
       if (!leads.length) { showToast('Chưa có dữ liệu khách hàng.', 'info'); return; }
-      const headers = ['Ma Lead', 'Phan loai', 'Ho ten', 'So dien thoai', 'Cong ty / Khu vuc', 'Chi tiet nhu cau', 'Thoi gian'];
+      const headers = ['Ma Lead', 'Phan loai', 'Ho ten', 'So dien thoai', 'Don vi / Khu vuc', 'Noi dung hop tac', 'Thoi gian'];
       const rows = leads.map((l) => [l.id, l.type, l.name, l.phone, l.company, l.details, l.createdAt].map((v) => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
       const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `VICO-Leads-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = `VICO-Partners-${new Date().toISOString().slice(0, 10)}.csv`;
       a.click();
       URL.revokeObjectURL(url);
       showToast('Đã tải xuống file Excel (CSV)!');
@@ -904,32 +935,32 @@
     const list = filterType === 'ALL' ? all : all.filter((l) => l.type === filterType);
     if (countEl) countEl.textContent = `${list.length} yêu cầu`;
     if (!list.length) {
-      tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-500 text-sm">Chưa có yêu cầu khách hàng nào.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-500 text-sm">Chưa có yêu cầu kết nối nào.</td></tr>`;
       return;
     }
     tbody.innerHTML = list
       .map(
         (l) => `
       <tr class="border-b border-slate-100 hover:bg-slate-50">
-        <td class="py-3 px-3"><span class="text-xs font-bold px-2 py-0.5 rounded-full ${l.type === 'OEM' ? 'bg-cyan-100 text-cyan-800' : 'bg-amber-100 text-amber-800'}">${escapeHtml(l.type)}</span><div class="text-[11px] text-slate-400 mt-1">${escapeHtml(l.createdAt)}</div></td>
+        <td class="py-3 px-3"><span class="text-xs font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800">${escapeHtml(l.type)}</span><div class="text-[11px] text-slate-400 mt-1">${escapeHtml(l.createdAt)}</div></td>
         <td class="py-3 px-3"><div class="font-bold text-slate-900 text-sm">${escapeHtml(l.name)}</div><div class="text-xs text-slate-500">${escapeHtml(l.company || '—')}</div></td>
         <td class="py-3 px-3 font-semibold text-sm text-blue-700">${escapeHtml(l.phone)}</td>
         <td class="py-3 px-3 text-xs text-slate-600 max-w-xs">${escapeHtml(l.details)}</td>
-        <td class="py-3 px-3"><div class="flex gap-1.5"><a href="tel:${escapeHtml(l.phone)}" class="bg-emerald-600 text-white text-xs px-2.5 py-1.5 rounded-lg font-semibold">Gọi</a><a href="https://zalo.me/${escapeHtml(l.phone.replace(/[^0-9]/g, ''))}" target="_blank" rel="noopener" class="bg-blue-600 text-white text-xs px-2.5 py-1.5 rounded-lg font-semibold">Zalo</a></div></td>
+        <td class="py-3 px-3"><a href="tel:${escapeHtml(l.phone)}" class="bg-emerald-600 text-white text-xs px-2.5 py-1.5 rounded-lg font-semibold">Gọi</a></td>
       </tr>`
       )
       .join('');
   }
 
-  // ----- 11. KHỞI CHẠY -----
+  // ----- 12. KHỞI CHẠY -----
   document.addEventListener('DOMContentLoaded', () => {
     purgeWatermarks();
     renderPartners();
     initHeroSlider();
+    initMarketTabs();
     initFactoryMap();
     applyLanguage(currentLang);
-    bindLeadForm('oem-form', 'OEM');
-    bindLeadForm('npp-form', 'NPP');
+    bindPartnerForm();
     initAdminCrm();
     bindZoomButtons(document);
 
@@ -940,11 +971,11 @@
     document.querySelectorAll('.cat-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.cat-btn').forEach((b) => {
-          b.classList.remove('bg-slate-900', 'text-white');
+          b.classList.remove('bg-[#0c2d57]', 'text-white');
           b.classList.add('bg-white', 'text-slate-700');
         });
         btn.classList.remove('bg-white', 'text-slate-700');
-        btn.classList.add('bg-slate-900', 'text-white');
+        btn.classList.add('bg-[#0c2d57]', 'text-white');
         currentCategory = btn.getAttribute('data-cat');
         renderProducts();
       });
@@ -962,7 +993,7 @@
       if (input) input.value = '';
       document.querySelectorAll('.cat-btn').forEach((b) => {
         const isAll = b.getAttribute('data-cat') === 'all';
-        b.classList.toggle('bg-slate-900', isAll);
+        b.classList.toggle('bg-[#0c2d57]', isAll);
         b.classList.toggle('text-white', isAll);
         b.classList.toggle('bg-white', !isAll);
         b.classList.toggle('text-slate-700', !isAll);

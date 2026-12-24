@@ -32,7 +32,8 @@ module.exports = async (req, res) => {
     }
 
     const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
-    const type = body.type === 'OEM' || body.type === 'NPP' ? body.type : null;
+    const allowedTypes = ['PARTNER', 'PRODUCTION', 'DISTRIBUTION', 'EXPORT', 'OEM', 'NPP'];
+    const type = allowedTypes.includes(body.type) ? body.type : 'PARTNER';
     const name = sanitizeText(body.name, 120);
     const phone = sanitizeText(body.phone, 20);
     const company = sanitizeText(body.company, 150);
