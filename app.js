@@ -1221,9 +1221,29 @@
     });
   }
 
-  // ----- 12. KHỞI CHẠY -----
+  // ----- 12. LỐI VÀO BÍ MẬT CỔNG QUẢN TRỊ (BẤM LOGO 5 LẦN TRONG 3 GIÂY) -----
+  function initSecretPortalTrigger() {
+    let tapCount = 0;
+    let tapTimer = null;
+    document.querySelectorAll('.vico-secret-logo').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        tapCount += 1;
+        clearTimeout(tapTimer);
+        if (tapCount >= 2) e.preventDefault();
+        if (tapCount >= 5) {
+          tapCount = 0;
+          window.location.href = '/vico-portal';
+          return;
+        }
+        tapTimer = setTimeout(() => { tapCount = 0; }, 3000);
+      });
+    });
+  }
+
+  // ----- 13. KHỞI CHẠY -----
   document.addEventListener('DOMContentLoaded', () => {
     purgeWatermarks();
+    initSecretPortalTrigger();
     renderPartners();
     initHeroSlider();
     initMarketSlider();
