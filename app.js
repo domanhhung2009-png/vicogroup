@@ -541,9 +541,14 @@
     el.innerHTML = DATA.partners
       .map(
         (p) => `
-      <div class="bg-white border border-amber-200/80 rounded-2xl px-4 py-2.5 flex flex-col items-center justify-center shadow-sm hover:shadow-md hover:border-amber-400 transition min-w-[132px]" title="${escapeHtml(p.name)}">
-        <img src="${p.img}" alt="${escapeHtml(p.name)}" class="h-9 sm:h-10 w-auto max-w-[116px] object-contain" loading="lazy" />
-        <span class="mt-1.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-800 bg-amber-50 px-2 py-0.5 rounded-full">${escapeHtml(isEn ? p.countryEn : p.country)}</span>
+      <div class="bg-gradient-to-b from-white to-amber-50/30 border-2 border-amber-200/80 rounded-2xl p-5 sm:p-6 flex flex-col items-center justify-between shadow-md hover:shadow-xl hover:border-amber-400 hover:-translate-y-1 transition" title="${escapeHtml(p.name)}">
+        <div class="h-20 sm:h-24 w-full flex items-center justify-center mb-3">
+          <img src="${p.img}" alt="${escapeHtml(p.name)}" class="max-h-full max-w-full object-contain scale-105" loading="lazy" />
+        </div>
+        <div class="text-center">
+          <div class="text-xs sm:text-sm font-extrabold text-[#0b2447] leading-snug">${escapeHtml(p.name)}</div>
+          <span class="inline-block mt-1.5 text-[11px] font-extrabold uppercase tracking-wider text-amber-800 bg-amber-100/80 border border-amber-200 px-3 py-0.5 rounded-full">${escapeHtml(isEn ? p.countryEn : p.country)}</span>
+        </div>
       </div>`
       )
       .join('');
