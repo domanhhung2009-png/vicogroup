@@ -1,6 +1,6 @@
 // Public Data API (Lớp 10 Caching + Lớp 13 Graceful Fallback)
 // Endpoint: GET /api/public-data
-const { isSupabaseConfigured, supabaseFetch } = require('./_lib/security');
+const { getEnv, supabaseFetch } = require('./_lib/security');
 
 module.exports = async (req, res) => {
   if (req.method !== 'GET') {
@@ -9,7 +9,8 @@ module.exports = async (req, res) => {
 
   res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
 
-  if (!isSupabaseConfigured()) {
+  const { supabaseUrl, anonKey } = getEnv();
+  if (!supabaseUrl || !anonKey) {
     return res.status(200).json({ configured: false, products: [], news: [] });
   }
 
