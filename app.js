@@ -93,6 +93,25 @@
       strengthsTag: '01 • GIỚI THIỆU CÔNG TY VICO',
       strengthsTitle: '5 Ưu Điểm Cốt Lõi Tạo Nên Vị Thế Dẫn Đầu Của VICO',
       strengthsSub: 'Nền tảng vững chắc được hun đúc suốt hơn 3 thập kỷ giúp VICO trở thành điểm tựa tin cậy của người tiêu dùng Việt và các tập đoàn lớn trên thế giới.',
+      histAccordionTag: '★ HỒ SƠ TẬP ĐOÀN • TÌM HIỂU SÂU HƠN',
+      histAccordionTitle: 'Lịch Sử Hơn 30 Năm Hình Thành, Hệ Sinh Thái Thương Hiệu & Tầm Nhìn 2030',
+      histAccordionSub: 'Từ khởi đầu năm 1994 đến vị thế tập đoàn dẫn đầu tăng trưởng 2 con số hằng năm, phủ kín 63 tỉnh thành và vươn ra thị trường thế giới.',
+      histOpenBtn: 'Mở rộng xem chi tiết ▼',
+      histCloseBtn: 'Thu gọn ▲',
+      histStoryTag: 'GIỚI THIỆU & HÀNH TRÌNH PHÁT TRIỂN',
+      histStoryTitle: 'Hơn 3 Thập Kỷ Bản Lĩnh Tiên Phong — Từ Sao Biển (1994) Đến Tập Đoàn VICO Hàng Đầu Việt Nam',
+      histP1: 'Công ty TNHH VICO được thành lập từ năm 1994 với tiền thân là Sao Biển và chính thức đổi tên thành Công ty TNHH VICO từ năm 1997. Là doanh nghiệp chuyên sản xuất, kinh doanh chất tẩy rửa, hóa mỹ phẩm và xuất nhập khẩu hóa chất chuyên ngành, trải qua hơn 30 năm phát triển bền bỉ và không ngừng đổi mới công nghệ, VICO đã vươn lên trở thành doanh nghiệp hàng đầu Việt Nam đi chinh phục thị trường thế giới.',
+      histP2: 'Không chỉ khẳng định uy tín vượt trội qua việc đáp ứng tiêu chuẩn sản xuất khắt khe của các tập đoàn đa quốc gia hàng đầu, VICO còn duy trì tốc độ tăng trưởng ổn định ở mức 2 con số hằng năm, phủ kín sản phẩm tại 63 tỉnh thành trên cả nước và sở hữu hệ sinh thái nhãn hiệu đa dạng phục vụ trọn vẹn nhu cầu chăm sóc gia đình – cá nhân.',
+      histKpi1Val: 'Tăng trưởng 2 con số',
+      histKpi1Desc: 'Duy trì đà tăng trưởng bền vững liên tục hằng năm suốt hơn 30 năm phát triển.',
+      histKpi2Val: '63 Tỉnh Thành',
+      histKpi2Desc: 'Sản phẩm VICO phủ kín toàn bộ 63 tỉnh thành trên khắp cả nước.',
+      histKpi3Val: '1994 → 2026',
+      histKpi3Desc: 'Hơn 3 thập kỷ đổi mới công nghệ, tự chủ nguyên liệu và vươn tầm quốc tế.',
+      histTimelineTitle: 'Hành Trình Các Cột Mốc Phát Triển (1994 – 2022)',
+      histBrandsTag: 'CHỦ SỞ HỮU HỆ SINH THÁI THƯƠNG HIỆU ĐA DẠNG',
+      histBrandsTitle: 'Danh Mục Các Nhãn Hiệu Nổi Tiếng Thuộc Sở Hữu Của VICO',
+      histVisionTitle: 'Tầm Nhìn, Sứ Mệnh & Khát Vọng Chiến Lược Đến Năm 2030',
       capTag: '02 • NĂNG LỰC SẢN XUẤT',
       capTitle: 'Hệ Thống 05 Nhà Máy Hiện Đại — Tổng Công Suất Trên 300.000 Tấn/Năm',
       capDesc: 'Sở hữu đồng bộ dây chuyền công nghệ tiên tiến tại 02 vùng kinh tế trọng điểm Hải Phòng & Bình Dương, chủ động từ sản xuất nguyên liệu gốc LAS đến thành phẩm hoàn chỉnh.',
@@ -254,6 +273,25 @@
       strengthsTag: '01 • ABOUT VICO GROUP',
       strengthsTitle: '5 Core Pillars Behind VICO’s Industry Leadership',
       strengthsSub: 'Three decades of industrial excellence establishing VICO as a trusted partner for Vietnamese families and global enterprises.',
+      histAccordionTag: '★ CORPORATE PROFILE • EXPLORE MORE',
+      histAccordionTitle: '30+ Years of Heritage, Owned Brand Portfolio & Vision 2030',
+      histAccordionSub: 'From our founding in 1994 to sustained double-digit annual growth, nationwide coverage across all 63 provinces, and global expansion.',
+      histOpenBtn: 'Expand Full Profile ▼',
+      histCloseBtn: 'Collapse ▲',
+      histStoryTag: 'CORPORATE HERITAGE & GROWTH JOURNEY',
+      histStoryTitle: 'Over Three Decades of Pioneering Leadership — From Sao Bien (1994) to Vietnam’s Leading VICO Group',
+      histP1: 'Founded in 1994 under the name Sao Bien and officially renamed VICO Co., Ltd in 1997, VICO specializes in manufacturing and trading detergents, cosmetics, home care products, and industrial specialty chemicals. Through more than 30 years of continuous innovation, VICO has risen to become Vietnam’s foremost enterprise conquering international markets.',
+      histP2: 'Beyond earning the trust of global multinationals with strict manufacturing compliance, VICO consistently achieves double-digit annual growth, distributes across all 63 provinces and cities of Vietnam, and owns a rich portfolio of household and personal care brands.',
+      histKpi1Val: 'Double-Digit Growth',
+      histKpi1Desc: 'Consistent double-digit annual growth sustained across more than three decades.',
+      histKpi2Val: 'All 63 Provinces',
+      histKpi2Desc: 'Nationwide retail and distribution footprint covering every province in Vietnam.',
+      histKpi3Val: '1994 → 2026',
+      histKpi3Desc: '30+ years of technological modernization, upstream integration, and global reach.',
+      histTimelineTitle: 'Key Corporate Milestones (1994 – 2022)',
+      histBrandsTag: 'DIVERSE OWNED BRAND ECOSYSTEM',
+      histBrandsTitle: 'Portfolio of Renowned Consumer Brands Owned by VICO',
+      histVisionTitle: 'Vision, Mission & Strategic Goals Toward 2030',
       capTag: '02 • PRODUCTION CAPACITY',
       capTitle: '05 Modern Manufacturing Plants — Over 300,000 Tons/Year Total Capacity',
       capDesc: 'Synchronized advanced production lines across two strategic hubs in Hai Phong & Binh Duong, vertically integrated from LAS surfactant raw material to finished goods.',
@@ -419,6 +457,8 @@
     updateMarketSlideCaption();
     renderPartners();
     renderCoreStrengths();
+    renderBrandEcosystem();
+    updateHistoryToggleLabel();
     renderCapacityCategories();
     renderExportSection();
     renderProducts();
@@ -571,6 +611,43 @@
       </div>`
       )
       .join('');
+  }
+
+  function renderBrandEcosystem() {
+    const el = document.getElementById('brand-ecosystem-grid');
+    if (!el) return;
+    const isEn = currentLang === 'en';
+    el.innerHTML = DATA.brandEcosystem
+      .map(
+        (b) => `
+      <div class="bg-[#f8fbff] border border-sky-200 rounded-2xl p-4 shadow-sm hover:shadow-md transition flex flex-col">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-xl">${b.icon}</span>
+          <h5 class="text-sm font-black text-[#0b2447] vn-safe-heading">${escapeHtml(isEn ? b.groupEn : b.group)}</h5>
+        </div>
+        <p class="text-xs text-slate-600 leading-relaxed flex-1">${escapeHtml(isEn ? b.brandsEn : b.brands)}</p>
+      </div>`
+      )
+      .join('');
+  }
+
+  let isHistoryOpen = false;
+  function updateHistoryToggleLabel() {
+    const badge = document.getElementById('hist-toggle-badge');
+    if (badge) badge.textContent = isHistoryOpen ? t('histCloseBtn') : t('histOpenBtn');
+  }
+
+  function initHistoryAccordion() {
+    const btn = document.getElementById('btn-toggle-history');
+    const panel = document.getElementById('history-panel');
+    if (!btn || !panel) return;
+    btn.addEventListener('click', () => {
+      isHistoryOpen = !isHistoryOpen;
+      panel.classList.toggle('hidden', !isHistoryOpen);
+      btn.setAttribute('aria-expanded', String(isHistoryOpen));
+      updateHistoryToggleLabel();
+      if (isHistoryOpen) bindZoomButtons(panel);
+    });
   }
 
   function renderCapacityCategories() {
@@ -1020,6 +1097,7 @@
     initHeroSlider();
     initMarketSlider();
     initMarketTabs();
+    initHistoryAccordion();
     initFactoryMap();
     applyLanguage(currentLang);
     bindPartnerForm();

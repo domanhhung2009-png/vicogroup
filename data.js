@@ -138,6 +138,44 @@ window.VICO_DATA = {
     { vi: 'Châu Phi', en: 'Africa' },
   ],
 
+  brandEcosystem: [
+    {
+      icon: '🧺',
+      group: 'Bột giặt',
+      groupEn: 'Detergent Powder',
+      brands: 'VICO, VF Siêu Sạch, ViDan, Vì Dân, Max100',
+      brandsEn: 'VICO, VF Super Clean, ViDan, Vi Dan, Max100',
+    },
+    {
+      icon: '🫧',
+      group: 'Nước giặt & Giặt xả',
+      groupEn: 'Liquid Detergent & Softener',
+      brands: 'VICO, VF, VICO 5S, Vì Dân, Ultra, Flora, Missmoon, Max100',
+      brandsEn: 'VICO, VF, VICO 5S, Vi Dan, Ultra, Flora, Missmoon, Max100',
+    },
+    {
+      icon: '🍋',
+      group: 'Nước rửa chén',
+      groupEn: 'Dishwashing Liquid',
+      brands: 'VICO, VF, 5 Sạch, Vì Dân, Max100',
+      brandsEn: 'VICO, VF, 5-Clean (5 Sach), Vi Dan, Max100',
+    },
+    {
+      icon: '✨',
+      group: 'Dầu gội & Sữa tắm',
+      groupEn: 'Shampoo & Body Wash',
+      brands: 'Orian, Luson, Kaori',
+      brandsEn: 'Orian, Luson, Kaori',
+    },
+    {
+      icon: '🏡',
+      group: 'Chăm sóc Cá nhân & Nhà cửa',
+      groupEn: 'Personal & Home Care',
+      brands: 'Nước hoa Miss Moon, Luson; Xà bông thơm Orian, Luson; Nước rửa tay Waha, 5S; Xịt vải Waha; Lau sàn VICO; Tẩy bồn cầu Multi; Tẩy đa năng & Xịt kính Waha...',
+      brandsEn: 'Miss Moon & Luson Perfumes; Orian & Luson Bath Soaps; Waha & 5S Hand Wash; Waha Fabric Mist; VICO Floor Cleaner; Multi Toilet Cleaner; Waha Multi-Purpose & Glass Cleaner...',
+    },
+  ],
+
   factories: [
     {
       id: 'vico-hp',
