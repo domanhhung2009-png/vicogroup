@@ -28,12 +28,21 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 92px;
+  scroll-padding-top: 64px;
   font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
 }
 
 section[id] {
-  scroll-margin-top: 92px;
+  scroll-margin-top: 64px;
+}
+
+@media (min-width: 768px) {
+  html {
+    scroll-padding-top: 76px;
+  }
+  section[id] {
+    scroll-margin-top: 76px;
+  }
 }
 
 body {
