@@ -93,7 +93,48 @@
     if (tab === 'users') { loadUsers(); loadAuditLogs(); }
   }
 
-  // ----- UPLOAD ẢNH LÊN SUPABASE STORAGE (<= 3MB, JPG/PNG/WEBP) -----
+  // ----- TỰ ĐỘNG TỐI ƯU ẢNH HD (<= 1600px, WebP/JPEG) & UPLOAD SUPABASE STORAGE (Hỗ trợ ảnh gốc tới 20MB) -----
+  function compressImageToDataUrl(file, maxDim = 1600, quality = 0.86) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('Không thể đọc tệp ảnh.'));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('Tệp ảnh không hợp lệ.'));
+        img.onload = () => {
+          let w = img.naturalWidth || img.width;
+          let h = img.naturalHeight || img.height;
+          if (w > maxDim || h > maxDim) {
+            const ratio = Math.min(maxDim / w, maxDim / h);
+            w = Math.round(w * ratio);
+            h = Math.round(h * ratio);
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+
+          // Ưu tiên WebP (nhẹ & sắc nét), fallback JPEG nếu trình duyệt không hỗ trợ
+          let outMime = file.type === 'image/png' ? 'image/webp' : 'image/jpeg';
+          let dataUrl = canvas.toDataURL(outMime, quality);
+          if (!dataUrl.startsWith(`data:${outMime}`)) {
+            outMime = 'image/jpeg';
+            dataUrl = canvas.toDataURL(outMime, quality);
+          }
+          // Nếu ảnh vẫn > 2.5MB sau nén lần 1, giảm chất lượng thêm một nấc
+          if (dataUrl.length > 3.3 * 1024 * 1024) {
+            dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+            outMime = 'image/jpeg';
+          }
+          resolve({ base64: dataUrl, mimeType: outMime });
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
   function bindImageUploader(fileInputId, urlInputSelector, previewId, folder) {
     const fileInput = document.getElementById(fileInputId);
     const preview = document.getElementById(previewId);
@@ -107,28 +148,27 @@
         fileInput.value = '';
         return;
       }
-      if (file.size > 3 * 1024 * 1024) {
-        showToast('Dung lượng ảnh vượt quá 3MB. Vui lòng chọn ảnh nhẹ hơn.', 'error');
+      if (file.size > 20 * 1024 * 1024) {
+        showToast('Ảnh gốc quá lớn (> 20MB). Vui lòng chọn ảnh dưới 20MB.', 'error');
         fileInput.value = '';
         return;
       }
-      showToast('Đang tải ảnh lên Supabase Storage...', 'info');
-      const reader = new FileReader();
-      reader.onload = async () => {
-        try {
-          const res = await apiFetch('/api/admin/upload', {
-            method: 'POST',
-            body: JSON.stringify({ mimeType: file.type, folder, base64: reader.result }),
-          });
-          const urlInput = document.querySelector(urlInputSelector);
-          if (urlInput) urlInput.value = res.url;
-          if (preview) { preview.src = res.url; preview.classList.remove('hidden'); }
-          showToast('Tải ảnh lên Supabase Storage thành công!');
-        } catch (err) {
-          showToast(err.message, 'error');
-        }
-      };
-      reader.readAsDataURL(file);
+      showToast('Đang tối ưu ảnh HD & tải lên Supabase Storage...', 'info');
+      try {
+        const optimized = await compressImageToDataUrl(file);
+        const res = await apiFetch('/api/admin/upload', {
+          method: 'POST',
+          body: JSON.stringify({ mimeType: optimized.mimeType, folder, base64: optimized.base64 }),
+        });
+        const urlInput = document.querySelector(urlInputSelector);
+        if (urlInput) urlInput.value = res.url;
+        if (preview) { preview.src = res.url; preview.classList.remove('hidden'); }
+        showToast('Đã tối ưu & tải ảnh lên Supabase Storage thành công!');
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        fileInput.value = '';
+      }
     });
   }
 

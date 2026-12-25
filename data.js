@@ -280,7 +280,7 @@ window.VICO_DATA = {
       brand: 'Vì Dân',
       badge: 'Khử mùi 24h',
       badgeEn: '24h Odor Control',
-      img: './assets/products/vidan-fresh.png',
+      img: './assets/products/vidan-fresh-v2.jpg',
       shortDesc: 'Sạch cực nhanh, khử mùi hôi ẩm mốc suốt 24h, lưu lại hương hoa thơm mát dễ chịu.',
       shortDescEn: 'Fast-acting clean that eliminates musty odors for 24 hours with a fresh floral scent.',
       safety: ['Hòa tan nhanh không để lại cặn trắng', 'Dịu nhẹ với da tay và sợi vải', 'Kiểm nghiệm nghiêm ngặt tại phòng Lab VICO'],

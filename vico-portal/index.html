@@ -96,7 +96,7 @@
         <div class="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 class="text-2xl font-black text-[#0b2447]">Quản Lý Sản Phẩm (Nội Địa & Xuất Khẩu)</h2>
-            <p class="text-xs text-slate-500">Thêm, sửa, ẩn/hiện và tải ảnh lên Supabase Storage (≤ 3MB, JPG/PNG/WebP).</p>
+            <p class="text-xs text-slate-500">Thêm, sửa, ẩn/hiện và tải ảnh lên Supabase Storage (hỗ trợ ảnh gốc tới 20MB, tự động tối ưu chuẩn Web HD).</p>
           </div>
           <div class="flex items-center gap-2">
             <select id="prod-filter-market" class="text-xs font-bold border border-slate-300 rounded-xl px-3 py-2.5 bg-white">
@@ -236,7 +236,7 @@
           <div><label class="block text-xs font-bold mb-1">Pack Sizes (EN)</label><input name="variants_en" class="w-full rounded-xl border border-slate-300 px-3 py-2" /></div>
         </div>
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2">
-          <label class="block text-xs font-bold text-[#0b2447]">Hình ảnh sản phẩm (Tải lên Supabase Storage ≤ 3MB) *</label>
+          <label class="block text-xs font-bold text-[#0b2447]">Hình ảnh sản phẩm (Hỗ trợ ảnh gốc tới 20MB — tự động tối ưu HD) *</label>
           <div class="flex flex-wrap items-center gap-3">
             <input id="prod-image-file" type="file" accept="image/jpeg,image/png,image/webp" class="text-xs" />
             <input name="image_url" required placeholder="Hoặc dán URL ảnh công khai..." class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs bg-white" />
@@ -282,7 +282,7 @@
           <div><label class="block text-xs font-bold mb-1">Full Content (EN)</label><textarea name="content_en" rows="5" class="w-full rounded-xl border border-slate-300 px-3 py-2"></textarea></div>
         </div>
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2">
-          <label class="block text-xs font-bold text-[#0b2447]">Ảnh đại diện bài viết (Supabase Storage ≤ 3MB)</label>
+          <label class="block text-xs font-bold text-[#0b2447]">Ảnh đại diện bài viết (Hỗ trợ ảnh gốc tới 20MB — tự động tối ưu HD)</label>
           <div class="flex flex-wrap items-center gap-3">
             <input id="news-image-file" type="file" accept="image/jpeg,image/png,image/webp" class="text-xs" />
             <input name="cover_image_url" placeholder="Hoặc dán URL ảnh..." class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs bg-white" />
