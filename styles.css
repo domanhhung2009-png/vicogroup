@@ -28,7 +28,12 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 92px;
   font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+}
+
+section[id] {
+  scroll-margin-top: 92px;
 }
 
 body {
