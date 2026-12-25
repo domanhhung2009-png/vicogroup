@@ -91,6 +91,16 @@
       stat4: 'Mỹ, Nhật, Úc, Đức...',
       partnersTag: '★ BẢO CHỨNG VỊ THẾ SỐ 1 TẠI VIỆT NAM',
       partnersTitle: 'Đối tác sản xuất tin cậy của các tập đoàn đa quốc gia Hoa Kỳ, Nhật Bản, Đức, Singapore & Thái Lan',
+      filmBadge: '★ PHIM TÀI LIỆU DOANH NGHIỆP • TỪ 1994',
+      filmTitle: 'Thước Phim Lịch Sử Hình Thành & Phát Triển Công Ty TNHH VICO',
+      filmDesc: 'Nhìn lại chặng đường hơn 30 năm kiến tạo chuẩn mực ngành chất tẩy rửa & hóa mỹ phẩm Việt Nam — từ những bước đi tiên phong năm 1994 đến hệ sinh thái 05 nhà máy hiện đại vươn tầm thế giới.',
+      filmPt1: 'Dấu ấn lịch sử từ tiền thân Sao Biển (1994) đến Tập đoàn VICO hàng đầu Việt Nam.',
+      filmPt2: 'Toàn cảnh quy mô dây chuyền tự động hóa và văn hóa doanh nghiệp bền vững.',
+      filmPt3: 'Khẳng định năng lực hợp tác chiến lược cùng các tập đoàn đa quốc gia hàng đầu.',
+      filmPlayBtn: '▶ Phát video ngay',
+      filmYtBtn: 'Xem trên YouTube ↗',
+      filmBarTitle: '★ VICO GROUP • PHIM GIỚI THIỆU LỊCH SỬ DOANH NGHIỆP',
+      filmPlayHint: 'Bấm để xem phim giới thiệu VICO Group',
       qmsImgTag: 'Tiêu chuẩn ISO • GMP ASEAN • SMETA • Đối tác Quốc tế',
       strengthsTag: '01 • GIỚI THIỆU CÔNG TY VICO',
       strengthsTitle: '5 Ưu Điểm Cốt Lõi Tạo Nên Vị Thế Dẫn Đầu Của VICO',
@@ -297,6 +307,16 @@
       stat4: 'USA, Japan, Australia, EU...',
       partnersTag: '★ NO. 1 MANUFACTURING CREDENTIALS IN VIETNAM',
       partnersTitle: 'Trusted Strategic Manufacturer for Global Corporations from the USA, Japan, Germany, Singapore & Thailand',
+      filmBadge: '★ CORPORATE HERITAGE FILM • SINCE 1994',
+      filmTitle: 'The History & Growth Journey of VICO Co., Ltd',
+      filmDesc: 'Explore over three decades of pioneering excellence in Vietnam’s detergent & home care industry — from our foundation in 1994 to an integrated ecosystem of 05 modern plants serving global markets.',
+      filmPt1: 'Milestones from our Sao Bien origins (1994) to Vietnam’s leading VICO Group.',
+      filmPt2: 'Inside our automated production lines and sustainable corporate culture.',
+      filmPt3: 'Proven strategic manufacturing capabilities trusted by global multinationals.',
+      filmPlayBtn: '▶ Play Video Now',
+      filmYtBtn: 'Watch on YouTube ↗',
+      filmBarTitle: '★ VICO GROUP • CORPORATE HISTORY FILM',
+      filmPlayHint: 'Click to play VICO Group corporate film',
       qmsImgTag: 'ISO • GMP ASEAN • SMETA • Global Partner Standards',
       strengthsTag: '01 • ABOUT VICO GROUP',
       strengthsTitle: '5 Core Pillars Behind VICO’s Industry Leadership',
@@ -1224,6 +1244,34 @@
   }
 
   // ----- 12. LỐI VÀO BÍ MẬT CỔNG QUẢN TRỊ (BẤM LOGO 5 LẦN TRONG 3 GIÂY) -----
+  function initHistoryVideo() {
+    const box = document.getElementById('vico-yt-player-box');
+    const playBtn = document.getElementById('btn-play-history-film');
+    if (!box) return;
+    let loaded = false;
+    function mountIframe() {
+      if (loaded) return;
+      loaded = true;
+      const vid = box.getAttribute('data-video-id') || 'gFFlBQfY-UI';
+      box.classList.remove('cursor-pointer');
+      box.innerHTML = `<iframe
+        src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}?autoplay=1&rel=0&modestbranding=1"
+        title="VICO Group Corporate History"
+        class="w-full h-full border-0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      ></iframe>`;
+    }
+    box.addEventListener('click', mountIframe);
+    if (playBtn) {
+      playBtn.addEventListener('click', () => {
+        mountIframe();
+        box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    }
+  }
+
   function initSecretPortalTrigger() {
     let tapCount = 0;
     let tapTimer = null;
@@ -1246,6 +1294,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     purgeWatermarks();
     initSecretPortalTrigger();
+    initHistoryVideo();
     renderPartners();
     initHeroSlider();
     initMarketSlider();

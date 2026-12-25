@@ -214,6 +214,78 @@
       </div>
     </div>
 
+    <!-- Khối Phim Tài Liệu Lịch Sử Hình Thành & Phát Triển VICO (YouTube Showcase) -->
+    <div id="vico-history-film" class="bg-gradient-to-b from-white via-[#f8fbff] to-[#f4f9ff] border-b border-sky-100 py-10 sm:py-14 lg:py-16">
+      <div class="max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
+        <div class="bg-white border-2 border-amber-200/80 rounded-3xl p-5 sm:p-8 lg:p-10 shadow-xl shadow-blue-950/5 grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <!-- Cột trái: Nội dung giới thiệu thước phim -->
+          <div class="lg:col-span-5 space-y-4">
+            <span data-i18n="filmBadge" class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-amber-700 bg-amber-50 border border-amber-200 px-3.5 py-1 rounded-full">
+              ★ PHIM TÀI LIỆU DOANH NGHIỆP • TỪ 1994
+            </span>
+            <h2 data-i18n="filmTitle" class="text-2xl sm:text-3xl font-black text-[#0b2447] vn-safe-heading leading-tight">
+              Thước Phim Lịch Sử Hình Thành & Phát Triển Công Ty TNHH VICO
+            </h2>
+            <div class="w-16 h-1 rounded-full vico-gold-line"></div>
+            <p data-i18n="filmDesc" class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Nhìn lại chặng đường hơn 30 năm kiến tạo chuẩn mực ngành chất tẩy rửa & hóa mỹ phẩm Việt Nam — từ những bước đi tiên phong năm 1994 đến hệ sinh thái 05 nhà máy hiện đại vươn tầm thế giới.
+            </p>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 pt-1">
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-amber-100 text-amber-700 font-black flex items-center justify-center shrink-0 mt-0.5 text-[11px]">✓</span>
+                <span data-i18n="filmPt1">Dấu ấn lịch sử từ tiền thân Sao Biển (1994) đến Tập đoàn VICO hàng đầu Việt Nam.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-sky-100 text-[#0e4da4] font-black flex items-center justify-center shrink-0 mt-0.5 text-[11px]">✓</span>
+                <span data-i18n="filmPt2">Toàn cảnh quy mô dây chuyền tự động hóa và văn hóa doanh nghiệp bền vững.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 font-black flex items-center justify-center shrink-0 mt-0.5 text-[11px]">✓</span>
+                <span data-i18n="filmPt3">Khẳng định năng lực hợp tác chiến lược cùng các tập đoàn đa quốc gia hàng đầu.</span>
+              </li>
+            </ul>
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <button id="btn-play-history-film" type="button" data-i18n="filmPlayBtn" class="inline-flex items-center gap-2 bg-[#0b2447] hover:bg-[#0e4da4] text-white text-xs sm:text-sm font-extrabold px-5 py-2.5 rounded-xl shadow transition">
+                ▶ Phát video ngay
+              </button>
+              <a href="https://www.youtube.com/watch?v=gFFlBQfY-UI" target="_blank" rel="noopener noreferrer" data-i18n="filmYtBtn" class="inline-flex items-center gap-1.5 bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-300 text-[#0b2447] text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition">
+                Xem trên YouTube ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Cột phải: Khung Video YouTube 16:9 chuẩn điện ảnh -->
+          <div class="lg:col-span-7">
+            <div class="rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-amber-300/80 shadow-2xl shadow-blue-950/15 bg-[#0b2447]">
+              <div class="px-4 sm:px-5 py-2.5 bg-gradient-to-r from-[#0b2447] to-[#0e4da4] text-white flex items-center justify-between gap-2">
+                <span data-i18n="filmBarTitle" class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-amber-300">★ VICO GROUP • CORPORATE HISTORY FILM</span>
+                <span class="text-[11px] font-semibold text-blue-100/90 hidden sm:inline">HD • YouTube</span>
+              </div>
+              <div id="vico-yt-player-box" data-video-id="gFFlBQfY-UI" class="relative aspect-video w-full bg-slate-950 overflow-hidden group cursor-pointer">
+                <img
+                  src="https://i.ytimg.com/vi/gFFlBQfY-UI/maxresdefault.jpg"
+                  onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/gFFlBQfY-UI/hqdefault.jpg';"
+                  alt="Video giới thiệu lịch sử hình thành Công ty TNHH VICO"
+                  class="w-full h-full object-cover opacity-90 group-hover:scale-[1.03] group-hover:opacity-100 transition duration-500"
+                  loading="lazy"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0b2447]/80 via-[#0b2447]/25 to-transparent flex flex-col items-center justify-center p-4">
+                  <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-amber-400 to-amber-500 text-[#0b2447] flex items-center justify-center shadow-2xl shadow-amber-500/40 ring-4 ring-white/30 group-hover:scale-110 transition duration-300">
+                    <svg class="w-7 h-7 sm:w-8 sm:h-8 ml-1" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M8 5v14l11-7z"/>
+                    </svg>
+                  </div>
+                  <span data-i18n="filmPlayHint" class="mt-3 px-4 py-1.5 rounded-full bg-[#0b2447]/85 backdrop-blur-sm border border-amber-300/50 text-white text-xs sm:text-sm font-bold shadow">
+                    Bấm để xem phim giới thiệu VICO Group
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Khối Nổi Bật: 5 Ưu Điểm Cốt Lõi Của VICO -->
     <div class="bg-[#f4f9ff] py-9 sm:py-14 lg:py-16">
       <div class="max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
