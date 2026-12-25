@@ -350,17 +350,21 @@
 
       <!-- NHÁNH 1: THỊ TRƯỜNG NỘI ĐỊA -->
       <div id="panel-domestic" class="space-y-10">
-        <!-- Trình chiếu Banner Chiến dịch Sản phẩm Chủ lực (đưa từ Hero về Mục 3) -->
-        <div class="relative rounded-3xl overflow-hidden border border-sky-200 shadow-lg bg-white">
-          <img id="market-slide-img" src="./assets/slides/vidan-thqg.jpg" alt="Chiến dịch sản phẩm VICO" class="w-full h-56 sm:h-80 lg:h-96 object-cover transition-all duration-500" />
-          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/85 via-slate-950/40 to-transparent p-4 sm:p-6 pt-12 flex items-end justify-between gap-3">
-            <p id="market-slide-caption" class="text-xs sm:text-base font-extrabold text-white leading-snug"></p>
-            <div class="flex items-center gap-2 shrink-0">
-              <button id="market-prev" class="w-8 h-8 rounded-full bg-white/25 hover:bg-white/45 text-white text-sm font-bold transition">‹</button>
-              <button id="market-next" class="w-8 h-8 rounded-full bg-white/25 hover:bg-white/45 text-white text-sm font-bold transition">›</button>
+        <!-- Trình chiếu Banner Chiến dịch Sản phẩm Chủ lực (Hiển thị 100% ảnh gốc, không cắt chữ & không che chữ) -->
+        <div class="rounded-3xl overflow-hidden border border-sky-200 shadow-lg bg-white">
+          <div class="w-full bg-white overflow-hidden">
+            <img id="market-slide-img" src="./assets/slides/vidan-thqg.jpg" alt="Chiến dịch sản phẩm VICO" class="w-full h-auto block transition-all duration-500" />
+          </div>
+          <div class="bg-[#0b2447] text-white px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <p id="market-slide-caption" class="text-xs sm:text-sm font-bold text-white leading-snug"></p>
+            <div class="flex items-center gap-3 shrink-0">
+              <div id="market-slide-dots" class="flex items-center gap-1.5"></div>
+              <div class="flex items-center gap-1.5">
+                <button id="market-prev" class="w-8 h-8 rounded-full bg-white/15 hover:bg-amber-400 hover:text-slate-950 text-white text-sm font-bold transition">‹</button>
+                <button id="market-next" class="w-8 h-8 rounded-full bg-white/15 hover:bg-amber-400 hover:text-slate-950 text-white text-sm font-bold transition">›</button>
+              </div>
             </div>
           </div>
-          <div id="market-slide-dots" class="absolute top-3 right-3 flex items-center gap-1.5 bg-slate-900/45 px-2.5 py-1.5 rounded-full backdrop-blur"></div>
         </div>
 
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200">
