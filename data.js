@@ -300,7 +300,7 @@ window.VICO_DATA = {
       brand: 'VF',
       badge: 'Phân khúc cao cấp',
       badgeEn: 'Premium Segment',
-      img: './assets/products/vf-excellent.jpg',
+      img: './assets/products/vf-excellent-v2.jpg',
       shortDesc: 'Dòng bột giặt cao cấp mang lại hiệu quả giặt sạch vượt trội, bảo vệ màu sắc quần áo như mới.',
       shortDescEn: 'Premium powder formula delivering superior cleaning while keeping garment colors vibrant.',
       safety: ['Công thức ít bám cặn, bảo vệ lồng giặt', 'Hương thơm tinh tế bền lâu', 'Đạt chuẩn kiểm định xuất khẩu'],
