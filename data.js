@@ -260,7 +260,7 @@ window.VICO_DATA = {
       brand: 'Vì Dân',
       badge: 'Thương hiệu Quốc gia',
       badgeEn: 'Vietnam National Brand',
-      img: './assets/products/vidan-robot-5sao.jpg',
+      img: './assets/products/vidan-robot-5sao-v2.jpg',
       shortDesc: 'Đánh bật vết bẩn cứng đầu với sức mạnh làm sạch vượt trội, giữ vải trắng sáng và lưu hương dài lâu.',
       shortDescEn: 'Removes tough stains with superior cleaning power, keeping fabrics bright white with long-lasting fragrance.',
       safety: ['Đạt danh hiệu Thương hiệu Quốc gia (Vietnam Value)', 'Sản xuất chuẩn ISO 9001 & ISO 14001', 'Không hại da tay, an toàn cho cả giặt tay & giặt máy'],
