@@ -61,11 +61,6 @@ window.VICO_DATA = {
       caption: 'Hệ sinh thái chăm sóc nhà cửa toàn diện từ VICO',
       captionEn: 'Comprehensive Home Care & Cleaning Ecosystem by VICO',
     },
-    {
-      img: './assets/products/waha-home-care.jpg?v=2',
-      caption: 'Bộ chăm sóc nhà cửa Waha — Sạch bóng mọi bề mặt, an tâm cho cả gia đình',
-      captionEn: 'Waha Home Care Collection — Sparkling Clean Surfaces, Safe for Every Family',
-    },
   ],
 
   partners: [
