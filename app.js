@@ -128,6 +128,8 @@
       capTitle: 'Hệ Thống 05 Nhà Máy Hiện Đại — Tổng Công Suất Trên 300.000 Tấn/Năm',
       capDesc: 'Sở hữu đồng bộ dây chuyền công nghệ tiên tiến tại 02 vùng kinh tế trọng điểm Hải Phòng & Bình Dương, chủ động từ sản xuất nguyên liệu gốc LAS đến thành phẩm hoàn chỉnh.',
       capInfoTag: 'Tổng quan công suất toàn hệ thống',
+      chemPlantTag: 'Ảnh thực tế Nhà máy Hóa chất VICO — Hải Phòng',
+      chemPlantCaption: 'Lô CN2-01, KCN Nam Đình Vũ, TP. Hải Phòng • Chủ động sản xuất chất hoạt động bề mặt LAS công suất 28.000 tấn/năm.',
       realPlantsTag: 'Ảnh thực tế hệ thống 05 nhà máy',
       clickToZoom: 'Bấm ảnh để phóng to',
       hubNorthTag: 'Cụm Công nghiệp Phía Bắc',
@@ -344,6 +346,8 @@
       capTitle: '05 Modern Manufacturing Plants — Over 300,000 Tons/Year Total Capacity',
       capDesc: 'Synchronized advanced production lines across two strategic hubs in Hai Phong & Binh Duong, vertically integrated from LAS surfactant raw material to finished goods.',
       capInfoTag: 'Total System Capacity Overview',
+      chemPlantTag: 'Actual Facility — VICO Chemical Plant, Hai Phong',
+      chemPlantCaption: 'Lot CN2-01, Nam Dinh Vu IP, Hai Phong City • In-house LAS surfactant manufacturing at 28,000 tons/year.',
       realPlantsTag: 'Actual Photos of Our 05 Factories',
       clickToZoom: 'Click image to zoom',
       hubNorthTag: 'Northern Industrial Cluster',
@@ -955,8 +959,12 @@
     const name = isEn ? f.nameEn : f.name;
     const cap = isEn ? f.capacityEn : f.capacity;
     const addr = isEn ? f.addressEn : f.address;
+    const imgHtml = f.img
+      ? `<img src="${escapeHtml(f.img)}" alt="${escapeHtml(name)}" style="width:100%;height:118px;object-fit:cover;border-radius:10px;margin-bottom:8px;border:1px solid #e2e8f0;" />`
+      : '';
     return `
-      <div style="min-width:230px;font-family:'Be Vietnam Pro',sans-serif;">
+      <div style="min-width:230px;max-width:260px;font-family:'Be Vietnam Pro',sans-serif;">
+        ${imgHtml}
         <div style="font-weight:800;color:#0c2d57;font-size:14px;margin-bottom:4px;">${escapeHtml(name)}</div>
         <div style="font-size:12px;color:#0891b2;font-weight:700;margin-bottom:4px;">${t('capPrefix')} ${escapeHtml(cap)}</div>
         <div style="font-size:12px;color:#334155;margin-bottom:8px;">${escapeHtml(addr)}</div>

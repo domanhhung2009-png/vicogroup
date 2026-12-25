@@ -19,6 +19,11 @@ window.VICO_DATA = {
       captionEn: '05 Large-Scale Manufacturing Plants in Hai Phong & Binh Duong — Vietnam’s Leading Production Standard',
     },
     {
+      img: './assets/factory/nha-may-hoa-chat-hai-phong.jpg',
+      caption: 'Nhà máy Hóa chất VICO Hải Phòng (KCN Nam Đình Vũ) — Tự chủ nguyên liệu gốc LAS 28.000 tấn/năm',
+      captionEn: 'VICO Chemical Plant Hai Phong (Nam Dinh Vu IP) — In-House LAS Surfactant Production (28,000 tons/year)',
+    },
+    {
       img: './assets/factory/intro-1.jpg',
       caption: 'Hơn 30 năm kiến tạo vị thế dẫn đầu (1994–2026) • Phủ sóng toàn quốc & xuất khẩu toàn cầu',
       captionEn: 'Over 30 Years Shaping Industry Leadership (1994–2026) • Nationwide & Global Footprint',
@@ -218,6 +223,7 @@ window.VICO_DATA = {
       capacityEn: '28,000 tons/year (LAS Surfactant)',
       address: 'Lô CN2-01, KCN Nam Đình Vũ, Phường Đông Hải, TP. Hải Phòng',
       addressEn: 'Lot CN2-01, Nam Dinh Vu IP, Dong Hai Ward, Hai Phong City',
+      img: './assets/factory/nha-may-hoa-chat-hai-phong.jpg',
       lat: 20.8245,
       lng: 106.7912,
     },
