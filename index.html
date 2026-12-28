@@ -300,11 +300,15 @@
         document.getElementById('home-featured-products').innerHTML = feat.map((p) => {
           const name = isEn ? p.nameEn : p.name;
           const url = `/san-pham/${encodeURIComponent(p.slug)}`;
+          const isPoster = /(-v2\.jpg|waha-|twolemon-)/i.test(p.img || '');
+          const imgScaleCls = isPoster
+            ? 'w-full h-full object-contain group-hover:scale-105 transition duration-500'
+            : 'w-full h-full object-contain scale-[1.18] group-hover:scale-[1.24] transition duration-500';
           return `
             <a href="${url}" class="group bg-white border border-sky-100 hover:border-[#0e4da4]/50 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col">
-              <div class="h-60 bg-white p-2 flex items-center justify-center border-b border-slate-100 relative overflow-hidden">
-                <img src="${APP.escapeHtml(p.img)}" alt="${APP.escapeHtml(name)}" class="w-full h-full object-contain group-hover:scale-105 transition duration-500" loading="lazy" />
-                <span class="absolute top-3 left-3 bg-[#0b2447] text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full">${APP.escapeHtml(isEn ? p.categoryLabelEn : p.categoryLabel)}</span>
+              <div class="h-64 sm:h-72 bg-white p-0 flex items-center justify-center border-b border-slate-100 relative overflow-hidden">
+                <img src="${APP.escapeHtml(p.img)}" alt="${APP.escapeHtml(name)}" class="${imgScaleCls}" loading="lazy" />
+                <span class="absolute top-3 left-3 z-10 bg-[#0b2447]/90 text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full">${APP.escapeHtml(isEn ? p.categoryLabelEn : p.categoryLabel)}</span>
               </div>
               <div class="p-4 flex-1 flex flex-col">
                 <div class="text-[11px] font-extrabold uppercase text-[#0e4da4]">${APP.escapeHtml(p.brand)}</div>

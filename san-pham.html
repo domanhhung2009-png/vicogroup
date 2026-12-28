@@ -52,7 +52,7 @@
       </div>
     </div>
 
-    <div id="products-list-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+    <div id="products-list-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
 
     <div id="products-list-empty" class="hidden bg-white border border-dashed border-slate-300 rounded-3xl p-12 text-center">
       <div class="text-4xl mb-2">🔍</div>
@@ -159,12 +159,16 @@
           const badge = isEn ? p.badgeEn : p.badge;
           const desc = isEn ? p.shortDescEn : p.shortDesc;
           const detailUrl = `/san-pham/${encodeURIComponent(p.slug)}`;
+          const isPoster = /(-v2\.jpg|waha-|twolemon-)/i.test(p.img || '');
+          const imgScaleCls = isPoster
+            ? 'w-full h-full object-contain group-hover:scale-105 transition duration-500'
+            : 'w-full h-full object-contain scale-[1.18] group-hover:scale-[1.24] transition duration-500';
           return `
             <article class="group bg-white border border-sky-100 hover:border-[#0e4da4]/50 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col">
-              <a href="${detailUrl}" class="relative h-64 bg-white flex items-center justify-center p-2 border-b border-slate-100 overflow-hidden">
-                <img src="${APP.escapeHtml(p.img)}" alt="${APP.escapeHtml(name)}" class="w-full h-full object-contain group-hover:scale-105 transition duration-500" loading="lazy" />
-                <span class="absolute top-3 left-3 bg-[#0b2447] text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full">${APP.escapeHtml(catLbl)}</span>
-                <span class="absolute top-3 right-3 bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold px-2.5 py-1 rounded-full">✓ ${APP.escapeHtml(badge)}</span>
+              <a href="${detailUrl}" class="relative h-72 sm:h-80 bg-white flex items-center justify-center p-0 border-b border-slate-100 overflow-hidden">
+                <img src="${APP.escapeHtml(p.img)}" alt="${APP.escapeHtml(name)}" class="${imgScaleCls}" loading="lazy" />
+                <span class="absolute top-3 left-3 z-10 bg-[#0b2447]/90 text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full">${APP.escapeHtml(catLbl)}</span>
+                <span class="absolute top-3 right-3 z-10 bg-emerald-50/95 text-emerald-700 border border-emerald-200 text-[10px] font-bold px-2.5 py-1 rounded-full">✓ ${APP.escapeHtml(badge)}</span>
               </a>
               <div class="p-5 flex-1 flex flex-col">
                 <div class="text-[11px] font-extrabold uppercase text-[#0e4da4] tracking-wider">${APP.escapeHtml(p.brand)}</div>
