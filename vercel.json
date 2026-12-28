@@ -1,7 +1,13 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/vico-portal", "destination": "/vico-portal/index.html" }
+    { "source": "/vico-portal", "destination": "/vico-portal/index.html" },
+    { "source": "/gioi-thieu", "destination": "/gioi-thieu.html" },
+    { "source": "/san-pham", "destination": "/san-pham.html" },
+    { "source": "/san-pham/:slug", "destination": "/san-pham-chi-tiet.html" },
+    { "source": "/tin-tuc", "destination": "/tin-tuc.html" },
+    { "source": "/tin-tuc/:slug", "destination": "/tin-tuc-chi-tiet.html" },
+    { "source": "/hop-tac", "destination": "/hop-tac.html" }
   ],
   "headers": [
     {

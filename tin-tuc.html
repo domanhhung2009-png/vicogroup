@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tin Tức & Sự Kiện — Công Ty TNHH VICO (VICO Group)</title>
+  <link rel="icon" type="image/jpeg" href="/assets/logo-vico.jpg" />
+  <meta name="description" content="Cập nhật tin tức doanh nghiệp, sự kiện văn hóa, hoạt động Thương hiệu Quốc gia và sản phẩm mới nhất từ Công ty TNHH VICO." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="antialiased text-slate-900 bg-[#f4f9ff]">
+  <div id="vico-header-slot"></div>
+
+  <section class="bg-gradient-to-r from-[#0b2447] via-[#0e4da4] to-[#0b2447] text-white py-10 sm:py-14 border-b-4 border-amber-400">
+    <div class="max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
+      <div class="text-xs font-bold text-amber-300 uppercase tracking-widest mb-2">
+        <a href="/" class="hover:underline" id="bc-home">Trang chủ</a> › <span id="bc-curr">Tin tức & Sự kiện</span>
+      </div>
+      <h1 id="news-pg-title" class="text-3xl sm:text-4xl lg:text-5xl font-black vn-safe-heading">Tin Tức & Sự Kiện VICO Group</h1>
+      <p id="news-pg-sub" class="text-sm sm:text-base text-blue-100 mt-2.5 max-w-3xl">
+        Hoạt động nổi bật, dấu ấn Thương hiệu Quốc gia, ra mắt sản phẩm mới và văn hóa doanh nghiệp bền vững tại Tập đoàn VICO.
+      </p>
+    </div>
+  </section>
+
+  <main class="max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 py-8 sm:py-12">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 bg-white p-4 rounded-2xl border border-sky-100 shadow-sm">
+      <div class="flex flex-wrap gap-2" id="news-cat-tabs">
+        <button type="button" data-ncat="all" class="ncat-btn bg-[#0b2447] text-white text-xs sm:text-sm font-extrabold px-4 py-2 rounded-full">Tất cả</button>
+        <button type="button" data-ncat="Tin truyền thông" class="ncat-btn bg-slate-50 text-slate-700 text-xs sm:text-sm font-bold px-4 py-2 rounded-full border border-slate-200">Tin truyền thông</button>
+        <button type="button" data-ncat="Tin nội bộ" class="ncat-btn bg-slate-50 text-slate-700 text-xs sm:text-sm font-bold px-4 py-2 rounded-full border border-slate-200">Tin nội bộ</button>
+      </div>
+      <input id="news-search" type="search" placeholder="Tìm bài viết..." class="w-full sm:w-72 bg-slate-50 rounded-xl border border-slate-300 px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#0e4da4]" />
+    </div>
+
+    <div id="news-archive-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+  </main>
+
+  <div id="vico-footer-slot"></div>
+
+  <script src="/data.js"></script>
+  <script src="/vico-shell.js"></script>
+  <script>
+    (function () {
+      const APP = window.VICO_APP;
+      let allNews = [];
+      let ncat = 'all';
+      let q = '';
+
+      function renderNews() {
+        const isEn = APP.getLang() === 'en';
+        document.getElementById('bc-home').textContent = isEn ? 'Home' : 'Trang chủ';
+        document.getElementById('bc-curr').textContent = isEn ? 'News & Events' : 'Tin tức & Sự kiện';
+        document.getElementById('news-pg-title').textContent = isEn ? 'VICO Group News & Events' : 'Tin Tức & Sự Kiện VICO Group';
+        document.getElementById('news-pg-sub').textContent = isEn
+          ? 'Corporate milestones, Vietnam National Brand recognitions, new product launches, and sustainable workplace culture.'
+          : 'Hoạt động nổi bật, dấu ấn Thương hiệu Quốc gia, ra mắt sản phẩm mới và văn hóa doanh nghiệp bền vững tại Tập đoàn VICO.';
+        document.getElementById('news-search').placeholder = isEn ? 'Search articles...' : 'Tìm bài viết...';
+
+        const list = allNews.filter((n) => {
+          if (ncat !== 'all' && n.category_vi !== ncat) return false;
+          if (q) {
+            const hay = `${n.title_vi} ${n.title_en} ${n.summary_vi}`.toLowerCase();
+            if (!hay.includes(q.toLowerCase())) return false;
+          }
+          return true;
+        });
+
+        const grid = document.getElementById('news-archive-grid');
+        if (!list.length) {
+          grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-500 text-sm">${isEn ? 'No articles found.' : 'Không tìm thấy bài viết phù hợp.'}</div>`;
+          return;
+        }
+
+        grid.innerHTML = list.map((n) => {
+          const title = isEn ? (n.title_en || n.title_vi) : n.title_vi;
+          const summary = isEn ? (n.summary_en || n.summary_vi) : n.summary_vi;
+          const cat = isEn ? (n.category_en || n.category_vi) : n.category_vi;
+          const dateStr = n.published_at ? new Date(n.published_at).toLocaleDateString(isEn ? 'en-US' : 'vi-VN') : '';
+          const url = `/tin-tuc/${encodeURIComponent(n.slug)}`;
+          return `
+            <article class="bg-white border border-sky-100 hover:border-[#0e4da4]/50 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col">
+              <a href="${url}" class="h-52 bg-slate-100 overflow-hidden block">
+                <img src="${APP.escapeHtml(n.cover_image_url)}" alt="${APP.escapeHtml(title)}" class="w-full h-full object-cover hover:scale-105 transition duration-500" loading="lazy" />
+              </a>
+              <div class="p-6 flex-1 flex flex-col">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="text-[11px] font-extrabold uppercase text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">${APP.escapeHtml(cat)}</span>
+                  <span class="text-[11px] font-semibold text-slate-400">${APP.escapeHtml(dateStr)}</span>
+                </div>
+                <h2 class="text-lg font-black text-[#0b2447] vn-safe-heading line-clamp-2">
+                  <a href="${url}" class="hover:text-[#0e4da4] transition">${APP.escapeHtml(title)}</a>
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-600 mt-2 line-clamp-3 flex-1 leading-relaxed">${APP.escapeHtml(summary)}</p>
+                <a href="${url}" class="mt-4 inline-flex items-center gap-1 text-xs font-extrabold text-[#0e4da4] hover:text-amber-700">
+                  ${isEn ? 'Read Full Article →' : 'Đọc chi tiết bài viết →'}
+                </a>
+              </div>
+            </article>`;
+        }).join('');
+      }
+
+      document.addEventListener('DOMContentLoaded', async () => {
+        const cat = await APP.loadCatalog();
+        allNews = cat.news;
+        document.querySelectorAll('.ncat-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            ncat = btn.getAttribute('data-ncat');
+            document.querySelectorAll('.ncat-btn').forEach((b) => {
+              const active = b.getAttribute('data-ncat') === ncat;
+              b.className = active
+                ? 'ncat-btn bg-[#0b2447] text-white text-xs sm:text-sm font-extrabold px-4 py-2 rounded-full'
+                : 'ncat-btn bg-slate-50 text-slate-700 text-xs sm:text-sm font-bold px-4 py-2 rounded-full border border-slate-200';
+            });
+            renderNews();
+          });
+        });
+        document.getElementById('news-search')?.addEventListener('input', (e) => { q = e.target.value; renderNews(); });
+        renderNews();
+        APP.onLangChange(renderNews);
+      });
+    })();
+  </script>
+</body>
+</html>

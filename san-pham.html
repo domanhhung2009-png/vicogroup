@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danh Mục Sản Phẩm VICO — Bột Giặt, Nước Giặt Xả, Nước Rửa Chén & Xuất Khẩu</title>
+  <link rel="icon" type="image/jpeg" href="/assets/logo-vico.jpg" />
+  <meta name="description" content="Khám phá toàn bộ hệ sinh thái hơn 50 sản phẩm chính hãng Công ty TNHH VICO: Vì Dân, VICO 5S, VF, Max100, WAHA, Flora, Ultra, Twolemon và dòng sản phẩm xuất khẩu quốc tế." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="antialiased text-slate-900 bg-[#f4f9ff]">
+  <div id="vico-header-slot"></div>
+
+  <!-- Banner đầu trang danh mục -->
+  <section class="bg-gradient-to-r from-[#0b2447] via-[#0e4da4] to-[#0b2447] text-white py-10 sm:py-14 border-b-4 border-amber-400">
+    <div class="max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
+      <div class="text-xs font-bold text-amber-300 uppercase tracking-widest mb-2">
+        <a href="/" class="hover:underline" id="bc-home">Trang chủ</a> › <span id="bc-curr">Sản phẩm</span>
+      </div>
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="max-w-3xl">
+          <h1 id="pg-title" class="text-3xl sm:text-4xl lg:text-5xl font-black vn-safe-heading">Hệ Sinh Thái Sản Phẩm VICO Group</h1>
+          <p id="pg-sub" class="text-sm sm:text-base text-blue-100 mt-2.5 leading-relaxed">
+            Toàn bộ danh mục sản phẩm chất tẩy rửa, chăm sóc nhà cửa và sản phẩm xuất khẩu được sản xuất tại 05 nhà máy đạt chuẩn ISO 9001, ISO 14001 & GMP ASEAN.
+          </p>
+        </div>
+        <div class="inline-flex bg-white/10 p-1.5 rounded-2xl border border-white/20 self-start">
+          <button type="button" data-market="all" class="mk-btn bg-amber-400 text-[#0b2447] text-xs sm:text-sm font-extrabold px-4 py-2 rounded-xl transition">Tất cả (<span id="cnt-all">51</span>)</button>
+          <button type="button" data-market="domestic" class="mk-btn text-white hover:bg-white/10 text-xs sm:text-sm font-extrabold px-4 py-2 rounded-xl transition">🇻🇳 Nội địa (<span id="cnt-dom">42</span>)</button>
+          <button type="button" data-market="export" class="mk-btn text-white hover:bg-white/10 text-xs sm:text-sm font-extrabold px-4 py-2 rounded-xl transition">🌏 Xuất khẩu (<span id="cnt-exp">9</span>)</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bộ lọc & Lưới sản phẩm -->
+  <main class="max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 py-8 sm:py-12">
+    <div class="bg-white rounded-3xl border border-sky-100 shadow-sm p-4 sm:p-6 mb-8 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div id="cat-filters" class="flex flex-wrap gap-2"></div>
+        <div class="w-full md:w-80">
+          <input id="cat-search" type="search" placeholder="Tìm tên sản phẩm, thương hiệu..." class="w-full bg-slate-50 rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#0e4da4]" />
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100">
+        <span id="brand-lbl" class="text-xs font-extrabold uppercase text-slate-500 mr-1">Thương hiệu:</span>
+        <div id="brand-filters" class="flex flex-wrap gap-1.5"></div>
+      </div>
+    </div>
+
+    <div id="products-list-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+
+    <div id="products-list-empty" class="hidden bg-white border border-dashed border-slate-300 rounded-3xl p-12 text-center">
+      <div class="text-4xl mb-2">🔍</div>
+      <h3 id="empty-h" class="text-lg font-black text-[#0b2447]">Không tìm thấy sản phẩm phù hợp</h3>
+      <p id="empty-p" class="text-sm text-slate-500 mt-1 mb-4">Vui lòng thử từ khóa khác hoặc xem lại toàn bộ danh mục sản phẩm VICO.</p>
+      <button id="btn-clear-filters" type="button" class="bg-[#0b2447] text-white text-xs font-extrabold px-5 py-2.5 rounded-xl">Xem tất cả sản phẩm</button>
+    </div>
+  </main>
+
+  <div id="vico-footer-slot"></div>
+
+  <script src="/data.js"></script>
+  <script src="/vico-shell.js"></script>
+  <script>
+    (function () {
+      const APP = window.VICO_APP;
+      let allProducts = [];
+      let state = { market: 'all', cat: 'all', brand: 'all', q: '' };
+
+      // Read URL params ?cat=...&market=...&brand=...
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('market')) state.market = params.get('market');
+      if (params.get('cat')) state.cat = params.get('cat');
+      if (params.get('brand')) state.brand = params.get('brand');
+      if (params.get('q')) state.q = params.get('q');
+
+      const CATS = [
+        { id: 'all', vi: 'Tất cả danh mục', en: 'All Categories' },
+        { id: 'bot-giat', vi: 'Bột giặt', en: 'Detergent Powder' },
+        { id: 'nuoc-giat', vi: 'Nước giặt xả', en: 'Liquid Detergent' },
+        { id: 'rua-chen', vi: 'Nước rửa chén', en: 'Dishwashing Liquid' },
+        { id: 'nuoc-xa', vi: 'Nước xả vải', en: 'Fabric Softener' },
+        { id: 'cham-soc-nha', vi: 'Chăm sóc nhà cửa', en: 'Home Care' },
+        { id: 'xuat-khau', vi: 'Xuất khẩu', en: 'Export' },
+      ];
+
+      function renderControls() {
+        const isEn = APP.getLang() === 'en';
+        document.getElementById('bc-home').textContent = isEn ? 'Home' : 'Trang chủ';
+        document.getElementById('bc-curr').textContent = isEn ? 'Products' : 'Sản phẩm';
+        document.getElementById('pg-title').textContent = isEn ? 'VICO Group Product Ecosystem' : 'Hệ Sinh Thái Sản Phẩm VICO Group';
+        document.getElementById('pg-sub').textContent = isEn
+          ? 'Explore our complete portfolio of 50+ household cleaning, laundry, dishwashing, and export products made across 05 ISO & GMP certified facilities.'
+          : 'Toàn bộ danh mục hơn 50 sản phẩm chất tẩy rửa, chăm sóc nhà cửa và sản phẩm xuất khẩu được sản xuất tại 05 nhà máy đạt chuẩn ISO 9001, ISO 14001 & GMP ASEAN.';
+        document.getElementById('brand-lbl').textContent = isEn ? 'Brands:' : 'Thương hiệu:';
+        document.getElementById('cat-search').placeholder = isEn ? 'Search product name or brand...' : 'Tìm tên sản phẩm, thương hiệu...';
+
+        document.querySelectorAll('.mk-btn').forEach((btn) => {
+          const active = btn.getAttribute('data-market') === state.market;
+          btn.classList.toggle('bg-amber-400', active);
+          btn.classList.toggle('text-[#0b2447]', active);
+          btn.classList.toggle('text-white', !active);
+        });
+
+        const catBox = document.getElementById('cat-filters');
+        catBox.innerHTML = CATS.map((c) => {
+          const active = c.id === state.cat;
+          return `<button type="button" data-cat="${c.id}" class="cat-pill text-xs sm:text-sm font-bold px-4 py-2 rounded-full border transition ${
+            active ? 'bg-[#0b2447] text-white border-[#0b2447]' : 'bg-white text-slate-700 border-slate-200 hover:border-[#0e4da4]'
+          }">${APP.escapeHtml(isEn ? c.en : c.vi)}</button>`;
+        }).join('');
+        catBox.querySelectorAll('.cat-pill').forEach((b) => {
+          b.addEventListener('click', () => { state.cat = b.getAttribute('data-cat'); renderControls(); renderGrid(); });
+        });
+
+        const brands = ['all', ...Array.from(new Set(allProducts.map((p) => p.brand).filter(Boolean)))];
+        const bBox = document.getElementById('brand-filters');
+        bBox.innerHTML = brands.map((br) => {
+          const active = br === state.brand;
+          return `<button type="button" data-brand="${APP.escapeHtml(br)}" class="br-pill text-xs font-bold px-3 py-1 rounded-full border transition ${
+            active ? 'bg-amber-500 text-white border-amber-500' : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-amber-400'
+          }">${br === 'all' ? (isEn ? 'All' : 'Tất cả') : APP.escapeHtml(br)}</button>`;
+        }).join('');
+        bBox.querySelectorAll('.br-pill').forEach((b) => {
+          b.addEventListener('click', () => { state.brand = b.getAttribute('data-brand'); renderControls(); renderGrid(); });
+        });
+      }
+
+      function renderGrid() {
+        const isEn = APP.getLang() === 'en';
+        const q = state.q.trim().toLowerCase();
+        const list = allProducts.filter((p) => {
+          if (state.market !== 'all' && p.marketType !== state.market) return false;
+          if (state.cat !== 'all' && p.category !== state.cat) return false;
+          if (state.brand !== 'all' && p.brand !== state.brand) return false;
+          if (q) {
+            const hay = `${p.name} ${p.nameEn} ${p.brand} ${p.categoryLabel} ${p.shortDesc}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const grid = document.getElementById('products-list-grid');
+        const empty = document.getElementById('products-list-empty');
+        if (!list.length) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+        grid.innerHTML = list.map((p) => {
+          const name = isEn ? p.nameEn : p.name;
+          const catLbl = isEn ? p.categoryLabelEn : p.categoryLabel;
+          const badge = isEn ? p.badgeEn : p.badge;
+          const desc = isEn ? p.shortDescEn : p.shortDesc;
+          const detailUrl = `/san-pham/${encodeURIComponent(p.slug)}`;
+          return `
+            <article class="group bg-white border border-sky-100 hover:border-[#0e4da4]/50 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col">
+              <a href="${detailUrl}" class="relative h-64 bg-white flex items-center justify-center p-2 border-b border-slate-100 overflow-hidden">
+                <img src="${APP.escapeHtml(p.img)}" alt="${APP.escapeHtml(name)}" class="w-full h-full object-contain group-hover:scale-105 transition duration-500" loading="lazy" />
+                <span class="absolute top-3 left-3 bg-[#0b2447] text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full">${APP.escapeHtml(catLbl)}</span>
+                <span class="absolute top-3 right-3 bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold px-2.5 py-1 rounded-full">✓ ${APP.escapeHtml(badge)}</span>
+              </a>
+              <div class="p-5 flex-1 flex flex-col">
+                <div class="text-[11px] font-extrabold uppercase text-[#0e4da4] tracking-wider">${APP.escapeHtml(p.brand)}</div>
+                <h2 class="text-base font-black text-[#0b2447] vn-safe-heading mt-1 line-clamp-2">
+                  <a href="${detailUrl}" class="hover:text-[#0e4da4] transition">${APP.escapeHtml(name)}</a>
+                </h2>
+                <p class="text-xs text-slate-600 mt-2 line-clamp-2 flex-1">${APP.escapeHtml(desc)}</p>
+                <div class="mt-4 pt-3 border-t border-slate-100 flex items-center gap-2">
+                  <a href="${detailUrl}" class="flex-1 text-center bg-[#0b2447] hover:bg-[#0e4da4] text-white text-xs font-extrabold py-2.5 px-3 rounded-xl transition">
+                    ${isEn ? 'View Details →' : 'Xem chi tiết →'}
+                  </a>
+                  <a href="/hop-tac?sp=${encodeURIComponent(name)}#form-hop-tac" class="bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-xs font-extrabold py-2.5 px-3 rounded-xl transition">
+                    ${isEn ? 'Inquire' : 'Hợp tác'}
+                  </a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      document.addEventListener('DOMContentLoaded', async () => {
+        const cat = await APP.loadCatalog();
+        allProducts = cat.products;
+        document.getElementById('cnt-all').textContent = allProducts.length;
+        document.getElementById('cnt-dom').textContent = allProducts.filter((p) => p.marketType === 'domestic').length;
+        document.getElementById('cnt-exp').textContent = allProducts.filter((p) => p.marketType === 'export').length;
+
+        const searchEl = document.getElementById('cat-search');
+        searchEl.value = state.q;
+        searchEl.addEventListener('input', (e) => { state.q = e.target.value; renderGrid(); });
+
+        document.querySelectorAll('.mk-btn').forEach((btn) => {
+          btn.addEventListener('click', () => { state.market = btn.getAttribute('data-market'); renderControls(); renderGrid(); });
+        });
+        document.getElementById('btn-clear-filters')?.addEventListener('click', () => {
+          state = { market: 'all', cat: 'all', brand: 'all', q: '' };
+          searchEl.value = '';
+          renderControls();
+          renderGrid();
+        });
+
+        renderControls();
+        renderGrid();
+        APP.onLangChange(() => { renderControls(); renderGrid(); });
+      });
+    })();
+  </script>
+</body>
+</html>

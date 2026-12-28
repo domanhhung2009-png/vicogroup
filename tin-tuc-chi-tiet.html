@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chi Tiết Bài Viết — VICO Group</title>
+  <link rel="icon" type="image/jpeg" href="/assets/logo-vico.jpg" />
+  <meta name="description" content="Tin tức & sự kiện chính thức từ Tập đoàn VICO — Công ty TNHH VICO." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="antialiased text-slate-900 bg-[#f4f9ff]">
+  <div id="vico-header-slot"></div>
+
+  <main class="max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 py-6 sm:py-10">
+    <nav id="news-bc" class="text-xs sm:text-sm font-semibold text-slate-500 mb-6 flex flex-wrap items-center gap-1.5"></nav>
+
+    <div class="grid lg:grid-cols-12 gap-8 items-start">
+      <!-- Article Body -->
+      <article id="article-body" class="lg:col-span-8 bg-white rounded-3xl border border-sky-100 shadow-lg overflow-hidden p-5 sm:p-8 lg:p-10">
+        <div class="py-12 text-center text-slate-500 text-sm">Đang tải bài viết...</div>
+      </article>
+
+      <!-- Sidebar -->
+      <aside class="lg:col-span-4 space-y-6">
+        <div class="bg-white rounded-3xl border border-sky-100 shadow-sm p-6">
+          <h3 id="sb-latest-title" class="text-base font-black text-[#0b2447] vn-safe-heading pb-3 border-b border-slate-100 mb-4">Tin mới nhất</h3>
+          <div id="sb-latest-list" class="space-y-4"></div>
+        </div>
+
+        <div class="bg-gradient-to-br from-[#0b2447] to-[#0e4da4] text-white rounded-3xl p-6 shadow-xl border border-amber-400/40 space-y-3">
+          <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-amber-300">★ VICO GROUP • OEM / ODM</span>
+          <h3 id="sb-cta-h" class="text-xl font-black vn-safe-heading">Kết Nối Hợp Tác Chiến Lược Cùng VICO</h3>
+          <p id="sb-cta-p" class="text-xs text-blue-100 leading-relaxed">
+            Hệ thống 05 nhà máy trên 300.000 tấn/năm, chuẩn ISO 9001, ISO 14001, GMP ASEAN & SMETA — sẵn sàng đồng hành cùng thương hiệu của bạn.
+          </p>
+          <a href="/hop-tac#form-hop-tac" id="sb-cta-btn" class="inline-block w-full text-center bg-amber-400 hover:bg-amber-300 text-[#0b2447] text-xs font-extrabold uppercase py-3 rounded-xl shadow transition">
+            Gửi yêu cầu hợp tác →
+          </a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="vico-footer-slot"></div>
+
+  <script src="/data.js"></script>
+  <script src="/vico-shell.js"></script>
+  <script>
+    (function () {
+      const APP = window.VICO_APP;
+      let catalog = null;
+      let post = null;
+
+      function getSlug() {
+        const parts = window.location.pathname.replace(/\/+$/, '').split('/');
+        return decodeURIComponent(parts[parts.length - 1] || '');
+      }
+
+      function renderPost() {
+        const isEn = APP.getLang() === 'en';
+        document.getElementById('sb-latest-title').textContent = isEn ? 'Latest Updates' : 'Tin mới nhất';
+        document.getElementById('sb-cta-h').textContent = isEn ? 'Strategic Partnership With VICO' : 'Kết Nối Hợp Tác Chiến Lược Cùng VICO';
+        document.getElementById('sb-cta-p').textContent = isEn
+          ? '05 modern plants with 300,000+ tons/year capacity under ISO 9001, ISO 14001, GMP ASEAN & SMETA — ready to power your brand.'
+          : 'Hệ thống 05 nhà máy trên 300.000 tấn/năm, chuẩn ISO 9001, ISO 14001, GMP ASEAN & SMETA — sẵn sàng đồng hành cùng thương hiệu của bạn.';
+        document.getElementById('sb-cta-btn').textContent = isEn ? 'Initiate Inquiry →' : 'Gửi yêu cầu hợp tác →';
+
+        if (!post) return;
+        const title = isEn ? (post.title_en || post.title_vi) : post.title_vi;
+        const summary = isEn ? (post.summary_en || post.summary_vi) : post.summary_vi;
+        const content = isEn ? (post.content_en || post.content_vi) : post.content_vi;
+        const cat = isEn ? (post.category_en || post.category_vi) : post.category_vi;
+        const dateStr = post.published_at ? new Date(post.published_at).toLocaleDateString(isEn ? 'en-US' : 'vi-VN') : '';
+
+        document.title = `${title} — VICO Group`;
+        document.getElementById('news-bc').innerHTML = `
+          <a href="/" class="hover:text-[#0e4da4]">${isEn ? 'Home' : 'Trang chủ'}</a>
+          <span>›</span>
+          <a href="/tin-tuc" class="hover:text-[#0e4da4]">${isEn ? 'News' : 'Tin tức'}</a>
+          <span>›</span>
+          <span class="text-[#0b2447] font-bold line-clamp-1">${APP.escapeHtml(title)}</span>
+        `;
+
+        const paragraphs = String(content || '').split(/\n+/).filter((s) => s.trim()).map((p) => `<p class="leading-relaxed">${APP.escapeHtml(p)}</p>`).join('');
+
+        document.getElementById('article-body').innerHTML = `
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="text-xs font-extrabold uppercase text-amber-700 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">${APP.escapeHtml(cat)}</span>
+            <span class="text-xs font-semibold text-slate-400">${APP.escapeHtml(dateStr)}</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0b2447] vn-safe-heading leading-tight">${APP.escapeHtml(title)}</h1>
+          <p class="mt-4 text-sm sm:text-base font-semibold text-slate-700 bg-[#f4f9ff] border-l-4 border-amber-500 p-4 rounded-r-2xl">${APP.escapeHtml(summary)}</p>
+          <div class="my-6 rounded-2xl overflow-hidden border border-slate-100">
+            <img src="${APP.escapeHtml(post.cover_image_url)}" alt="${APP.escapeHtml(title)}" class="w-full max-h-[460px] object-cover" />
+          </div>
+          <div class="space-y-4 text-sm sm:text-base text-slate-700">${paragraphs}</div>
+          <div class="mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <a href="/tin-tuc" class="text-xs sm:text-sm font-extrabold text-[#0e4da4] hover:underline">← ${isEn ? 'Back to All News' : 'Quay lại tất cả tin tức'}</a>
+            <button id="btn-copy-link" type="button" class="text-xs font-bold bg-slate-100 hover:bg-sky-100 text-[#0b2447] px-4 py-2 rounded-xl transition">🔗 ${isEn ? 'Copy Article Link' : 'Sao chép liên kết bài viết'}</button>
+          </div>
+        `;
+        document.getElementById('btn-copy-link')?.addEventListener('click', () => {
+          navigator.clipboard?.writeText(window.location.href);
+          APP.showToast(isEn ? 'Link copied!' : 'Đã sao chép liên kết bài viết!');
+        });
+
+        const latest = catalog.news.filter((x) => x.slug !== post.slug).slice(0, 5);
+        document.getElementById('sb-latest-list').innerHTML = latest.map((n) => `
+          <a href="/tin-tuc/${encodeURIComponent(n.slug)}" class="flex items-start gap-3 group">
+            <img src="${APP.escapeHtml(n.cover_image_url)}" alt="" class="w-20 h-14 object-cover rounded-xl shrink-0 border border-slate-100" loading="lazy" />
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-[#0b2447] group-hover:text-[#0e4da4] line-clamp-2 transition">${APP.escapeHtml(isEn ? (n.title_en || n.title_vi) : n.title_vi)}</div>
+            </div>
+          </a>`).join('');
+      }
+
+      document.addEventListener('DOMContentLoaded', async () => {
+        catalog = await APP.loadCatalog();
+        const slug = getSlug();
+        post = catalog.news.find((n) => n.slug === slug || n.id === slug) || catalog.news[0];
+        renderPost();
+        APP.onLangChange(renderPost);
+      });
+    })();
+  </script>
+</body>
+</html>

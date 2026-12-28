@@ -3,3 +3,5 @@ Allow: /
 Disallow: /vico-portal
 Disallow: /vico-portal/
 Disallow: /api/
+
+Sitemap: https://vicogroup.vercel.app/sitemap.xml

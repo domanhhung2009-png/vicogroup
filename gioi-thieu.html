@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giới Thiệu & Năng Lực Sản Xuất — Công Ty TNHH VICO (VICO Group)</title>
+  <link rel="icon" type="image/jpeg" href="/assets/logo-vico.jpg" />
+  <meta name="description" content="Hành trình hơn 30 năm Công ty TNHH VICO (1994–2026), hệ thống 05 nhà máy trên 300.000 tấn/năm tại Hải Phòng & Bình Dương, tiêu chuẩn ISO 9001, ISO 14001, GMP ASEAN & SMETA." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="antialiased text-slate-900 bg-[#f4f9ff]">
+  <div id="vico-header-slot"></div>
+
+  <!-- Banner đầu trang -->
+  <section class="bg-gradient-to-r from-[#0b2447] via-[#0e4da4] to-[#0b2447] text-white py-10 sm:py-14 border-b-4 border-amber-400">
+    <div class="max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
+      <div class="text-xs font-bold text-amber-300 uppercase tracking-widest mb-2">
+        <a href="/" class="hover:underline" id="bc-home">Trang chủ</a> › <span id="bc-curr">Giới thiệu & Năng lực</span>
+      </div>
+      <h1 id="ab-h1" class="text-3xl sm:text-4xl lg:text-5xl font-black vn-safe-heading">Hơn 3 Thập Kỷ Bản Lĩnh Tiên Phong — Từ Sao Biển (1994) Đến Tập Đoàn VICO</h1>
+      <p id="ab-sub" class="text-sm sm:text-base text-blue-100 mt-3 max-w-4xl leading-relaxed">
+        Công ty TNHH VICO thành lập năm 1994 với tiền thân là Sao Biển, chính thức mang tên VICO từ năm 1997. Sở hữu 05 nhà máy quy mô trên 300.000 tấn/năm, phủ sóng 63 tỉnh thành và là đối tác sản xuất chiến lược của P&G, Kao, Metro, Toyota Tsusho, Wilmar.
+      </p>
+    </div>
+  </section>
+
+  <!-- 5 Ưu Điểm Cốt Lõi + Hành trình 1994–2022 -->
+  <section class="py-12 sm:py-16 bg-white border-b border-sky-100">
+    <div class="max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 space-y-12">
+      <div>
+        <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-[#0e4da4] bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">01 • NỀN TẢNG VỮNG CHẮC</span>
+        <h2 id="str-h2" class="text-2xl sm:text-4xl font-black text-[#0b2447] vn-safe-heading mt-2">5 Ưu Điểm Cốt Lõi Tạo Nên Vị Thế Dẫn Đầu Của VICO</h2>
+        <div id="core-strengths-grid" class="grid md:grid-cols-2 lg:grid-cols-5 gap-5 mt-6"></div>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start pt-8 border-t border-slate-100">
+        <div class="lg:col-span-7 space-y-3">
+          <h3 class="text-xl sm:text-2xl font-black text-[#0b2447] vn-safe-heading">Hành Trình Các Cột Mốc Phát Triển (1994 – 2022)</h3>
+          <div data-zoom-img="/assets/factory/intro-1.jpg" data-zoom-cap="Hành trình hơn 30 năm phát triển Công ty TNHH VICO" class="btn-zoom-img cursor-zoom-in rounded-3xl overflow-hidden border border-sky-200 shadow-md bg-white">
+            <img src="/assets/factory/intro-1.jpg" alt="Hành trình phát triển VICO 1994-2022" class="w-full h-auto block" loading="lazy" />
+          </div>
+        </div>
+        <div class="lg:col-span-5 space-y-4">
+          <h3 class="text-xl sm:text-2xl font-black text-[#0b2447] vn-safe-heading">Tầm Nhìn & Mục Tiêu 2030</h3>
+          <div data-zoom-img="/assets/factory/intro-3.jpg" data-zoom-cap="Tầm nhìn, Sứ mệnh và 5 Kim chỉ nam VICO" class="btn-zoom-img cursor-zoom-in rounded-2xl overflow-hidden border border-sky-200 shadow-sm bg-white">
+            <img src="/assets/factory/intro-3.jpg" alt="Tầm nhìn Sứ mệnh VICO" class="w-full h-auto block" loading="lazy" />
+          </div>
+          <div data-zoom-img="/assets/factory/intro-2.jpg" data-zoom-cap="Mục tiêu chiến lược VICO 2030" class="btn-zoom-img cursor-zoom-in rounded-2xl overflow-hidden border border-sky-200 shadow-sm bg-white">
+            <img src="/assets/factory/intro-2.jpg" alt="Mục tiêu VICO 2030" class="w-full h-auto block" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hệ thống 05 Nhà máy & Bản đồ tương tác -->
+  <section id="ban-do-nha-may" class="py-12 sm:py-16 bg-[#f4f9ff] border-b border-sky-100">
+    <div class="max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 space-y-10">
+      <div class="max-w-3xl">
+        <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-[#0e4da4] bg-white border border-sky-200 px-3 py-1 rounded-full">02 • NĂNG LỰC SẢN XUẤT</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-[#0b2447] vn-safe-heading mt-2">Hệ Thống 05 Nhà Máy Hiện Đại — Tổng Công Suất 300.000+ Tấn/Năm</h2>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-6 space-y-6">
+          <div data-zoom-img="/assets/factory/capacity-1.jpg" data-zoom-cap="Infographic Năng lực Sản xuất VICO 300.000+ tấn/năm" class="btn-zoom-img cursor-zoom-in bg-white border border-sky-200 rounded-3xl overflow-hidden shadow-md">
+            <div class="px-5 py-3 text-xs font-extrabold uppercase text-[#0e4da4] border-b border-sky-100 flex justify-between">
+              <span>Tổng quan công suất toàn hệ thống</span><span class="text-slate-400">🔍 Phóng to</span>
+            </div>
+            <img src="/assets/factory/capacity-1.jpg" alt="Tổng quan công suất VICO" class="w-full h-auto block" loading="lazy" />
+          </div>
+          <div id="oem-categories-grid" class="grid sm:grid-cols-2 gap-4"></div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-6">
+          <div data-zoom-img="/assets/factory/capacity-2.jpg" data-zoom-cap="Hệ thống 05 Nhà máy sản xuất VICO" class="btn-zoom-img cursor-zoom-in bg-white border border-sky-200 rounded-3xl overflow-hidden shadow-md">
+            <div class="px-5 py-3 text-xs font-extrabold uppercase text-[#0e4da4] border-b border-sky-100 flex justify-between">
+              <span>Tổng hợp 05 Nhà máy Bắc – Nam</span><span class="text-slate-400">🔍 Phóng to</span>
+            </div>
+            <img src="/assets/factory/capacity-2.jpg" alt="Hệ thống 05 Nhà máy VICO" class="w-full h-auto block" loading="lazy" />
+          </div>
+          <div data-zoom-img="/assets/factory/nha-may-hoa-chat-hai-phong.jpg" data-zoom-cap="Nhà máy Hóa chất VICO Hải Phòng (KCN Nam Đình Vũ)" class="btn-zoom-img cursor-zoom-in bg-white border border-sky-200 rounded-3xl overflow-hidden shadow-md">
+            <div class="px-5 py-3 text-xs font-extrabold uppercase text-[#0e4da4] border-b border-sky-100 flex justify-between">
+              <span>Ảnh thực tế Nhà máy Hóa chất VICO — Hải Phòng</span><span class="text-slate-400">🔍 Phóng to</span>
+            </div>
+            <img src="/assets/factory/nha-may-hoa-chat-hai-phong.jpg" alt="Nhà máy Hóa chất VICO Hải Phòng" class="w-full h-60 object-cover block" loading="lazy" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Bản đồ tương tác -->
+      <div class="pt-6 border-t border-sky-200">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
+          <div>
+            <h3 class="text-2xl font-black text-[#0b2447] vn-safe-heading">Bản Đồ Tương Tác Hệ Thống 05 Nhà Máy VICO Toàn Quốc</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Nhấp vào từng nhà máy để xem vị trí và mở chỉ đường trực tiếp qua Google Maps.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="btn-map-north" type="button" class="bg-[#0e4da4] text-white text-xs font-bold px-4 py-2 rounded-xl shadow">📍 Cụm Hải Phòng (4 NM)</button>
+            <button id="btn-map-south" type="button" class="bg-emerald-600 text-white text-xs font-bold px-4 py-2 rounded-xl shadow">📍 Cụm Bình Dương (1 NM)</button>
+            <button id="btn-map-layer" type="button" class="bg-white border border-slate-300 text-slate-700 text-xs font-bold px-4 py-2 rounded-xl">🛰️ Chuyển Vệ tinh</button>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+          <div class="lg:col-span-8 relative rounded-3xl overflow-hidden border border-sky-200 shadow-lg bg-slate-100 min-h-[420px]">
+            <div id="vico-map" class="w-full h-full min-h-[420px]"></div>
+            <div class="sovereignty-banner absolute bottom-3 left-3 z-[400] bg-amber-50/95 border border-amber-300 text-amber-900 text-[11px] font-bold px-3 py-1.5 rounded-full shadow">
+              🇻🇳 Quần đảo Hoàng Sa và Trường Sa là của Việt Nam
+            </div>
+          </div>
+          <div id="factories-list" class="lg:col-span-4 space-y-3 max-h-[460px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tiêu chuẩn Nhà máy, QLCL & Danh hiệu -->
+  <section class="py-12 sm:py-16 bg-white">
+    <div class="max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 space-y-12">
+      <div>
+        <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-amber-700 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">03 • CHẤT LƯỢNG & CHỨNG NHẬN QUỐC TẾ</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-[#0b2447] vn-safe-heading mt-2">ISO 9001:2015 • ISO 14001:2015 • GMP ASEAN • SMETA</h2>
+        <div class="grid lg:grid-cols-2 gap-6 mt-6">
+          <div data-zoom-img="/assets/factory/intro-6.jpg" data-zoom-cap="Hệ thống Quản lý Chất lượng VICO: ISO, GMP ASEAN, SMETA, P&G, Toyota Tsusho, Metro" class="btn-zoom-img cursor-zoom-in rounded-3xl overflow-hidden border border-sky-200 shadow-md bg-white">
+            <img src="/assets/factory/intro-6.jpg" alt="Hệ thống Quản lý Chất lượng VICO" class="w-full h-auto block" loading="lazy" />
+          </div>
+          <div data-zoom-img="/assets/factory/award-2.png" data-zoom-cap="Chứng chỉ QUACERT ISO 9001, BRCI 5-Star, Best Enterprise UK" class="btn-zoom-img cursor-zoom-in rounded-3xl overflow-hidden border border-amber-200 shadow-md bg-white p-3 flex items-center justify-center">
+            <img src="/assets/factory/award-2.png" alt="Chứng nhận Quốc tế VICO" class="w-full h-auto object-contain block" loading="lazy" />
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 border-t border-slate-100">
+        <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-amber-700 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">04 • DANH HIỆU CAO QUÝ</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-[#0b2447] vn-safe-heading mt-2 mb-6">Thương Hiệu Quốc Gia, Huân Chương Lao Động & Hàng Việt Nam Chất Lượng Cao</h2>
+        <div data-zoom-img="/assets/factory/award-1-wide.png" data-zoom-cap="Hệ thống Giải thưởng Quốc gia & Danh hiệu của Công ty TNHH VICO" class="btn-zoom-img cursor-zoom-in rounded-3xl p-3 sm:p-5 border border-slate-200 shadow-sm bg-white">
+          <img src="/assets/factory/award-1-wide.png" onerror="this.onerror=null;this.src='/assets/factory/award-1.png';" alt="Giải thưởng VICO" class="w-full h-auto object-contain" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="vico-footer-slot"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/data.js"></script>
+  <script src="/vico-shell.js"></script>
+  <script>
+    (function () {
+      const APP = window.VICO_APP;
+      const D = window.VICO_DATA;
+      let map = null, tile = null, style = 'm', markers = [];
+
+      function renderBlocks() {
+        const isEn = APP.getLang() === 'en';
+        const sg = document.getElementById('core-strengths-grid');
+        if (sg) {
+          sg.innerHTML = (D.coreStrengths || []).map((s) => `
+            <div class="bg-[#f4f9ff] border border-sky-100 rounded-2xl p-5 shadow-sm">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-2xl">${s.icon}</span>
+                <span class="text-xs font-black text-[#0e4da4] bg-white px-2.5 py-0.5 rounded-full border border-sky-100">${s.num}</span>
+              </div>
+              <h3 class="font-black text-[#0b2447] text-sm sm:text-base mb-1.5">${APP.escapeHtml(isEn ? s.titleEn : s.title)}</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">${APP.escapeHtml(isEn ? s.descEn : s.desc)}</p>
+            </div>`).join('');
+        }
+
+        const cg = document.getElementById('oem-categories-grid');
+        if (cg) {
+          cg.innerHTML = (D.oemCategories || []).map((c) => `
+            <div class="bg-white border border-sky-100 rounded-2xl p-4 shadow-sm">
+              <div class="text-xs font-extrabold text-[#0e4da4] uppercase">${APP.escapeHtml(isEn ? c.capEn : c.cap)}</div>
+              <h4 class="font-black text-[#0b2447] text-sm mt-1">${APP.escapeHtml(isEn ? c.titleEn : c.title)}</h4>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">${APP.escapeHtml(isEn ? c.descEn : c.desc)}</p>
+            </div>`).join('');
+        }
+      }
+
+      function popupHtml(f) {
+        const isEn = APP.getLang() === 'en';
+        const name = isEn ? f.nameEn : f.name;
+        const imgHtml = f.img ? `<img src="${APP.normalizeAssetUrl(f.img)}" style="width:100%;height:110px;object-fit:cover;border-radius:8px;margin-bottom:6px;" />` : '';
+        return `<div style="min-width:220px;font-family:'Be Vietnam Pro',sans-serif;">
+          ${imgHtml}
+          <div style="font-weight:800;color:#0b2447;font-size:13px;">${APP.escapeHtml(name)}</div>
+          <div style="font-size:12px;color:#0891b2;font-weight:700;margin:3px 0;">${APP.escapeHtml(isEn ? f.capacityEn : f.capacity)}</div>
+          <div style="font-size:11px;color:#334155;margin-bottom:6px;">${APP.escapeHtml(isEn ? f.addressEn : f.address)}</div>
+          <a href="https://www.google.com/maps/dir/?api=1&destination=${f.lat},${f.lng}" target="_blank" rel="noopener" style="display:inline-block;background:#0e4da4;color:#fff;padding:5px 10px;border-radius:6px;font-size:11px;font-weight:700;text-decoration:none;">Chỉ Đường Google Maps ↗</a>
+        </div>`;
+      }
+
+      function initMap() {
+        const el = document.getElementById('vico-map');
+        if (!el || typeof window.L === 'undefined') return;
+        map = L.map('vico-map', { scrollWheelZoom: false }).setView([20.845, 106.715], 11);
+        const setTile = (s) => {
+          if (tile) map.removeLayer(tile);
+          tile = L.tileLayer(`https://mt{s}.google.com/vt/lyrs=${s}&x={x}&y={y}&z={z}&hl=vi`, {
+            subdomains: ['0', '1', '2', '3'], maxZoom: 20, attribution: 'Google Maps • Hoang Sa & Truong Sa belong to Vietnam'
+          }).addTo(map);
+        };
+        setTile('m');
+
+        const list = document.getElementById('factories-list');
+        (D.factories || []).forEach((f) => {
+          const mk = L.marker([f.lat, f.lng]).addTo(map);
+          mk.bindPopup(popupHtml(f));
+          markers.push({ id: f.id, mk, f });
+        });
+
+        list.innerHTML = (D.factories || []).map((f) => `
+          <div data-fid="${f.id}" class="f-card cursor-pointer bg-white border border-sky-100 hover:border-[#0e4da4] rounded-2xl p-4 shadow-sm transition">
+            <div class="flex justify-between text-[11px] font-bold mb-1">
+              <span class="px-2 py-0.5 rounded-full ${f.region === 'north' ? 'bg-blue-50 text-blue-700' : 'bg-emerald-50 text-emerald-700'}">${f.region === 'north' ? 'Hải Phòng' : 'Bình Dương'}</span>
+              <span class="text-slate-400">Từ ${f.year}</span>
+            </div>
+            <h4 class="font-bold text-sm text-[#0b2447]">${APP.escapeHtml(f.name)}</h4>
+            <div class="text-xs font-semibold text-cyan-700 mt-0.5">${APP.escapeHtml(f.capacity)}</div>
+            <p class="text-[11px] text-slate-600 mt-1">${APP.escapeHtml(f.address)}</p>
+          </div>`).join('');
+
+        list.querySelectorAll('.f-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            const hit = markers.find((x) => x.id === card.getAttribute('data-fid'));
+            if (hit) { map.flyTo([hit.f.lat, hit.f.lng], 14, { duration: 0.9 }); hit.mk.openPopup(); }
+          });
+        });
+
+        document.getElementById('btn-map-north')?.addEventListener('click', () => map.flyTo([20.845, 106.715], 11, { duration: 0.9 }));
+        document.getElementById('btn-map-south')?.addEventListener('click', () => map.flyTo([11.1068, 106.6975], 13, { duration: 0.9 }));
+        document.getElementById('btn-map-layer')?.addEventListener('click', () => { style = style === 'm' ? 'y' : 'm'; setTile(style); });
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        renderBlocks();
+        initMap();
+        APP.onLangChange(renderBlocks);
+      });
+    })();
+  </script>
+</body>
+</html>
