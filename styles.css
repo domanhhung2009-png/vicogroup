@@ -53,9 +53,16 @@ body {
 
 /* Chống cắt dấu tiếng Việt cho tiêu đề & logo */
 .vn-safe-heading {
-  line-height: 1.28 !important;
+  line-height: 1.32 !important;
   overflow: visible !important;
   padding-top: 2px;
+}
+
+/* Đảm bảo mọi phần tử dùng line-clamp luôn cắt gọn đúng số dòng, không bao giờ tràn chồng lên dòng dưới */
+.vn-safe-heading[class*="line-clamp-"],
+[class*="line-clamp-"] {
+  overflow: hidden !important;
+  line-height: 1.42 !important;
 }
 
 /* Hiệu ứng sóng xung kích cho nút liên hệ nổi */
