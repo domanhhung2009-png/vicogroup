@@ -544,12 +544,29 @@
     });
   }
 
+  function applyAutoI18n() {
+    const isEn = currentLang === 'en';
+    document.querySelectorAll('[data-en]').forEach((el) => {
+      if (el.dataset.vi === undefined) el.dataset.vi = el.textContent;
+      el.textContent = isEn ? el.getAttribute('data-en') : el.dataset.vi;
+    });
+    document.querySelectorAll('[data-en-html]').forEach((el) => {
+      if (el.dataset.viHtml === undefined) el.dataset.viHtml = el.innerHTML;
+      el.innerHTML = isEn ? el.getAttribute('data-en-html') : el.dataset.viHtml;
+    });
+    document.querySelectorAll('[data-en-ph]').forEach((el) => {
+      if (el.dataset.viPh === undefined) el.dataset.viPh = el.getAttribute('placeholder') || '';
+      el.setAttribute('placeholder', isEn ? el.getAttribute('data-en-ph') : el.dataset.viPh);
+    });
+  }
+
   function setLang(lang) {
     currentLang = lang === 'en' ? 'en' : 'vi';
     localStorage.setItem(STORAGE_KEY_LANG, currentLang);
     document.documentElement.lang = currentLang;
     renderHeader();
     renderFooter();
+    applyAutoI18n();
     langListeners.forEach((cb) => {
       try { cb(currentLang); } catch {}
     });
@@ -569,6 +586,7 @@
   window.VICO_APP = {
     getLang: () => currentLang,
     setLang,
+    applyAutoI18n,
     onLangChange: (cb) => langListeners.push(cb),
     escapeHtml,
     normalizeAssetUrl,
@@ -584,6 +602,7 @@
     ensureModals();
     renderHeader();
     renderFooter();
+    applyAutoI18n();
     bindZoomButtons(document);
   });
 })();
