@@ -84,8 +84,8 @@
           const url = `/tin-tuc/${encodeURIComponent(n.slug)}`;
           return `
             <article class="bg-white border border-sky-100 hover:border-[#0e4da4]/50 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col">
-              <a href="${url}" class="h-52 bg-slate-100 overflow-hidden block">
-                <img src="${APP.escapeHtml(n.cover_image_url)}" alt="${APP.escapeHtml(title)}" class="w-full h-full object-cover hover:scale-105 transition duration-500" loading="lazy" />
+              <a href="${url}" class="aspect-[16/10] bg-white border-b border-slate-100 flex items-center justify-center p-1.5 overflow-hidden">
+                <img src="${APP.escapeHtml(n.cover_image_url)}" alt="${APP.escapeHtml(title)}" class="w-full h-full object-contain hover:scale-[1.03] transition duration-500" loading="lazy" />
               </a>
               <div class="p-6 flex-1 flex flex-col">
                 <div class="flex items-center justify-between gap-2 mb-2">

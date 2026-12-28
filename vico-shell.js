@@ -474,7 +474,7 @@
         <div class="space-y-2">
           ${news.map((n) => `
             <a href="/tin-tuc/${encodeURIComponent(n.slug)}" class="flex items-center gap-3 p-2.5 rounded-2xl border border-slate-200 hover:border-[#0e4da4] hover:bg-sky-50/50 transition">
-              <img src="${escapeHtml(n.cover_image_url)}" alt="${escapeHtml(isEn ? n.title_en : n.title_vi)}" class="w-16 h-12 object-cover rounded-xl shrink-0" />
+              <img src="${escapeHtml(n.cover_image_url)}" alt="${escapeHtml(isEn ? n.title_en : n.title_vi)}" class="w-16 h-12 object-contain bg-white p-0.5 rounded-xl border border-slate-100 shrink-0" />
               <div class="min-w-0">
                 <div class="text-xs font-bold text-[#0b2447] line-clamp-2">${escapeHtml(isEn ? n.title_en : n.title_vi)}</div>
               </div>

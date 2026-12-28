@@ -94,8 +94,8 @@
           </div>
           <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0b2447] vn-safe-heading leading-tight">${APP.escapeHtml(title)}</h1>
           <p class="mt-4 text-sm sm:text-base font-semibold text-slate-700 bg-[#f4f9ff] border-l-4 border-amber-500 p-4 rounded-r-2xl">${APP.escapeHtml(summary)}</p>
-          <div class="my-6 rounded-2xl overflow-hidden border border-slate-100">
-            <img src="${APP.escapeHtml(post.cover_image_url)}" alt="${APP.escapeHtml(title)}" class="w-full max-h-[460px] object-cover" />
+          <div class="my-6 rounded-2xl overflow-hidden border border-slate-100 bg-white flex items-center justify-center p-1">
+            <img src="${APP.escapeHtml(post.cover_image_url)}" alt="${APP.escapeHtml(title)}" class="w-full h-auto max-h-[560px] object-contain" />
           </div>
           <div class="space-y-4 text-sm sm:text-base text-slate-700">${paragraphs}</div>
           <div class="mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
@@ -111,7 +111,7 @@
         const latest = catalog.news.filter((x) => x.slug !== post.slug).slice(0, 5);
         document.getElementById('sb-latest-list').innerHTML = latest.map((n) => `
           <a href="/tin-tuc/${encodeURIComponent(n.slug)}" class="flex items-start gap-3 group">
-            <img src="${APP.escapeHtml(n.cover_image_url)}" alt="" class="w-20 h-14 object-cover rounded-xl shrink-0 border border-slate-100" loading="lazy" />
+            <img src="${APP.escapeHtml(n.cover_image_url)}" alt="" class="w-20 h-14 object-contain bg-white p-0.5 rounded-xl shrink-0 border border-slate-100" loading="lazy" />
             <div class="min-w-0">
               <div class="text-xs font-bold text-[#0b2447] group-hover:text-[#0e4da4] line-clamp-2 transition">${APP.escapeHtml(isEn ? (n.title_en || n.title_vi) : n.title_vi)}</div>
             </div>
