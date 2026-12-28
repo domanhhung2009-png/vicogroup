@@ -597,6 +597,87 @@
     openGlobalSearch,
   };
 
+  function initDevicePreviewSwitcher() {
+    if (window.self !== window.top || window.location.search.includes('preview_frame=1')) return;
+    if (document.getElementById('vico-device-dock')) return;
+
+    const dock = document.createElement('div');
+    dock.id = 'vico-device-dock';
+    dock.className = 'hidden lg:flex fixed left-3 top-1/2 -translate-y-1/2 z-[95] flex-col gap-1.5 bg-white/95 backdrop-blur border border-slate-200/90 rounded-2xl p-1.5 shadow-2xl';
+    dock.innerHTML = `
+      <button type="button" data-dev="desktop" title="Chế độ Máy tính (Desktop)" class="dev-btn w-11 h-11 rounded-xl bg-[#0e4da4] text-white flex items-center justify-center transition shadow-sm">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      </button>
+      <button type="button" data-dev="tablet" title="Xem thử Máy tính bảng (768px)" class="dev-btn w-11 h-11 rounded-xl text-slate-600 hover:bg-sky-50 hover:text-[#0e4da4] flex items-center justify-center transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </button>
+      <button type="button" data-dev="mobile" title="Xem thử Điện thoại (390px)" class="dev-btn w-11 h-11 rounded-xl text-slate-600 hover:bg-sky-50 hover:text-[#0e4da4] flex items-center justify-center transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </button>
+    `;
+    document.body.appendChild(dock);
+
+    const overlay = document.createElement('div');
+    overlay.id = 'vico-device-overlay';
+    overlay.className = 'hidden fixed inset-0 z-[92] bg-slate-900/90 backdrop-blur-md flex flex-col items-center justify-center p-4 pl-20';
+    overlay.innerHTML = `
+      <div class="mb-3 flex items-center gap-3 bg-white/10 border border-white/20 text-white px-4 py-2 rounded-full text-xs font-bold">
+        <span id="vico-dev-label">Chế độ xem thử</span>
+        <button id="vico-dev-close" type="button" class="bg-amber-400 hover:bg-amber-300 text-[#0b2447] font-extrabold px-3 py-1 rounded-full transition">✕ Toàn màn hình</button>
+      </div>
+      <div id="vico-dev-shell" class="bg-slate-950 rounded-[36px] p-3 border-4 border-slate-700 shadow-2xl transition-all duration-300 max-h-[86vh] flex flex-col">
+        <div class="w-16 h-1.5 bg-slate-700 rounded-full mx-auto mb-2.5 shrink-0"></div>
+        <iframe id="vico-dev-iframe" src="about:blank" class="bg-white rounded-[24px] w-full flex-1 border-0"></iframe>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+
+    function setDeviceMode(mode) {
+      dock.querySelectorAll('.dev-btn').forEach((b) => {
+        const active = b.getAttribute('data-dev') === mode;
+        b.classList.toggle('bg-[#0e4da4]', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('shadow-sm', active);
+        b.classList.toggle('text-slate-600', !active);
+      });
+
+      const iframe = document.getElementById('vico-dev-iframe');
+      const shell = document.getElementById('vico-dev-shell');
+      const lbl = document.getElementById('vico-dev-label');
+
+      if (mode === 'desktop') {
+        overlay.classList.add('hidden');
+        document.body.style.overflow = '';
+        if (iframe) iframe.src = 'about:blank';
+        return;
+      }
+
+      const url = new URL(window.location.href);
+      url.searchParams.set('preview_frame', '1');
+      if (iframe && iframe.src !== url.toString()) {
+        iframe.src = url.toString();
+      }
+      if (mode === 'tablet') {
+        shell.style.width = '792px';
+        shell.style.height = '84vh';
+        lbl.textContent = currentLang === 'en' ? 'Tablet Preview • 768px' : 'Xem thử Máy tính bảng • 768px';
+      } else {
+        shell.style.width = '414px';
+        shell.style.height = '84vh';
+        lbl.textContent = currentLang === 'en' ? 'Mobile Preview • 390px' : 'Xem thử Điện thoại • 390px';
+      }
+      overlay.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    dock.querySelectorAll('.dev-btn').forEach((b) => {
+      b.addEventListener('click', () => setDeviceMode(b.getAttribute('data-dev')));
+    });
+    document.getElementById('vico-dev-close')?.addEventListener('click', () => setDeviceMode('desktop'));
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) setDeviceMode('desktop'); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !overlay.classList.contains('hidden')) setDeviceMode('desktop'); });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     document.documentElement.lang = currentLang;
     ensureModals();
@@ -604,5 +685,6 @@
     renderFooter();
     applyAutoI18n();
     bindZoomButtons(document);
+    initDevicePreviewSwitcher();
   });
 })();
